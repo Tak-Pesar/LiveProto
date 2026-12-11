@@ -13,7 +13,7 @@ final class Security extends Exception {
 		g > 1 , g_a > 1 , g_b > 1
 		g < dh_prime ( p ) - 1 , g_a < dh_prime ( p ) - 1 , g_b < dh_prime ( p ) - 1
 		*/
-		if(gmp_cmp($g,1) < 1 || gmp_cmp($g,gmp_sub($p,1)) > 0):
+		if(gmp_cmp($g,1) < 1 || gmp_cmp($g,gmp_sub($p,1)) >= 0):
 			throw new Security('The g a / g b is invalid !');
 		endif;
 		/*
@@ -32,8 +32,13 @@ final class Security extends Exception {
 		 Client is expected to check whether p = dh_prime is a safe 2048-bit prime (meaning that both p and (p-1)/2 are prime, and that 2^2047 < p < 2^2048)
 		That g generates a cyclic subgroup of prime order (p-1)/2, i.e. is a quadratic residue mod p
 		*/
-		if(gmp_cmp($p,0) < 1 || strlen(gmp_strval($p,2)) !== 2048 || self::isPrime($p) === false || self::isPrime(gmp_div_q(gmp_sub($p,1),2)) === false):
-			throw new Security('The p is invalid !');
+		static $primes = array();
+		$key = gmp_strval($p,16);
+		if(isset($primes[$key]) === false):
+			if(gmp_cmp($p,0) < 1 || strlen(gmp_strval($p,2)) !== 2048 || self::isPrime($p) === false || self::isPrime(gmp_div_q(gmp_sub($p,1),2)) === false):
+				throw new Security('The p is invalid !');
+			endif;
+			$primes[$key] = true;
 		endif;
 		/*
 		Since g is always equal to 2, 3, 4, 5, 6 or 7
