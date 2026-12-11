@@ -26,17 +26,21 @@ final class Binary implements Stringable {
 		$this->previousread = array();
 		$this->previouswrite = array();
 	}
+	private function unpack(string $format,int $size) : mixed {
+		$un = unpack($format,$this->read($size));
+		return is_array($un) ? $un[true] : $un;
+	}
 	public function readByte() : mixed {
-		return Helper::unpack('C',$this->read(1));
+		return $this->unpack('C',1);
 	}
 	public function readInt() : mixed {
-		return Helper::unpack('V',$this->read(4));
+		return $this->unpack('V',4);
 	}
 	public function readLong() : mixed {
-		return Helper::unpack('P',$this->read(8));
+		return $this->unpack('P',8);
 	}
 	public function readDouble() : mixed {
-		return Helper::unpack('e',$this->read(8));
+		return $this->unpack('e',8);
 	}
 	public function readLargeInt(int $bits = 0x40) : mixed {
 		$bytes = intdiv($bits,8);
@@ -57,20 +61,19 @@ final class Binary implements Stringable {
 	}
 	public function readBool(bool $undo = false) : bool {
 		if($undo) $this->undo();
-		$object = new \Tak\Liveproto\Tl\Types\Other\BoolFalse;
-		$request = $object->request();
-		return boolval($this->readInt() !== $request->readInt());
+		return boolval($this->readInt() !== 0xbc799737);
 	}
 	public function readVector(string $type,bool $undo = false) : array {
 		if($undo) $this->undo();
-		$vector = array();
 		$vector_id = $this->readInt();
 		if($vector_id !== 0x1cb5c415):
 			throw new \RuntimeException('The constructor id of the vector is wrong : '.dechex($vector_id));
 		endif;
 		$length = $this->readInt();
+		$type = strtolower($type);
+		$vector = array();
 		for($i = 0;$i < $length;$i++):
-			$vector[] = match(strtolower($type)){
+			$vector []= match($type){
 				'int' => $this->readInt(),
 				'int128' => $this->readLargeInt(128),
 				'int256' => $this->readLargeInt(256),
@@ -88,29 +91,30 @@ final class Binary implements Stringable {
 	public function readObject(bool $undo = false) : object {
 		if($undo) $this->undo();
 		$constructorId = $this->readInt();
-		$response = match(intval($constructorId)){
+		return match(intval($constructorId)){
 			0xbc799737 , 0x997275b5 , 0x3fedd339 => (object) ['bool'=>$this->readBool(...)],
 			0x1cb5c415 => (object) ['vector'=>$this->readVector(...)],
 			default => All::getConstructor($constructorId)->response($this)
 		};
-		return $response;
 	}
 	public function read(int $length = PHP_INT_MAX) : mixed {
-		$read = substr($this->data,0x0,$length);
-		$this->data = substr($this->data,$length);
-		$this->position += strlen($read);
-		$this->previousread []= $read;
-		if(empty($this->data) and $this->repeating):
-			$this->data = implode($this->previousread);
+		$remaining = strlen($this->data) - $this->position;
+		$length = max(min($length,$remaining),0);
+		$read = $length === $remaining ? substr($this->data,$this->position) : substr($this->data,$this->position,$length);
+		$this->position += $length;
+		$this->previousread []= $length;
+		if($this->repeating and $this->position >= strlen($this->data)):
 			$this->position = 0;
 			$this->previousread = array();
 		endif;
 		return $read;
 	}
 	public function redo(int $limit = PHP_INT_MAX) : mixed {
-		$write = substr(strval(array_pop($this->previouswrite)),0x0,$limit);
-		$this->data = substr($this->data,0x0,-strlen($write));
-		$this->length -= strlen($write);
+		$size = min(intval(array_pop($this->previouswrite)),$limit,strlen($this->data) - $this->position);
+		if($size > 0):
+			$this->data = substr($this->data,0x0,strlen($this->data) - $size);
+			$this->length -= $size;
+		endif;
 		return $this;
 	}
 	public function tellLength() : int {
@@ -120,16 +124,16 @@ final class Binary implements Stringable {
 		return $this->position;
 	}
 	public function writeByte(mixed $value) : self {
-		return $this->write(Helper::pack('C',$value));
+		return $this->write(pack('C',$value));
 	}
 	public function writeInt(mixed $value) : self {
-		return $this->write(Helper::pack('V',$value));
+		return $this->write(pack('V',$value));
 	}
 	public function writeLong(mixed $value) : self {
-		return $this->write(Helper::pack('P',$value));
+		return $this->write(pack('P',$value));
 	}
 	public function writeDouble(mixed $value) : self {
-		return $this->write(Helper::pack('e',$value));
+		return $this->write(pack('e',$value));
 	}
 	public function writeLargeInt(mixed $value,int $bits = 0x40) : self {
 		$bytes = intdiv($bits,8);
@@ -139,21 +143,17 @@ final class Binary implements Stringable {
 		$length = strlen($data);
 		if($length < 0xfe):
 			$padding = ($length + 1) % 0x4;
-			$this->writeByte($length);
+			$this->write(chr($length));
 		else:
 			$padding = $length % 0x4;
-			$this->writeByte(0xfe);
-			$this->writeByte(($length >> 0) % 0x100);
-			$this->writeByte(($length >> 8) % 0x100);
-			$this->writeByte(($length >> 16) % 0x100);
+			$this->write(chr(0xfe).substr(pack('V',$length),0x0,0x3));
 		endif;
 		$this->write($data);
 		return $this->write(str_repeat(chr(0),$padding > 0 ? 0x4 - $padding : 0));
 	}
 	public function writeBool(bool $boolean,bool $redo = false) : self {
 		if($redo) $this->redo();
-		$constructor = $boolean ? new \Tak\Liveproto\Tl\Types\Other\BoolTrue : new \Tak\Liveproto\Tl\Types\Other\BoolFalse;
-		return $constructor->write($this);
+		return $this->writeInt($boolean ? 0x997275b5 : 0xbc799737);
 	}
 	public function writeVector(array $vectors,string $type,bool $redo = false) : self {
 		if($redo) $this->redo();
@@ -180,18 +180,16 @@ final class Binary implements Stringable {
 		return $this->write($object->read());
 	}
 	public function write(string $data) : self {
+		$size = strlen($data);
 		$this->data .= $data;
-		$this->length += strlen($data);
-		$this->previouswrite []= $data;
+		$this->length += $size;
+		$this->previouswrite []= $size;
 		return $this;
 	}
 	public function undo(int $limit = PHP_INT_MAX) : self {
-		$write = substr(strval(array_pop($this->previousread)),0x0,$limit);
-		if(empty($write) === false):
-			$this->position -= strlen($write);
-			$this->data = $write.$this->data;
-			$this->previouswrite []= $write;
-			array_pop($this->previouswrite);
+		$size = min(intval(array_pop($this->previousread)),$limit,$this->position);
+		if($size > 0):
+			$this->position -= $size;
 		endif;
 		return $this;
 	}
@@ -207,7 +205,7 @@ final class Binary implements Stringable {
 		$class = strval($this);
 		return array(
 			'class'=>class_exists($class) ? new $class : null,
-			'bytes'=>$this->data
+			'bytes'=>substr($this->data,$this->position)
 		);
 	}
 	public function __toString() : string {

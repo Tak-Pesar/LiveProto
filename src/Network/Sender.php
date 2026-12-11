@@ -49,6 +49,7 @@ final class Sender {
 	private array $queue = array();
 	protected Mutex $mutex;
 	private string $receiveLoop;
+	private int $maxQueueLength;
 
 	public const UPDATES = array(0xe317af7e,0x313bc7f8,0x4d6deea5,0x78d4dec1,0x725b04c3,0x74ae4240,0x9015e101);
 
@@ -60,6 +61,7 @@ final class Sender {
 		$this->load = $session->load();
 		$session->reset();
 		$this->mutex = new Mutex;
+		$this->maxQueueLength = intval(Settings::envGuess('MAX_QUEUE_LENGTH',1000));
 		$this->receiveLoop = strval(null);
 		$this->receiveLoop = Loop::defer($this->receivePacket(...));
 		Loop::setErrorHandler($this->errors(...));
@@ -213,26 +215,26 @@ final class Sender {
 		$lock->release();
 	}
 	public function receivePacket() : void {
+		$closure = function(string $result) : void {
+			$plain = $this->decryptMTProtoMessage(data : $result,version : 2);
+			list($reader,$salt,$session_id,$message_id,$sequence) = $this->decomposePlainMessage($plain);
+			if($session_id !== $this->load->id):
+				Logging::log('Receive Packet','Server replied with a wrong session id !',E_ERROR);
+			endif;
+			if($message_id % 2 !== 1):
+				Logging::log('Receive Packet','Server sent an even message id !',E_ERROR);
+			endif;
+			try {
+				$this->processMessage($reader,$message_id,$sequence);
+				$this->receivedLoop();
+				$this->gcCleanup();
+			} catch(Throwable $error){
+				Logging::log('Process Message',$error->getMessage(),E_WARNING);
+			}
+		};
 		while(isset($this->receiveLoop)):
 			try {
 				$body = $this->transport->receive();
-				$closure = function(string $result) : void {
-					$plain = $this->decryptMTProtoMessage(data : $result,version : 2);
-					list($reader,$salt,$session_id,$message_id,$sequence) = $this->decomposePlainMessage($plain);
-					if($session_id !== $this->load->id):
-						Logging::log('Receive Packet','Server replied with a wrong session id !',E_ERROR);
-					endif;
-					if($message_id % 2 !== 1):
-						Logging::log('Receive Packet','Server sent an even message id !',E_ERROR);
-					endif;
-					try {
-						$this->processMessage($reader,$message_id,$sequence);
-						$this->receivedLoop();
-						$this->gcCleanup();
-					} catch(Throwable $error){
-						Logging::log('Process Message',$error->getMessage(),E_WARNING);
-					}
-				};
 				Loop::queue($closure,$body);
 			} catch(Security $error){
 				Logging::log('Security',$error->getMessage(),E_NOTICE);
@@ -462,7 +464,6 @@ final class Sender {
 			$this->handler->processUpdate($reader->readObject(true));
 		else:
 			Logging::log('Process Message','Unknown message : 0x'.dechex($constructorId),E_WARNING);
-			var_dump($reader->readObject(true));
 		endif;
 		if($sequence % 2 === 1):
 			$this->pendingAcks []= $message_id;
@@ -534,8 +535,12 @@ final class Sender {
 		endif;
 	}
 	public function getHashQueue(mixed $value,string $by) : ? string {
-		$filtered = array_filter($this->queue,fn(MTRequest $request) : bool => $request->$by === $value);
-		return array_key_first($filtered);
+		foreach($this->queue as $hash => $request):
+			if($request->$by === $value):
+				return strval($hash);
+			endif;
+		endforeach;
+		return null;
 	}
 	public function gcCleanup() : void {
 		/*
@@ -543,13 +548,19 @@ final class Sender {
 		 *
 		 * $filtered = array_filter($this->queue,fn(MTRequest $request) : bool => is_null($request->getDeferred(false)));
 		 */
+		static $collected = 0;
 		$before = count($this->queue);
 		$this->queue = array_filter($this->queue,fn(MTRequest $request) : bool => $request->getDeferred(lazyInit : false)?->isComplete() == false);
-		$this->queue = array_slice(array : $this->queue,offset : - Settings::envGuess('MAX_QUEUE_LENGTH',1000),preserve_keys : true);
+		if(count($this->queue) > $this->maxQueueLength):
+			$this->queue = array_slice(array : $this->queue,offset : - $this->maxQueueLength,preserve_keys : true);
+		endif;
 		$after = count($this->queue);
 		if($before - $after > 0):
 			Logging::log('Garbage Collection','Cleanup : '.strval($before - $after));
-			gc_collect_cycles();
+			if(time() - $collected >= 60):
+				$collected = time();
+				gc_collect_cycles();
+			endif;
 		endif;
 	}
 	public function errors(Throwable $error) : never {
