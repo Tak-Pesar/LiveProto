@@ -60,10 +60,10 @@ final class MySQL implements AbstractDB , AbstractPeers {
 		unset($this->columns[$table]);
 	}
 	public function exists(string $table,string $key) : bool {
-		return boolval(array_key_exists($key,$this->columns($table)) or array_key_exists($key,$this->columns($table,true)));
+		return boolval(array_key_exists($key,$this->columns($table)));
 	}
-	private function columns(string $table,bool $refresh = false) : array {
-		if($refresh or isset($this->columns[$table]) === false){
+	private function columns(string $table) : array {
+		if(isset($this->columns[$table]) === false){
 			$stmt = $this->connection->query('SHOW COLUMNS FROM '.$table);
 			$this->columns[$table] = array_column($stmt->fetchAll(),'Type','Field');
 		}
@@ -82,7 +82,7 @@ final class MySQL implements AbstractDB , AbstractPeers {
 		$lock = $mutex->acquire();
 		try {
 			$keys = array_keys($value);
-			foreach($value as $key=>$val){
+			foreach($value as $key => $val){
 				if($this->exists($table,$key) === false){
 					$type = Tools::inferType($val);
 					$this->connection->exec('ALTER TABLE '.$table.' ADD COLUMN IF NOT EXISTS `'.$key.'` '.$type);
