@@ -26,8 +26,7 @@ final class CachedPeers {
 		endif;
 	}
 	public function getPeer(string $type,string $by,mixed $what) : array | null {
-		$filtered = array_filter($this->datas[$type],fn(array $row) : bool => $row[$by] === $what);
-		if($found = reset($filtered)):
+		if($found = $this->findPeer($type,$by,$what)):
 			return $found;
 		elseif(isset($this->connection)):
 			$found = $this->connection->getPeer($this->name.chr(95).strtoupper($type),$by,$what);
@@ -42,14 +41,33 @@ final class CachedPeers {
 				$this->connection->setPeer($this->name.chr(95).strtoupper($type),Tools::marshal($peer));
 			endforeach;
 		else:
-			$this->datas[$type] = array_unique(array_merge($peers,$this->datas[$type]),SORT_REGULAR);
+			foreach($peers as $peer):
+				if(isset($peer['id'])):
+					$this->datas[$type][$peer['id']] = $peer;
+				else:
+					$this->datas[$type] []= $peer;
+				endif;
+			endforeach;
 		endif;
 	}
 	public function deletePeer(string $type,string $by,mixed $what) : void {
 		if(isset($this->connection)):
 			$this->connection->deletePeer($this->name.chr(95).strtoupper($type),$by,$what);
 		else:
-			$this->datas[$type] = array_filter($this->datas[$type],fn(array $row) : bool => $row[$by] !== $what);
+			$this->datas[$type] = array_filter($this->datas[$type],fn(array $row) : bool => ($row[$by] ?? null) !== $what);
+		endif;
+	}
+	private function findPeer(string $type,string $by,mixed $what) : array | null {
+		if($by === 'id' and (is_int($what) or is_string($what))):
+			$found = $this->datas[$type][$what] ?? null;
+			return (is_array($found) and $found['id'] === $what) ? $found : null;
+		else:
+			foreach($this->datas[$type] as $row):
+				if(($row[$by] ?? null) === $what):
+					return $row;
+				endif;
+			endforeach;
+			return null;
 		endif;
 	}
 	public function __debugInfo() : array {
@@ -57,6 +75,12 @@ final class CachedPeers {
 	}
 	public function __sleep() : array {
 		return array('name','datas');
+	}
+	public function __wakeup() : void {
+		foreach($this->datas as $type => $rows):
+			$this->datas[$type] = array();
+			$this->setPeers($type,array_reverse($rows));
+		endforeach;
 	}
 }
 
