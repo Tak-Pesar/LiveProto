@@ -4,8 +4,6 @@ declare(strict_types = 1);
 
 namespace Tak\Liveproto\Utils;
 
-use Tak\Liveproto\Tl\TLObject;
-
 use function Tak\Asyncio\ByteStream\getStdin;
 
 use function Tak\Asyncio\ByteStream\getStdout;
@@ -181,7 +179,7 @@ abstract class Tools {
 				$data[$key] = 'serialize:'.base64_encode(serialize($value));
 			elseif(is_string($value) and str_starts_with($value,'serialize:')):
 				$serialize = substr($value,10);
-				$data[$key] = TLObject::revive(unserialize(base64_decode($serialize)));
+				$data[$key] = unserialize(base64_decode($serialize));
 			endif;
 		endforeach;
 		return $data;
