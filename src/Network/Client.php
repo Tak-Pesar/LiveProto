@@ -6,8 +6,6 @@ namespace Tak\Liveproto\Network;
 
 use Tak\Liveproto\Tl\Caller;
 
-use Tak\Liveproto\Tl\DocBuilder;
-
 use Tak\Liveproto\Utils\Tools;
 
 use Tak\Liveproto\Utils\Settings;
@@ -31,6 +29,8 @@ use Tak\Liveproto\Enums\Authentication;
 use Tak\Liveproto\Enums\MTProtoKeepAlive;
 
 use Tak\Liveproto\Filters\Filter;
+
+use Tak\Liveproto\Tl\Schema;
 
 use Tak\Asyncio\Loop;
 
@@ -75,7 +75,7 @@ final class Client extends Caller implements Stringable {
 			$this->load->api_hash = $settings->getApiHash();
 		endif;
 		$this->mutex = new Mutex;
-		$this->dcOptions = array(new \Tak\Liveproto\Tl\Types\Other\DcOption(['id'=>$this->load->dc,'ip_address'=>$this->load->ip,'port'=>$this->load->port,'client'=>$this,'media_only'=>boolval($this->load->media_only),'expires_at'=>$this->load->expires_at]));
+		$this->dcOptions = array(Schema::create('dcOption',['id'=>$this->load->dc,'ip_address'=>$this->load->ip,'port'=>$this->load->port,'client'=>$this,'media_only'=>boolval($this->load->media_only),'expires_at'=>$this->load->expires_at]));
 		$proxy = $this->settings->getProxy();
 		$this->mtproxy = (is_null($proxy) === false and strtoupper($proxy['type']) === 'MTPROXY') ? $this->inputClientProxy(address : parse_url($proxy['address'],PHP_URL_HOST),port : parse_url($proxy['address'],PHP_URL_PORT)) : null;
 	}
@@ -106,7 +106,7 @@ final class Client extends Caller implements Stringable {
 	}
 	public function setDC(string $ip,int $port,int $id) : void {
 		list($this->load->ip,$this->load->port,$this->load->dc) = func_get_args();
-		$this->dcOptions = array(new \Tak\Liveproto\Tl\Types\Other\DcOption(['id'=>$id,'ip_address'=>$ip,'port'=>$port,'client'=>$this,'media_only'=>boolval($this->load->media_only),'expires_at'=>$this->load->expires_at]));
+		$this->dcOptions = array(Schema::create('dcOption',['id'=>$id,'ip_address'=>$ip,'port'=>$port,'client'=>$this,'media_only'=>boolval($this->load->media_only),'expires_at'=>$this->load->expires_at]));
 	}
 	public function changeDC(int $dc_id) : void {
 		Logging::log('Client','Try change dc ...');
@@ -213,7 +213,7 @@ final class Client extends Caller implements Stringable {
 		return $this->load->step;
 	}
 	public function layer(bool $secret = false) : int {
-		return DocBuilder::layer($secret);
+		return Schema::layer($secret);
 	}
 	public function registerFilteredFunctions() : void {
 		$functions = get_defined_functions();

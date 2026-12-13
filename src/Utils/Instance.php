@@ -114,8 +114,14 @@ abstract class Instance implements Stringable , JsonSerializable , ArrayAccess {
 		$space = lcfirst(array_pop($split));
 		return strval($space === 'other' ? $name : $space.chr(46).$name);
 	}
+	static public function is(mixed $object,string ...$classes) : bool {
+		return $object instanceof self and in_array($object->getClass(),$classes,true);
+	}
+	public function with(array $dictionary) : static {
+		return new static($dictionary);
+	}
 	public function clone(string | object $object,bool $deep = false) : object {
-		$cloned = new $object($this->sdtClass);
+		$cloned = $object instanceof self ? $object->with($this->sdtClass) : new $object($this->sdtClass);
 		if($cloned instanceof self):
 			$cloned = $cloned->setClient($this->getClient());
 			if($deep):

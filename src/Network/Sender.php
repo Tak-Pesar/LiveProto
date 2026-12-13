@@ -196,9 +196,7 @@ final class Sender {
 										$this->handler->saveAccessHash($object->result);
 									endif;
 									if(isset($object->result->vector) and is_callable($object->result->vector)):
-										$constructor = $request->getConstructor();
-										$comments = Tl::parseDocComment($constructor);
-										$return = Tl::parseType($comments['return']);
+										$return = Tl::parseType(Tl::parseReturn($request->getConstructor()));
 										$object->result = call_user_func($object->result->vector,$return['type'],true);
 									endif;
 									if(isset($object->result->bool) and is_callable($object->result->bool)):

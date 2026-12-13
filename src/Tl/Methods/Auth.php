@@ -14,6 +14,8 @@ use Tak\Liveproto\Enums\Authentication;
 
 use Tak\Liveproto\Attributes\Type;
 
+use Tak\Liveproto\Utils\Instance;
+
 use Tak\Attributes\Common\Vector;
 
 use Tak\Attributes\Common\Is;
@@ -26,7 +28,7 @@ trait Auth {
 					return $this->resend_code();
 				endif;
 				$this->load->phonecodehash = $result->phone_code_hash;
-				if($result->type instanceof \Tak\Liveproto\Tl\Types\Auth\SentCodeTypeSetUpEmailRequired):
+				if(Instance::is($result->type,'auth.sentCodeTypeSetUpEmailRequired')):
 					$this->load->step = Authentication::NEED_EMAIL;
 				else:
 					$this->load->step = Authentication::NEED_CODE;
@@ -71,9 +73,9 @@ trait Auth {
 		if(is_null($code) === false):
 			try {
 				$result = $this->auth->signIn(phone_code : strval($code),email_verification : $email,phone_number : $this->load->phonenumber,phone_code_hash : $this->load->phonecodehash);
-				if($result instanceof \Tak\Liveproto\Tl\Types\Auth\Authorization):
+				if(Instance::is($result,'auth.authorization')):
 					$this->load->step = Authentication::LOGIN;
-				elseif($result instanceof \Tak\Liveproto\Tl\Types\Auth\AuthorizationSignUpRequired):
+				elseif(Instance::is($result,'auth.authorizationSignUpRequired')):
 					$this->load->step = Authentication::NEED_SIGNUP;
 				endif;
 			} catch(\Throwable $error){
@@ -171,11 +173,11 @@ trait Auth {
 	protected function wait_token(#[Vector(new Is('int'))] array $except_ids = array(),int $timeout = 30) : void {
 		$this->fetchUpdate(updates : array('updateLoginToken'),timeout : $timeout)->await();
 		$loginToken = $this->auth->exportLoginToken(except_ids : $except_ids,api_id : $this->load->api_id,api_hash : $this->load->api_hash);
-		if($loginToken instanceof \Tak\Liveproto\Tl\Types\Auth\LoginTokenMigrateTo):
+		if(Instance::is($loginToken,'auth.loginTokenMigrateTo')):
 			$this->changeDC($loginToken->dc_id);
 			$loginToken = $this->auth->importLoginToken(token : $loginToken->token);
 		endif;
-		if($loginToken instanceof \Tak\Liveproto\Tl\Types\Auth\LoginTokenSuccess):
+		if(Instance::is($loginToken,'auth.loginTokenSuccess')):
 			$this->load->step = Authentication::LOGIN;
 		endif;
 	}

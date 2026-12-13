@@ -31,6 +31,9 @@
         }
     ],
     "minimum-stability": "beta",
+    "extra": {
+        "tl": "schema"
+    },
     "require": {
         "php-64bit": ">=8.4",
         "taknone/asyncio": "*",

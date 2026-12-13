@@ -12,6 +12,10 @@ use Tak\Liveproto\Tl\Pagination;
 
 use Tak\Liveproto\Attributes\Type;
 
+use Tak\Liveproto\Utils\Instance;
+
+use Tak\Liveproto\Tl\Schema;
+
 use Iterator;
 
 use Closure;
@@ -143,20 +147,20 @@ trait Dialog {
 			try {
 				$difference = $this->updates->getDifference(pts : $pts,date : $date,qts : $qts,pts_total_limit : $total_limit,pts_limit : $pts_limit,qts_limit : $qts_limit,timeout : 3);
 			} catch(\Throwable $error){
-				$difference = new \Tak\Liveproto\Tl\Types\Updates\DifferenceEmpty;
+				$difference = Schema::create('updates.differenceEmpty');
 			}
-			if($difference instanceof \Tak\Liveproto\Tl\Types\Updates\Difference):
+			if(Instance::is($difference,'updates.difference')):
 				$pts = $difference->state->pts;
 				$date = $difference->state->date;
 				$qts = $difference->state->qts;
-			elseif($difference instanceof \Tak\Liveproto\Tl\Types\Updates\DifferenceSlice):
+			elseif(Instance::is($difference,'updates.differenceSlice')):
 				$pts = $difference->intermediate_state->pts;
 				$date = $difference->intermediate_state->date;
 				$qts = $difference->intermediate_state->qts;
-			elseif($difference instanceof \Tak\Liveproto\Tl\Types\Updates\DifferenceTooLong):
+			elseif(Instance::is($difference,'updates.differenceTooLong')):
 				$pts = $deep ? $this->search_pts($pts,$difference->pts,$qts,$date) : $difference->pts;
 				continue;
-			elseif($difference instanceof \Tak\Liveproto\Tl\Types\Updates\DifferenceEmpty):
+			elseif(Instance::is($difference,'updates.differenceEmpty')):
 				break;
 			else:
 				throw new Exception('Unknown difference update !');
@@ -174,16 +178,16 @@ trait Dialog {
 		while(true):
 			Logging::log('Channel Difference','pts = '.$pts.' & limit = '.$limit.' & channel id = '.$this->get_peer_id($inputChannel));
 			$difference = $this->updates->getChannelDifference(channel : $inputChannel,filter : is_null($filter) ? $this->channelMessagesFilterEmpty() : $filter,pts : $pts,limit : $limit,force : true);
-			if($difference instanceof \Tak\Liveproto\Tl\Types\Updates\ChannelDifference):
+			if(Instance::is($difference,'updates.channelDifference')):
 				$pts = $difference->pts;
-			elseif($difference instanceof \Tak\Liveproto\Tl\Types\Updates\ChannelDifferenceTooLong):
+			elseif(Instance::is($difference,'updates.channelDifferenceTooLong')):
 				if(isset($difference->dialog->pts) and is_null($difference->final)):
 					$pts = $difference->dialog->pts;
 					continue;
 				else:
 					break;
 				endif;
-			elseif($difference instanceof \Tak\Liveproto\Tl\Types\Updates\ChannelDifferenceEmpty):
+			elseif(Instance::is($difference,'updates.channelDifferenceEmpty')):
 				break;
 			else:
 				throw new Exception('Unknown channel difference update !');
@@ -205,9 +209,9 @@ trait Dialog {
 				$difference = $this->updates->getDifference(pts : $pts,date : $date,qts : $qts,pts_total_limit : 0x7fffffff,timeout : 3);
 			} catch(\Throwable $error){
 				Logging::log('Difference',$error->getMessage(),E_WARNING);
-				$difference = new \Tak\Liveproto\Tl\Types\Updates\DifferenceTooLong;
+				$difference = Schema::create('updates.differenceTooLong');
 			}
-			if($difference instanceof \Tak\Liveproto\Tl\Types\Updates\DifferenceTooLong):
+			if(Instance::is($difference,'updates.differenceTooLong')):
 				$bottom = $pts + 1;
 			else:
 				$top = $pts - 1;
