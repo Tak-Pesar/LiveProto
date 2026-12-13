@@ -210,9 +210,8 @@ final class Binary implements Stringable {
 		return $this;
 	}
 	public function __debugInfo() : array {
-		$class = strval($this);
 		return array(
-			'class'=>class_exists($class) ? new $class : null,
+			'class'=>strval($this),
 			'bytes'=>$this->data
 		);
 	}

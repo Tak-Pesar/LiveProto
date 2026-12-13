@@ -8,8 +8,6 @@ use Tak\Liveproto\Filters\Filter;
 
 use Tak\Liveproto\Handlers\Events;
 
-use Tak\Liveproto\Utils\StringTools;
-
 use Tak\Liveproto\Utils\Instance;
 
 final class Messages extends Filter {

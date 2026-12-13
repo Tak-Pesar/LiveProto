@@ -24,6 +24,8 @@ use Tak\Liveproto\Utils\Settings;
 
 use Tak\Liveproto\Tl\MTRequest;
 
+use Tak\Liveproto\Tl\Schema;
+
 use Tak\Liveproto\Parser\Tl;
 
 use Tak\Liveproto\Enums\NonRpcResult;
@@ -305,9 +307,9 @@ final class Sender {
 		return array($mtResponse->binary,$salt,$session_id,$mtResponse->messageId,$mtResponse->sequence);
 	}
 	public function processMessage(Binary $reader,int $message_id,int $sequence) : void {
-		$object = strval($reader);
 		$constructorId = $reader->readInt();
-		Logging::log('Process Message',(class_exists($object) ? 'Object : '.$object : 'Constructor Number : 0x'.dechex($constructorId)).' , Message ID : '.$message_id.' , Sequence : '.$sequence);
+		$object = Schema::find($constructorId)?->name;
+		Logging::log('Process Message',(is_null($object) ? 'Constructor Number : 0x'.dechex($constructorId) : 'Object : '.$object).' , Message ID : '.$message_id.' , Sequence : '.$sequence);
 		# pong#347773c5 msg_id:long ping_id:long = Pong; #
 		if($constructorId == 0x347773c5):
 			$msg_id = $reader->readLong();

@@ -28,14 +28,14 @@ class MTRequest implements Stringable {
 	public function __construct(string | Instance | Binary $tl,public ? int $messageId = null,public mixed $identifier = null,public ? int $sequence = null,public bool $contentRelated = true,public bool $keepOldSalt = false,public float $timeout = 0,public ? object $cancellation = null){
 		if(is_string($tl)):
 			list($what,$space,$name) = array_pad(array_map(strtolower(...),explode(chr(46),$tl,3)),-3,null);
-			if(in_array($space,['functions','types','cores'])):
+			if(in_array($space,['functions','types'])):
 				$what = $space;
 				$space = null;
 			endif;
-			$name = strval(is_null($space) || $space === 'other' ? $name : $space.chr(46).$name);
+			$name = strval(is_null($space) ? $name : $space.chr(46).$name);
 			$descriptor = match($what){
 				'functions' => Schema::method($name),
-				'types' , 'cores' => Schema::constructor($name),
+				'types' => Schema::constructor($name),
 				default => Schema::method($name) ?? Schema::constructor($name)
 			};
 			$tl = $descriptor?->create();
