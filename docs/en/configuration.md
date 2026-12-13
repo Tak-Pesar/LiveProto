@@ -41,11 +41,11 @@ $settings->setDC(1);
 $settings->setProtocol(Tak\Liveproto\Enums\ProtocolType::TcpFull);
 $settings->setProxy(type : 'socks5',address : '127.0.0.1:443',username : 'ProxyUser',password : 'ProxyPassword');
 $settings->setTakeout(message_users : true,message_chats : true,message_megagroups : true,message_channels : true);
-$params = new \Tak\Liveproto\Tl\Types\Other\JsonObject([
+$params = \Tak\Liveproto\Tl\Schema::create('jsonObject',[
 	'value'=>array(
-		new \Tak\Liveproto\Tl\Types\Other\JsonObjectValue([
+		\Tak\Liveproto\Tl\Schema::create('jsonObjectValue',[
 			'key'=>'tz_offset',
-			'value'=>new \Tak\Liveproto\Tl\Types\Other\JsonNumber([
+			'value'=>\Tak\Liveproto\Tl\Schema::create('jsonNumber',[
 				'value'=>(float) (new DateTime('now',new DateTimeZone(date_default_timezone_get())))->getOffset()
 			])
 		])

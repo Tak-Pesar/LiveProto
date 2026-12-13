@@ -12,6 +12,8 @@ use Tak\Liveproto\Utils\Helper;
 
 use Tak\Liveproto\Utils\Tools;
 
+use Tak\Liveproto\Utils\Memory;
+
 use Tak\Asyncio\Sync\Mutex;
 
 use function Tak\Asyncio\File\isFile;
@@ -195,7 +197,7 @@ final class Session {
 		$this->content['id'] = is_null($id) ? Helper::generateRandomLong() : $id;
 		$this->content['sequence'] = 0;
 		$this->content['last_msg_id'] = 0;
-		gc_collect_cycles();
+		Memory::cleanup();
 	}
 	public function getServerTime() : int {
 		return intval(time() + $this->content['time_offset']);

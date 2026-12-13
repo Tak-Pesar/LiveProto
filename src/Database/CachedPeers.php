@@ -6,6 +6,8 @@ namespace Tak\Liveproto\Database;
 
 use Tak\Liveproto\Utils\Tools;
 
+use Tak\Liveproto\Tl\TLObject;
+
 final class CachedPeers {
 	private array $datas;
 	protected ? object $connection = null;
@@ -61,7 +63,7 @@ final class CachedPeers {
 	public function __wakeup() : void {
 		foreach($this->datas as $type => $rows):
 			$this->datas[$type] = array();
-			$this->setPeers($type,array_reverse($rows));
+			$this->setPeers($type,array_reverse(TLObject::revive($rows)));
 		endforeach;
 	}
 }

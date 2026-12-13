@@ -4,6 +4,8 @@ declare(strict_types = 1);
 
 namespace Tak\Liveproto\Database;
 
+use Tak\Liveproto\Tl\TLObject;
+
 use Tak\Asyncio\Loop;
 
 use ArrayAccess;
@@ -90,6 +92,14 @@ final class Content implements ArrayAccess {
 			'lastsave'=>$this->lastsave,
 			'data'=>$this->data
 		);
+	}
+	public function __unserialize(array $data) : void {
+		$property = fn(string $name,mixed $default) : mixed => $data[$name] ?? $data[chr(0).chr(42).chr(0).$name] ?? $default;
+		$this->pending = strval(null);
+		$this->cloned = boolval($property('cloned',false));
+		$this->savetime = floatval($property('savetime',0));
+		$this->lastsave = floatval($property('lastsave',microtime(true)));
+		$this->data = TLObject::revive($property('data',array()));
 	}
 	/*
 	public function __wakeup() : void {
