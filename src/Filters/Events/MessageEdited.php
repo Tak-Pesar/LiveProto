@@ -15,7 +15,7 @@ final class MessageEdited extends Filter {
 		$this->items = $filters;
 	}
 	public function apply(object $update) : object | false {
-		if(Instance::is($update,'updateEditMessage') or Instance::is($update,'updateEditChannelMessage') or Instance::is($update,'updateBotEditBusinessMessage')):
+		if(Instance::is($update,'updateEditMessage','updateEditChannelMessage','updateBotEditBusinessMessage')):
 			$messages = new Messages(...$this->items);
 			return $messages->apply($update);
 		else:

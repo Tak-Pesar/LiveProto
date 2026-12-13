@@ -280,7 +280,7 @@ trait Buttons {
 		$index = (is_null($i) === false and is_null($j)) ? $i : null;
 		$x = 0;
 		$y = 0;
-		if(Instance::is($reply_markup,'replyKeyboardMarkup') or Instance::is($reply_markup,'replyInlineMarkup')):
+		if(Instance::is($reply_markup,'replyKeyboardMarkup','replyInlineMarkup')):
 			foreach($reply_markup->rows as $row):
 				foreach($row->buttons as $button):
 					if(is_null($index) === false and $index === ($x + $y)):

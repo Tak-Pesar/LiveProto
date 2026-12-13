@@ -15,7 +15,7 @@ final class CallbackQuery extends Filter {
 		$this->items = $filters;
 	}
 	public function apply(object $update) : object | false {
-		if(Instance::is($update,'updateBotCallbackQuery') or Instance::is($update,'updateInlineBotCallbackQuery') or Instance::is($update,'updateBusinessBotCallbackQuery')):
+		if(Instance::is($update,'updateBotCallbackQuery','updateInlineBotCallbackQuery','updateBusinessBotCallbackQuery')):
 			$applies = array_map(static fn(Filter $filter) : mixed => $filter->apply($update),$this->items);
 			$event = Events::copy($update);
 			$event->addBoundMethods = $this->boundMethods(...);

@@ -548,13 +548,13 @@ final class Interfaces {
 				case 'Tak\\Liveproto\\Filters\\Interfaces\\NotMessage':
 					return boolval(Instance::is($update->message,'message')) === false;
 				case 'Tak\\Liveproto\\Filters\\Interfaces\\Callback':
-					return boolval(Instance::is($update,'updateBotCallbackQuery') or Instance::is($update,'updateInlineBotCallbackQuery') or Instance::is($update,'updateBusinessBotCallbackQuery')) === true;
+					return boolval(Instance::is($update,'updateBotCallbackQuery','updateInlineBotCallbackQuery','updateBusinessBotCallbackQuery')) === true;
 				case 'Tak\\Liveproto\\Filters\\Interfaces\\NotCallback':
-					return boolval(Instance::is($update,'updateBotCallbackQuery') or Instance::is($update,'updateInlineBotCallbackQuery') or Instance::is($update,'updateBusinessBotCallbackQuery')) === false;
+					return boolval(Instance::is($update,'updateBotCallbackQuery','updateInlineBotCallbackQuery','updateBusinessBotCallbackQuery')) === false;
 				case 'Tak\\Liveproto\\Filters\\Interfaces\\Inline':
-					return boolval(Instance::is($update,'updateBotInlineQuery') or Instance::is($update,'updateInlineBotCallbackQuery') or Instance::is($update,'updateBotInlineSend')) === true;
+					return boolval(Instance::is($update,'updateBotInlineQuery','updateInlineBotCallbackQuery','updateBotInlineSend')) === true;
 				case 'Tak\\Liveproto\\Filters\\Interfaces\\NotInline':
-					return boolval(Instance::is($update,'updateBotInlineQuery') or Instance::is($update,'updateInlineBotCallbackQuery') or Instance::is($update,'updateBotInlineSend')) === false;
+					return boolval(Instance::is($update,'updateBotInlineQuery','updateInlineBotCallbackQuery','updateBotInlineSend')) === false;
 				default:
 					$update->is_custom = $isCustom;
 					return true;

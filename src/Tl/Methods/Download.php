@@ -478,7 +478,7 @@ trait Download {
 		? string $iv = null,
 		TransferKind $transfer_kind = TransferKind::FILE
 	) : mixed {
-		if(Instance::is($file,'user') or Instance::is($file,'chat') or Instance::is($file,'channel')):
+		if(Instance::is($file,'user','chat','channel')):
 			$size = -1;
 			$peer = $this->get_input_peer($file->id);
 			$photo = $file->photo ? $file->photo : throw new \InvalidArgumentException('The user does not contain the photo property !');
@@ -488,7 +488,7 @@ trait Download {
 		elseif(Instance::is($file,'userFull')):
 			$photo = $file->profile_photo ? $file->profile_photo : throw new \InvalidArgumentException('The user does not contain the profile photo property !');
 			return $this->download_photo($to,$photo,$big,$progresscallback,$key,$iv,$transfer_kind);
-		elseif(Instance::is($file,'chatFull') or Instance::is($file,'channelFull')):
+		elseif(Instance::is($file,'chatFull','channelFull')):
 			$photo = $file->chat_photo ? $file->chat_photo : throw new \InvalidArgumentException('The user does not contain the chat photo property !');
 			return $this->download_photo($to,$photo,$big,$progresscallback,$key,$iv);
 		else:
@@ -614,15 +614,15 @@ trait Download {
 		TransferKind $transfer_kind = TransferKind::FILE
 	) : mixed {
 		try {
-			if(Instance::is($media,'messageMediaContact') or Instance::is($media,'inputMediaContact') or Instance::is($media,'botInlineMessageMediaContact') or Instance::is($media,'inputBotInlineMessageMediaContact')):
+			if(Instance::is($media,'messageMediaContact','inputMediaContact','botInlineMessageMediaContact','inputBotInlineMessageMediaContact')):
 				return $this->download_contact($destination,$media,$progresscallback,$key,$iv,$transfer_kind);
-			elseif(Instance::is($media,'webDocument') or Instance::is($media,'webDocumentNoProxy')):
+			elseif(Instance::is($media,'webDocument','webDocumentNoProxy')):
 				return $this->download_web_document($destination,$media,$progresscallback,$key,$iv,$transfer_kind);
-			elseif(Instance::is($media,'messageMediaDocument') or Instance::is($media,'document')):
+			elseif(Instance::is($media,'messageMediaDocument','document')):
 				return $this->download_document($destination,$media,$thumb,$big,$progresscallback,$key,$iv,$transfer_kind);
-			elseif(Instance::is($media,'messageMediaPhoto') or Instance::is($media,'photo')):
+			elseif(Instance::is($media,'messageMediaPhoto','photo')):
 				return $this->download_photo($destination,$media,$big,$progresscallback,$key,$iv,$transfer_kind);
-			elseif(Instance::is($media,'updateNewEncryptedMessage') or Instance::is($media,'secret.decryptedMessage') or Instance::is($media,'encryptedFile')):
+			elseif(Instance::is($media,'updateNewEncryptedMessage','secret.decryptedMessage','encryptedFile')):
 				return $this->download_secret_file($destination,$media,$progresscallback,$key,$iv,$transfer_kind);
 			else:
 				return $this->download_profile_photo($destination,$media,$big,$progresscallback,$key,$iv,$transfer_kind);
