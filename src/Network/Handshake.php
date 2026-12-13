@@ -110,7 +110,7 @@ final class Handshake {
 			Security::checkG(strval($g),$dhPrime);
 			Security::checkG(strval($g_a),$dhPrime,true);
 			Security::checkG(strval($g_b),$dhPrime,true);
-			$clientDHData = Schema::create('clientDHInnerData')(nonce : $nonce,server_nonce : $serverNonce,retry_id : $retryId,g_b : gmp_export($g_b));
+			$clientDHData = Schema::create('clientDHInnerData')->request(nonce : $nonce,server_nonce : $serverNonce,retry_id : $retryId,g_b : gmp_export($g_b));
 			$data = $clientDHData->read();
 			$clientDhEncrypted = Aes::encrypt(sha1($data,true).$data,$key,$iv);
 			Logging::log('Aes','Encrypt ige length = '.strlen($clientDhEncrypted));
