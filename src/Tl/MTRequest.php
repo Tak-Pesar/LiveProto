@@ -51,14 +51,14 @@ class MTRequest implements Stringable {
 	public function withParameters(mixed ...$arguments) : self {
 		if(is_null($this->tl) === false):
 			$this->tl = $this->tl->with($arguments);
-			$this->binary = $this->tl->stream();
+			$this->getBinary(true);
 			return $this;
 		else:
 			throw new \InvalidArgumentException('This request does not assign a new parameter');
 		endif;
 	}
 	public function getBinary(bool $renew = false) : Binary {
-		$this->binary = ($renew || is_null($this->binary)) ? $this->tl->stream() : $this->binary;
+		$this->binary = ($renew || is_null($this->binary)) ? $this->tl->write(new Binary(true)) : $this->binary;
 		return $this->binary;
 	}
 	public function getConstructor() : Instance {

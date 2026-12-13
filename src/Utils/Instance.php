@@ -55,16 +55,6 @@ abstract class Instance implements Stringable , JsonSerializable , ArrayAccess {
 			throw new \Exception('The object does not have a request and response method !');
 		endif;
 	}
-	public function stream(bool $resolveKeys = false) : Binary {
-		return $this->request(...$this->sdtClass);
-	}
-	public function read() : string {
-		return $this->stream()->read();
-	}
-	public function write(Binary $writer) : Binary {
-		$writer->write($this->read());
-		return $writer;
-	}
 	public function __sleep() : array {
 		return array('sdtClass');
 	}
@@ -114,15 +104,9 @@ abstract class Instance implements Stringable , JsonSerializable , ArrayAccess {
 	public function with(array $dictionary) : static {
 		return new static($dictionary);
 	}
-	public function clone(string | object $object,bool $deep = false) : object {
-		$cloned = $object instanceof self ? $object->with($this->sdtClass) : new $object($this->sdtClass);
-		if($cloned instanceof self):
-			$cloned = $cloned->setClient($this->getClient());
-			if($deep):
-				$cloned = $cloned->stream(true)->readObject();
-			endif;
-		endif;
-		return $cloned;
+	public function clone(string | object $object) : object {
+		$cloned = $object instanceof self ? $object->with($this->fields()) : new $object($this->fields());
+		return $cloned instanceof self ? $cloned->setClient($this->getClient()) : $cloned;
 	}
 	public function setClient(object | null $client) : self {
 		if(is_null($client)):
