@@ -56,6 +56,8 @@ trait Dialog {
 						# messages.savedDialogsNotModified#c01f6fe8 count:int = messages.SavedDialogs; #
 						case 'messages.savedDialogsNotModified':
 							return array();
+						default:
+							return array();
 					endswitch;
 				};
 			else:
@@ -77,6 +79,8 @@ trait Dialog {
 							return $this->parse_dialogs($results);
 						# messages.savedDialogsNotModified#c01f6fe8 count:int = messages.SavedDialogs; #
 						case 'messages.savedDialogsNotModified':
+							return array();
+						default:
 							return array();
 					endswitch;
 				};
@@ -127,6 +131,8 @@ trait Dialog {
 						# messages.dialogsNotModified#f0e3e596 count:int = messages.Dialogs; #
 						case 'messages.dialogsNotModified':
 							return array();
+						default:
+							return array();
 					endswitch;
 				};
 			endif;
@@ -163,7 +169,7 @@ trait Dialog {
 			elseif(Instance::is($difference,'updates.differenceEmpty')):
 				break;
 			else:
-				throw new Exception('Unknown difference update !');
+				throw new \Exception('Unknown difference update !');
 			endif;
 			yield $difference;
 		endwhile;
@@ -190,7 +196,7 @@ trait Dialog {
 			elseif(Instance::is($difference,'updates.channelDifferenceEmpty')):
 				break;
 			else:
-				throw new Exception('Unknown channel difference update !');
+				throw new \Exception('Unknown channel difference update !');
 			endif;
 			yield $difference;
 			if($difference->final) break;
