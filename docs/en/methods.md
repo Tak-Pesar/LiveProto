@@ -1199,7 +1199,7 @@ The result of the transfer, varying by transfer kind ( path, generator, or HTTP 
 
 ##### <pre>Example</pre>
 ```php
-$encryptedMessage = $client->fetchUpdate(array('updateNewEncryptedMessage','updateEncryption'),callback : fn(object $update) : bool => $update->message->file instanceof \Tak\Liveproto\Tl\Types\Other\EncryptedFile,timeout : 100)->await();
+$encryptedMessage = $client->fetchUpdate(array('updateNewEncryptedMessage','updateEncryption'),callback : fn(object $update) : bool => \Tak\Liveproto\Utils\Instance::is($update->message->file,'encryptedFile'),timeout : 100)->await();
 
 $path = $client->download_secret_file(to : './file',file : $encryptedMessage);
 

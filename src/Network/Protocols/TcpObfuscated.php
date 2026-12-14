@@ -12,8 +12,6 @@ use Tak\Liveproto\Network\TcpClient;
 
 use Tak\Liveproto\Network\Protocols\TcpPaddedIntermediate;
 
-use Tak\Liveproto\Utils\Logging;
-
 final class TcpObfuscated {
 	private TcpPaddedIntermediate $protocol;
 	protected Obfuscation $obfuscation;

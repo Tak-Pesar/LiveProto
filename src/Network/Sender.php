@@ -18,11 +18,13 @@ use Tak\Liveproto\Utils\Helper;
 
 use Tak\Liveproto\Utils\Logging;
 
+use Tak\Liveproto\Utils\Memory;
+
 use Tak\Liveproto\Utils\Settings;
 
-use Tak\Liveproto\Tl\All;
-
 use Tak\Liveproto\Tl\MTRequest;
+
+use Tak\Liveproto\Tl\Schema;
 
 use Tak\Liveproto\Parser\Tl;
 
@@ -196,9 +198,7 @@ final class Sender {
 										$this->handler->saveAccessHash($object->result);
 									endif;
 									if(isset($object->result->vector) and is_callable($object->result->vector)):
-										$constructor = $request->getConstructor();
-										$comments = Tl::parseDocComment($constructor);
-										$return = Tl::parseType($comments['return']);
+										$return = Tl::parseType($request->getConstructor()->getType());
 										$object->result = call_user_func($object->result->vector,$return['type'],true);
 									endif;
 									if(isset($object->result->bool) and is_callable($object->result->bool)):
@@ -307,9 +307,9 @@ final class Sender {
 		return array($mtResponse->binary,$salt,$session_id,$mtResponse->messageId,$mtResponse->sequence);
 	}
 	public function processMessage(Binary $reader,int $message_id,int $sequence) : void {
-		$object = strval($reader);
 		$constructorId = $reader->readInt();
-		Logging::log('Process Message',(class_exists($object) ? 'Object : '.$object : 'Constructor Number : 0x'.dechex($constructorId)).' , Message ID : '.$message_id.' , Sequence : '.$sequence);
+		$object = Schema::find($constructorId)?->name;
+		Logging::log('Process Message',(is_null($object) ? 'Constructor Number : 0x'.dechex($constructorId) : 'Object : '.$object).' , Message ID : '.$message_id.' , Sequence : '.$sequence);
 		# pong#347773c5 msg_id:long ping_id:long = Pong; #
 		if($constructorId == 0x347773c5):
 			$msg_id = $reader->readLong();
@@ -575,8 +575,8 @@ final class Sender {
 		$after = count($this->queue);
 		if($before - $after > 0):
 			Logging::log('Garbage Collection','Cleanup : '.strval($before - $after));
-			gc_collect_cycles();
 		endif;
+		Memory::cleanup();
 	}
 	public function errors(Throwable $error) : never {
 		Logging::log('Sender',$error->getMessage(),E_ERROR);
