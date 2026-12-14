@@ -651,7 +651,7 @@ trait Download {
 			default => throw new \InvalidArgumentException('Invalid photoSize for get cache of it !')
 		};
 	}
-	protected function photoCachedIgnore(#[Vector(new Type('PhotoSize'))] array $photoSizes) : object {
+	protected function photoCachedIgnore(#[Vector(new Type('PhotoSize'))] array $photoSizes) : array {
 		$photoSizes = array_filter($photoSizes,fn(object $photoSize) : bool => in_array($photoSize->getClass(),array('photoCachedSize','photoStrippedSize')) === false);
 		if(empty($photoSizes)):
 			throw new \InvalidArgumentException('There is no PhotoSize that does not require caching');
