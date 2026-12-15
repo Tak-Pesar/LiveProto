@@ -22,7 +22,7 @@ final class PostgreSQL implements AbstractDB , AbstractPeers {
 
 	public function __construct(string $server,string $username,string $password,string $database){
 		$url = parse_url('postgresql://'.$server);
-		$this->connection = connect(new Config(driver : 'postgresql',host : trim($url['host'] ?? $server,'[]'),port : $url['port'] ?? null,username : $username,password : $password,database : $database));
+		$this->connection = connect(new Config(driver : 'postgresql',host : trim($url['host'] ?? $server,chr(91).chr(93)),port : $url['port'] ?? null,username : $username,password : $password,database : $database));
 	}
 	public function init(string $table) : bool {
 		if($this->tables($table) and $this->connection->query('SELECT * FROM "'.$table.'" LIMIT 1')->first()):
