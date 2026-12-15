@@ -15,7 +15,7 @@ final class MongoDB implements AbstractDB , AbstractPeers {
 
 	public function __construct(string $server,string $username,string $password,string $database){
 		$url = parse_url('mongodb://'.$server);
-		$this->connection = connect(new Config(driver : 'mongodb',host : trim($url['host'] ?? $server,'[]'),port : $url['port'] ?? null,username : empty($username) ? null : $username,password : empty($username) ? null : $password,database : $database));
+		$this->connection = connect(new Config(driver : 'mongodb',host : trim($url['host'] ?? $server,chr(91).chr(93)),port : $url['port'] ?? null,username : empty($username) ? null : $username,password : empty($username) ? null : $password,database : $database));
 	}
 	public function init(string $table) : bool {
 		if($this->connection->collection($table)->findOne(['_id'=>0])):
