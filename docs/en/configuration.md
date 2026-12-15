@@ -58,7 +58,7 @@ $settings->setMaxSizeLog(100 * 1024 * 1024);
 $settings->setPathLog('Liveproto.log');
 
 
-/* If you want to use MySQL */
+/* If you want to use MySQL / PostgreSQL / MongoDB / Redis */
 $settings->setServer('localhost');
 $settings->setUsername('Username');
 $settings->setPassword('Password');
@@ -311,7 +311,7 @@ You can set the log file path in which file the logs are saved
 - Type : `Integer` <kbd>optional</kbd>
 - Default : `localhost`
 
-The IP of the server on which the database is to be set
+The IP of the server on which the database is to be set, You can also add the port to it ( like : `127.0.0.1:3307` )
 
 ### Username
 
@@ -330,4 +330,4 @@ Your database password
 - Type : `String` <kbd>optional</kbd>
 - Default : `$Username`
 
-Your database name, By default, the database username value is set for it
+Your database name, By default, the database username value is set for it ( For Redis it is the number of the database )
