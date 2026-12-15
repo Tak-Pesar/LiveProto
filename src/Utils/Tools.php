@@ -224,6 +224,15 @@ abstract class Tools {
 		 */
 		return boolval(preg_match('/^[\p{L}_][\p{L}\p{N}_\$]{0,63}$/u',$name));
 	}
+	static public function is_valid_postgresql_identifier_unicode(string $name) : bool {
+		return boolval(preg_match('/^[\p{L}_][\p{L}\p{N}_\$]*$/u',$name) and strlen($name) <= 55);
+	}
+	static public function is_valid_mongodb_identifier_unicode(string $name) : bool {
+		return boolval(preg_match('/^[\p{L}_][\p{L}\p{N}_]{0,63}$/u',$name));
+	}
+	static public function is_valid_redis_identifier_unicode(string $name) : bool {
+		return boolval(preg_match('/^[\p{L}\p{N}_\$]{1,64}$/u',$name));
+	}
 	static public function base64_url_encode(string $string) : string {
 		return rtrim(strtr(base64_encode($string),chr(43).chr(47),chr(45).chr(95)),chr(61));
 	}
