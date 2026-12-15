@@ -27,11 +27,7 @@ final class SQLite implements AbstractDB , AbstractPeers {
 		if($this->connection->query('SELECT name FROM sqlite_master WHERE type = \'table\' AND name = '.chr(39).$table.chr(39))->first()):
 			return false;
 		else:
-			$this->connection->query(
-				'CREATE TABLE IF NOT EXISTS '.$table.' (
-				`id` BIGINT NOT NULL DEFAULT 0
-				)'
-			);
+			$this->connection->query('CREATE TABLE IF NOT EXISTS '.$table.' (`id` BIGINT NOT NULL DEFAULT 0)');
 			$this->connection->query('INSERT OR IGNORE INTO '.$table.' (`id`) VALUES (:id)',['id'=>0]);
 			return true;
 		endif;
