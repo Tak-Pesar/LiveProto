@@ -19,7 +19,7 @@ final class Redis implements AbstractDB , AbstractPeers {
 
 	public function __construct(string $server,string $username,string $password,string $database){
 		$url = parse_url('redis://'.$server);
-		$this->connection = connect(new Config(driver : 'redis',host : trim($url['host'] ?? $server,'[]'),port : $url['port'] ?? null,username : empty($username) ? null : $username,password : empty($password) ? null : $password,database : strval(intval($database))));
+		$this->connection = connect(new Config(driver : 'redis',host : trim($url['host'] ?? $server,chr(91).chr(93)),port : $url['port'] ?? null,username : empty($username) ? null : $username,password : empty($password) ? null : $password,database : strval(intval($database))));
 	}
 	public function init(string $table) : bool {
 		if($this->connection->exists($table)):
