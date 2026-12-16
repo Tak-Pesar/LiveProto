@@ -82,6 +82,9 @@ final class Settings {
 				is_a($value,'Tak\\Liveproto\\Enums\\ProtocolType') || $value = null;
 				break;
 			case 'proxy':
+				if(is_string($value)):
+					$value = array('url'=>$value);
+				endif;
 				if(is_array($value) and array_is_list($value) === false):
 					if(isset($value['url']) and is_string($value['url'])):
 						$parsed = parse_url($value['url']);
@@ -104,6 +107,7 @@ final class Settings {
 							endif;
 							if(isset($query['secret']) and isset($value['secret']) === false):
 								$value['secret'] = $query['secret'];
+								$value['type'] = 'mtproxy';
 							endif;
 						endif;
 					endif;
