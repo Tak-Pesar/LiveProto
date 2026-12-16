@@ -83,7 +83,7 @@ final class Client extends Caller implements Stringable {
 		$this->mutex = new Mutex;
 		$this->dcOptions = array(Schema::create('dcOption',['id'=>$this->load->dc,'ip_address'=>$this->load->ip,'port'=>$this->load->port,'client'=>$this,'media_only'=>boolval($this->load->media_only),'expires_at'=>$this->load->expires_at]));
 		$proxy = $this->settings->getProxy();
-		$this->mtproxy = (is_null($proxy) === false and $proxy['type'] === 'mtproxy') ? $this->inputClientProxy(address : $proxy['host'],port : $proxy['port']) : null;
+		$this->mtproxy = (is_null($proxy) === false and strtoupper($proxy['type']) === 'MTPROXY') ? $this->inputClientProxy(address : parse_url($proxy['address'],PHP_URL_HOST),port : parse_url($proxy['address'],PHP_URL_PORT)) : null;
 	}
 	public function connect(bool $reconnect = false,bool $reset = false,bool $origin = true) : void {
 		if($reconnect):

@@ -4,8 +4,6 @@ declare(strict_types = 1);
 
 namespace Tak\Liveproto\Utils;
 
-use Tak\Asyncio\Socket\Proxy;
-
 final class Settings {
 	protected array $data;
 
@@ -84,60 +82,47 @@ final class Settings {
 				is_a($value,'Tak\\Liveproto\\Enums\\ProtocolType') || $value = null;
 				break;
 			case 'proxy':
-				if(is_string($value)):
-					$value = array('url'=>$value);
-				endif;
 				if(is_array($value) and array_is_list($value) === false):
-					$value = array_change_key_case($value,CASE_LOWER);
-					$value['type'] = isset($value['type']) && is_string($value['type']) ? strtolower(trim($value['type'])) : null;
 					if(isset($value['url']) and is_string($value['url'])):
-						$url = trim($value['url']);
-						parse_str(strval(parse_url($url,PHP_URL_QUERY)),$query);
-						if(isset($query['server'],$query['port'])):
-							$kind = strtolower(basename(strval(parse_url($url,PHP_URL_PATH) ?: parse_url($url,PHP_URL_HOST))));
-							$value['type'] ??= ($kind === 'socks' ? 'socks5' : 'mtproxy');
-							$value['address'] ??= (str_contains($query['server'],chr(58)) ? chr(91).trim($query['server'],'[]').chr(93) : $query['server']).chr(58).min(abs(intval($query['port'])),65535);
-							$value['secret'] ??= $query['secret'] ?? null;
-							$value['username'] ??= $query['user'] ?? null;
-							$value['password'] ??= $query['pass'] ?? null;
-						else:
-							if(preg_match('~^(?<scheme>[a-z][a-z0-9+.-]*)://(?<rest>.*)$~is',$url,$match)):
-								$value['type'] ??= strtolower($match['scheme']);
-								$url = $match['rest'];
+						$parsed = parse_url($value['url']);
+						if(isset($parsed['scheme']) and isset($value['type']) === false):
+							$value['type'] = $parsed['scheme'];
+						endif;
+						if(isset($parsed['host'],$parsed['port']) and isset($value['address']) === false):
+							$value['address'] = $parsed['host'].chr(58).min($parsed['port'],65535);
+						endif;
+						if(isset($parsed['user']) and isset($value['username']) === false):
+							$value['username'] = $value['user'] = $parsed['user'];
+						endif;
+						if(isset($parsed['pass']) and isset($value['password']) === false):
+							$value['password'] = $parsed['pass'];
+						endif;
+						if(isset($parsed['query'])):
+							parse_str($parsed['query'],$query);
+							if(isset($query['server'],$query['port']) and isset($value['address']) === false):
+								$value['address'] = $query['server'].chr(58).min(abs(intval($query['port'])),65535);
 							endif;
-							$at = strrpos($url,chr(64));
-							if($at !== false):
-								list($username,$password) = array_pad(explode(chr(58),substr($url,0,$at),2),2,null);
-								$value['username'] ??= rawurldecode($username);
-								$value['password'] ??= is_null($password) ? null : rawurldecode($password);
-								$url = substr($url,$at + 1);
+							if(isset($query['secret']) and isset($value['secret']) === false):
+								$value['secret'] = $query['secret'];
 							endif;
-							$value['address'] ??= $url;
 						endif;
 					endif;
-					if(is_null($value['type'])) throw new \Exception('The `type` parameter value must be set in the proxy');
+					if(isset($value['type']) === false) throw new \Exception('The `type` parameter value must be set in the proxy');
+					if(is_string($value['type']) === false) throw new \Exception('The value of the `type` parameter in the proxy must be of string type');
 					if(isset($value['address']) === false) throw new \Exception('The `address` parameter value must be set in the proxy');
 					if(is_string($value['address']) === false) throw new \Exception('The value of the `address` parameter in the proxy must be of string type');
-					foreach(array('username','password','user','secret','cafile') as $key):
-						if(isset($value[$key]) === false || is_string($value[$key]) === false):
-							$value[$key] = null;
-						endif;
-					endforeach;
-					$value['verify'] = boolval($value['verify'] ?? true);
-					$mtproxy = in_array($value['type'],array('mtproxy','mtproto'),true);
-					if($mtproxy and is_null($value['secret'])) throw new \Exception('The `secret` parameter value must be set in the mtproxy');
-					try {
-						$hop = Proxy::parse($value['address'],null,$mtproxy ? 'https' : $value['type']);
-					} catch(\InvalidArgumentException $error){
-						throw new \InvalidArgumentException(str_contains($error->getMessage(),'scheme') ? 'Proxy type '.$value['type'].' is out of supported range : socks5 , socks5h , socks4 , socks4a , http , https , mtproxy' : 'The proxy address '.$value['address'].' is invalid , it must be like host:port',0,$error);
-					}
-					$value['type'] = $mtproxy ? 'mtproxy' : strstr(strval($hop),'://',true);
-					$value['host'] = $hop->host;
-					$value['port'] = $hop->port;
-					$value['address'] = (str_contains($hop->host,chr(58)) ? chr(91).$hop->host.chr(93) : $hop->host).chr(58).$hop->port;
-					$value['username'] ??= $hop->username;
-					$value['password'] ??= $hop->password;
-					$value['user'] ??= $value['username'];
+					if(isset($value['username']) === false || is_string($value['username']) === false):
+						$value['username'] = null;
+					endif;
+					if(isset($value['password']) === false || is_string($value['password']) === false):
+						$value['password'] = null;
+					endif;
+					if(isset($value['user']) === false || is_string($value['user']) === false):
+						$value['user'] = null;
+					endif;
+					if(isset($value['secret']) === false || is_string($value['secret']) === false):
+						$value['secret'] = null;
+					endif;
 				else:
 					$value = null;
 				endif;

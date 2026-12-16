@@ -23,23 +23,25 @@ test('proxy : every proxy type carries the connection to the data center',functi
 	$wrapped = new MockProxy(tls : new TlsContext(certificateFile : $files['cert'],privateKeyFile : $files['key']));
 	$cases = array(
 		array($socks,'socks5',array('type'=>'socks5','address'=>'127.0.0.1:'.$socks->port)),
-		array($socks,'socks5','socks5://localhost:'.$socks->port),
-		array($socks,'socks5','socks5h://127.0.0.1:'.$socks->port),
+		array($socks,'socks5',array('url'=>'socks5://localhost:'.$socks->port)),
+		array($socks,'socks5',array('url'=>'socks5h://127.0.0.1:'.$socks->port)),
 		array($socks,'socks5',array('type'=>'SOCKS5','address'=>'localhost:'.$socks->port)),
 		array($socks,'socks4',array('type'=>'socks4','address'=>'127.0.0.1:'.$socks->port,'user'=>'someone')),
-		array($socks,'socks4','socks4a://someone@localhost:'.$socks->port),
+		array($socks,'socks4',array('url'=>'socks4a://someone@localhost:'.$socks->port)),
 		array($guarded,'socks5',array('type'=>'socks5','address'=>'127.0.0.1:'.$guarded->port,'username'=>'user','password'=>'p@ss:word')),
-		array($guarded,'socks5','socks5://user:p%40ss%3Aword@127.0.0.1:'.$guarded->port),
-		array($simple,'socks5',array('type'=>'socks5','url'=>'127.0.0.1:'.$simple->port.':user:secret')),
-		array($guarded,'socks5','https://t.me/socks?server=127.0.0.1&port='.$guarded->port.'&user=user&pass='.rawurlencode('p@ss:word')),
+		array($simple,'socks5',array('url'=>'socks5://user:secret@127.0.0.1:'.$simple->port)),
+		array($simple,'socks5',array('type'=>'socks5','address'=>'127.0.0.1:'.$simple->port.':user:secret')),
+		array($guarded,'socks5',array('type'=>'socks5','url'=>'https://t.me/socks?server=127.0.0.1&port='.$guarded->port,'username'=>'user','password'=>'p@ss:word')),
 		array($http,'http',array('type'=>'http','address'=>'127.0.0.1:'.$http->port)),
-		array($http,'http','http://localhost:'.$http->port),
+		array($http,'http',array('url'=>'http://localhost:'.$http->port)),
 		array($basic,'http',array('type'=>'http','address'=>'127.0.0.1:'.$basic->port,'username'=>'user','password'=>'p@ss:word')),
-		array($basic,'http','http://user:p%40ss%3Aword@127.0.0.1:'.$basic->port),
+		array($basic,'http',array('url'=>'http://127.0.0.1:'.$basic->port,'username'=>'user','password'=>'p@ss:word')),
 		array($https,'https',array('type'=>'https','address'=>'localhost:'.$https->port,'username'=>'user','password'=>'secret','cafile'=>$files['ca'])),
 		array($https,'https',array('url'=>'https://user:secret@127.0.0.1:'.$https->port,'cafile'=>$files['ca'])),
 		array($https,'https',array('url'=>'https://user:secret@127.0.0.1:'.$https->port,'verify'=>false)),
-		array($wrapped,'socks5',array('type'=>'socks5+tls','address'=>'localhost:'.$wrapped->port,'cafile'=>$files['ca']))
+		array($wrapped,'socks5',array('type'=>'socks5+tls','address'=>'localhost:'.$wrapped->port,'cafile'=>$files['ca'])),
+		array($wrapped,'socks5',array('type'=>'SOCKS5s','address'=>'localhost:'.$wrapped->port,'cafile'=>$files['ca'])),
+		array($wrapped,'socks5',array('type'=>'socks5tls','address'=>'127.0.0.1:'.$wrapped->port,'verify'=>false))
 	);
 	foreach($cases as $index => list($proxy,$kind,$setting)):
 		$dc = new MockDc;
@@ -54,37 +56,43 @@ test('proxy : every proxy type carries the connection to the data center',functi
 	endforeach;
 });
 
-test('proxy : the address forms people paste are understood',function() : void {
+test('proxy : the settings keep what was given and a wrong proxy fails at connect',function() : void {
 	$cases = array(
-		array(array('type'=>'socks5','address'=>'127.0.0.1:443','username'=>'ProxyUser','password'=>'ProxyPassword'),array('socks5','127.0.0.1',443,'ProxyUser','ProxyPassword')),
-		array(array('type'=>'socks4','address'=>'127.0.0.1:443','user'=>'ProxyUser'),array('socks4','127.0.0.1',443,null,null)),
-		array('socks5://us%40er:p%3Ass@proxy.example.com:1080',array('socks5','proxy.example.com',1080,'us@er','p:ss')),
-		array('socks5h://proxy.example.com',array('socks5h','proxy.example.com',1080,null,null)),
-		array('socks4a://someone@proxy.example.com',array('socks4a','proxy.example.com',1080,'someone',null)),
-		array('http://user:p@ss@[2001:db8::1]:3128',array('http','2001:db8::1',3128,'user','p@ss')),
-		array(array('type'=>'HTTPs','address'=>'proxy.example.com'),array('https','proxy.example.com',443,null,null)),
-		array(array('type'=>'http','address'=>'user:secret@proxy.example.com:8080'),array('http','proxy.example.com',8080,'user','secret')),
-		array(array('type'=>'socks5','url'=>'proxy.example.com:1080:user:secret'),array('socks5','proxy.example.com',1080,'user','secret')),
-		array(array('type'=>'SOCKS5s','address'=>'proxy.example.com:443'),array('socks5+tls','proxy.example.com',443,null,null)),
-		array('https://t.me/socks?server=1.2.3.4&port=1080&user=u&pass=p',array('socks5','1.2.3.4',1080,'u','p')),
-		array('tg://proxy?server=mt.example.com&port=8443&secret=dd0123456789abcdef0123456789abcdef',array('mtproxy','mt.example.com',8443,null,null)),
-		array('https://t.me/proxy?server=1.2.3.4&port=443&secret=ee0123456789abcdef0123456789abcdef676f6f676c652e636f6d',array('mtproxy','1.2.3.4',443,null,null))
+		array(array('type'=>'socks5','address'=>'127.0.0.1:443','username'=>'ProxyUser','password'=>'ProxyPassword'),array('socks5','127.0.0.1:443','ProxyUser','ProxyPassword',null,null)),
+		array(array('type'=>'socks4','address'=>'127.0.0.1:443','user'=>'ProxyUser'),array('socks4','127.0.0.1:443',null,null,'ProxyUser',null)),
+		array(array('url'=>'socks5://ProxyUser:ProxyPassword@proxy.example.com:1080'),array('socks5','proxy.example.com:1080','ProxyUser','ProxyPassword','ProxyUser',null)),
+		array(array('url'=>'http://[2001:db8::1]:3128'),array('http','[2001:db8::1]:3128',null,null,null,null)),
+		array(array('type'=>'HTTPs','address'=>'proxy.example.com:443'),array('HTTPs','proxy.example.com:443',null,null,null,null)),
+		array(array('type'=>'mtproxy','url'=>'https://t.me/proxy?server=1.2.3.4&port=443&secret=ee0123456789abcdef0123456789abcdef676f6f676c652e636f6d'),array('mtproxy','1.2.3.4:443',null,null,null,'ee0123456789abcdef0123456789abcdef676f6f676c652e636f6d')),
+		array(array('type'=>'mtproxy','url'=>'tg://proxy?server=mt.example.com&port=8443&secret=dd0123456789abcdef0123456789abcdef'),array('mtproxy','mt.example.com:8443',null,null,null,'dd0123456789abcdef0123456789abcdef'))
 	);
 	foreach($cases as list($setting,$expected)):
 		$settings = new Settings;
 		$settings->proxy = $setting;
 		$proxy = $settings->proxy;
-		same($expected,array($proxy['type'],$proxy['host'],$proxy['port'],$proxy['username'],$proxy['password']));
+		same($expected,array($proxy['type'],$proxy['address'],$proxy['username'],$proxy['password'],$proxy['user'],$proxy['secret']));
 	endforeach;
 	$settings = new Settings;
 	same(null,$settings->proxy);
-	same('ProxyUser',$settings->setProxy(type : 'socks4',address : '127.0.0.1:443',user : 'ProxyUser')->proxy['user']);
-	same('[2001:db8::1]:3128',$settings->setProxy('http://[2001:db8::1]:3128')->proxy['address']);
-	same('dd0123456789abcdef0123456789abcdef',$settings->setProxy('tg://proxy?server=mt.example.com&port=8443&secret=dd0123456789abcdef0123456789abcdef')->proxy['secret']);
-	throws(\InvalidArgumentException::class,fn() : mixed => $settings->setProxy(type : 'gopher',address : '1.1.1.1:1')->proxy,'out of supported range');
-	throws(\InvalidArgumentException::class,fn() : mixed => $settings->setProxy(type : 'socks5',address : '::::')->proxy,'is invalid');
+	same(null,$settings->setProxy('socks5://127.0.0.1:1080')->proxy);
+	same('/path/to/ca.pem',$settings->setProxy(type : 'https',address : '127.0.0.1:443',cafile : '/path/to/ca.pem')->proxy['cafile']);
 	throws(\Exception::class,fn() : mixed => $settings->setProxy(address : '1.1.1.1:1')->proxy,'type');
-	throws(\Exception::class,fn() : mixed => $settings->setProxy(type : 'mtproxy',address : '1.1.1.1:443')->proxy,'secret');
+	throws(\Exception::class,fn() : mixed => $settings->setProxy(type : 'socks5')->proxy,'address');
+	throws(\Exception::class,fn() : mixed => $settings->setProxy(url : 'socks5://proxy.example.com')->proxy,'address');
+	Suite::environment(CONNECT_ATTEMPTS : 2,CONNECT_TIMEOUT : 1);
+	$dc = new MockDc;
+	$wrong = array(
+		array(array('type'=>'gopher','address'=>'127.0.0.1:1'),'out of supported range'),
+		array(array('type'=>'socks5','address'=>'::::'),'is invalid'),
+		array(array('type'=>'socks5','address'=>'127.0.0.1:99999'),'is invalid')
+	);
+	foreach($wrong as list($setting,$message)):
+		$client = client($dc,proxy : $setting);
+		$error = throws(NetworkError::class,fn() : mixed => $client->connect(),$message);
+		same(false,$error->recoverable);
+		same(false,$client->connected);
+	endforeach;
+	same(0,$dc->accepted);
 });
 
 test('proxy : MTProxy secrets of every kind reach the data center',function() : void {
@@ -100,7 +108,7 @@ test('proxy : MTProxy secrets of every kind reach the data center',function() : 
 	foreach($cases as $index => list($secret,$kind,$slow)):
 		$dc = new MockDc($secret);
 		$dc->slow = $slow;
-		$client = client($dc,proxy : $index % 2 ? 'tg://proxy?server=127.0.0.1&port='.$dc->port.'&secret='.$secret : array('type'=>'mtproxy','address'=>'127.0.0.1:'.$dc->port,'secret'=>$secret));
+		$client = client($dc,proxy : $index % 2 ? array('type'=>'mtproxy','url'=>'tg://proxy?server=127.0.0.1&port='.$dc->port.'&secret='.$secret) : array('type'=>'mtproxy','address'=>'127.0.0.1:'.$dc->port,'secret'=>$secret));
 		$client->connect();
 		same('XX',$client->help->getNearestDc()->country,'The secret '.$index.' did not get through');
 		same(array($kind),$dc->kinds);
@@ -132,11 +140,11 @@ test('proxy : wrong credentials and refused tunnels are told apart',function() :
 	$socks = new MockProxy(username : 'user',password : 'secret');
 	$http = new MockProxy(http : true,username : 'user',password : 'secret');
 	$permanent = array(
-		array($socks,'socks5://user:wrong@127.0.0.1:'.$socks->port),
-		array($socks,'socks5://127.0.0.1:'.$socks->port),
-		array($http,'http://user:wrong@127.0.0.1:'.$http->port),
-		array($http,'http://127.0.0.1:'.$http->port),
-		array($socks,'http://user:secret@127.0.0.1:'.$socks->port)
+		array($socks,array('url'=>'socks5://user:wrong@127.0.0.1:'.$socks->port)),
+		array($socks,array('url'=>'socks5://127.0.0.1:'.$socks->port)),
+		array($http,array('url'=>'http://user:wrong@127.0.0.1:'.$http->port)),
+		array($http,array('url'=>'http://127.0.0.1:'.$http->port)),
+		array($socks,array('url'=>'http://user:secret@127.0.0.1:'.$socks->port))
 	);
 	foreach($permanent as $index => list($proxy,$setting)):
 		$proxy->accepted = 0;
@@ -154,7 +162,7 @@ test('proxy : wrong credentials and refused tunnels are told apart',function() :
 	$gone = new MockProxy;
 	$gone->stop();
 	foreach(array($open,$silent,$gone) as $index => $proxy):
-		$client = client($dc,proxy : 'socks5://127.0.0.1:'.$proxy->port);
+		$client = client($dc,proxy : array('url'=>'socks5://127.0.0.1:'.$proxy->port));
 		$started = microtime(true);
 		$error = throws(NetworkError::class,fn() : mixed => $client->connect(),'proxy');
 		same(true,$error->recoverable,'The case '.$index.' is worth retrying');
@@ -168,7 +176,7 @@ test('proxy : a tunnel that drops is rebuilt and nothing is executed twice',func
 	foreach(array(false,true) as $http):
 		$dc = new MockDc;
 		$proxy = new MockProxy(http : $http,username : 'user',password : 'secret');
-		$client = client($dc,proxy : ($http ? 'http' : 'socks5').'://user:secret@127.0.0.1:'.$proxy->port);
+		$client = client($dc,proxy : array('url'=>($http ? 'http' : 'socks5').'://user:secret@127.0.0.1:'.$proxy->port));
 		$client->connect();
 		$dc->lost['account.updateStatus'] = 1;
 		$pending = async(fn() : bool => $client->account->updateStatus(offline : false));
@@ -186,7 +194,7 @@ test('proxy : a tunnel that drops is rebuilt and nothing is executed twice',func
 test('proxy : the client comes back when a proxy that went away returns',function() : void {
 	$dc = new MockDc;
 	$proxy = new MockProxy;
-	$client = client($dc,proxy : 'socks5://127.0.0.1:'.$proxy->port);
+	$client = client($dc,proxy : array('type'=>'socks5','address'=>'127.0.0.1:'.$proxy->port));
 	$client->connect();
 	$proxy->stop();
 	$pending = async(fn() : string => $client->help->getNearestDc()->country);

@@ -35,16 +35,10 @@ final class TcpClient {
 		try {
 			if(is_null($proxy)):
 				$this->socket = new Connection($this->open($ip,$port));
-			elseif($proxy['type'] === 'mtproxy'):
+			elseif(strtoupper($proxy['type']) === 'MTPROXY'):
 				$this->socket = $this->mtproxy($proxy);
 			else:
-				$context = match(true){
-					is_string($proxy['cafile']) => new TlsContext(caFile : $proxy['cafile'],verifyPeer : $proxy['verify'],verifyPeerName : $proxy['verify']),
-					$proxy['verify'] === false => new TlsContext(verifyPeer : false,verifyPeerName : false),
-					default => null
-				};
-				$hop = new Proxy($proxy['type'],$proxy['host'],$proxy['port'],str_starts_with($proxy['type'],'socks4') ? $proxy['user'] : $proxy['username'],$proxy['password'],$context);
-				$this->socket = new Connection($this->open($ip,$port,$hop));
+				$this->socket = new Connection($this->open($ip,$port,$this->proxy($proxy,$proxy['type'])));
 			endif;
 		} catch(Throwable $error){
 			$this->close();
@@ -59,12 +53,28 @@ final class TcpClient {
 		endif;
 		return $socket;
 	}
+	private function proxy(array $proxy,string $type) : Proxy {
+		$verify = boolval($proxy['verify'] ?? true);
+		$context = match(true){
+			isset($proxy['cafile']) => new TlsContext(caFile : strval($proxy['cafile']),verifyPeer : $verify,verifyPeerName : $verify),
+			$verify === false => new TlsContext(verifyPeer : false,verifyPeerName : false),
+			default => null
+		};
+		try {
+			$hop = Proxy::parse($proxy['address'],$context,preg_replace('~^(socks[45][ah]?)tls$~i','$1+tls',$type));
+		} catch(\InvalidArgumentException $error){
+			throw str_contains($error->getMessage(),'scheme') ? new \OutOfRangeException('Proxy type '.$proxy['type'].' is out of supported range : socks4 , socks4a , socks5 , socks5h , http , https , mtproxy',0,$error) : new \InvalidArgumentException('The proxy address '.$proxy['address'].' is invalid , it must be like host:port',0,$error);
+		}
+		$username = str_starts_with($hop->scheme,'socks4') ? ($proxy['user'] ?? $proxy['username']) : $proxy['username'];
+		return new Proxy(strstr(strval($hop),'://',true),$hop->host,$hop->port,$username ?? $hop->username,$proxy['password'] ?? $hop->password,$context);
+	}
 	private function mtproxy(array $proxy) : TlsSocket | Connection {
-		if(Obfuscation::emulateTls(Obfuscation::fromLink($proxy['secret'])) === false):
-			return new Connection($this->open($proxy['host'],$proxy['port']));
+		$hop = $this->proxy($proxy,'https');
+		if(isset($proxy['secret']) === false or Obfuscation::emulateTls(Obfuscation::fromLink($proxy['secret'])) === false):
+			return new Connection($this->open($hop->host,$hop->port));
 		endif;
 		for($useLegacy = false , $retry = 3; $retry >= 0; $retry--):
-			$socket = $this->open($proxy['host'],$proxy['port']);
+			$socket = $this->open($hop->host,$hop->port);
 			try {
 				$tls = new TlsHandshake(proxy : $proxy);
 				return $tls->exchange(socket : $socket,useLegacy : $useLegacy,timeout : $this->timeout);

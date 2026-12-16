@@ -16,7 +16,7 @@ final class TcpTransport {
 	private readonly ProtocolType $type;
 
 	public function __construct(private readonly string $ip,private readonly int $port,private readonly int $dc_id,? ProtocolType $protocol = null,private readonly ? array $proxy = null,private readonly bool $test_mode = false,private readonly bool $media_only = false){
-		if(is_null($proxy) === false and $proxy['type'] === 'mtproxy'):
+		if(is_null($proxy) === false and strtoupper($proxy['type']) === 'MTPROXY'):
 			$this->type = ProtocolType::OBFUSCATED;
 		else:
 			$this->type = is_null($protocol) ? ProtocolType::FULL : $protocol;
