@@ -8,6 +8,8 @@ use function Tak\Asyncio\ByteStream\getStdin;
 
 use function Tak\Asyncio\ByteStream\getStdout;
 
+use function Tak\Asyncio\Http\get;
+
 defined('STDOUT') || define('STDOUT',fopen('php://stdout','wb'));
 
 abstract class Tools {
@@ -26,6 +28,19 @@ abstract class Tools {
 			Logging::log('Tools',$error->getMessage(),E_WARNING);
 		}
 		return strval(array_shift($lines));
+	}
+	static public function fetch(string $url,mixed ...$options) : string | false {
+		try {
+			$response = get($url,...$options);
+			if($response->isOk()):
+				return $response->read();
+			else:
+				Logging::log('Tools','The request to '.$url.' was answered with the status '.$response->getStatus(),E_WARNING);
+			endif;
+		} catch(\Throwable $error){
+			Logging::log('Tools',$error->getMessage(),E_WARNING);
+		}
+		return false;
 	}
 	static public function snakeTocamel(string $str) : string {
 		return str_replace('_',strval(null),ucwords($str,'_'));

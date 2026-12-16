@@ -10,6 +10,8 @@ use Tak\Liveproto\Attributes\Type;
 
 use Tak\Liveproto\Utils\Instance;
 
+use Tak\Liveproto\Utils\Tools;
+
 trait Buttons {
 	public function create_reply_markup(
 		? array $keyboard = null,
@@ -168,7 +170,7 @@ trait Buttons {
 				if(Instance::is($button->type,'buttonTypeDefault')):
 					return $this->messages->sendMessage(peer : $peer,message : $button->text,random_id : random_int(PHP_INT_MIN,PHP_INT_MAX));
 				elseif(Instance::is($button->type,'inlineButtonTypeUrl')):
-					return @file_get_contents($button->type->url);
+					return Tools::fetch($button->type->url);
 				elseif(Instance::is($button->type,'inlineButtonTypeUrlAuth')):
 					$result = $this->messages->requestUrlAuth(peer : $peer,msg_id : $message->id,button_id : $button->type->button_id);
 					if(Instance::is($result,'urlAuthResultRequest')):

@@ -36,6 +36,8 @@ use function Tak\Asyncio\File\isDirectory;
 
 use function Tak\Asyncio\File\move;
 
+use function Tak\Asyncio\Http\get;
+
 trait Download {
 	private const ONE_MB = (1 << 20);
 	private const ALIGNMENT_DEFAULT = (1 << 12);
@@ -541,14 +543,14 @@ trait Download {
 	) : mixed {
 		$url = isset($file->url) ? $file->url : throw new \InvalidArgumentException('The web document does not contain the url property !');
 		$mimeType = isset($file->mime_type) ? $file->mime_type : null;
-		$headers = get_headers($url,true);
-		if($headers !== false):
-			$headers = array_change_key_case($headers,CASE_LOWER);
-			if(isset($headers['content-type'])):
-				$mimeType = $headers['content-type'];
-			endif;
-		endif;
-		$buffer = @file_get_contents($url);
+		try {
+			$response = get($url);
+			$mimeType = $response->getContentType() ?: $mimeType;
+			$buffer = $response->isOk() ? $response->read() : false;
+		} catch(Throwable $error){
+			Logging::log('Download',$error->getMessage(),E_WARNING);
+			$buffer = false;
+		}
 		if(is_string($buffer)):
 			return $this->apply_raw_buffer($to,$buffer,$progresscallback,$key,$iv,$transfer_kind,$mimeType);
 		else:

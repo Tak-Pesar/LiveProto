@@ -6,6 +6,8 @@ namespace Tak\Liveproto\Tl\Methods;
 
 use Tak\Liveproto\Utils\StringTools;
 
+use Tak\Liveproto\Utils\Tools;
+
 use DOMDocument;
 use DOMElement;
 use DOMNode;
@@ -262,7 +264,7 @@ trait Entities {
 			$entity = $entities[$i] = clone $object;
 			$entity->text = StringTools::substr($text,$entity->offset,$entity->length);
 			if(isset($entity->url)):
-				$entity->open = static fn(mixed ...$args) : string | false => @file_get_contents($entity->url,...$args);
+				$entity->open = static fn(mixed ...$args) : string | false => Tools::fetch($entity->url,...$args);
 			endif;
 		endforeach;
 		return $entities;
