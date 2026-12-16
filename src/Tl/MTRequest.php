@@ -25,7 +25,7 @@ class MTRequest implements Stringable {
 	public ? Binary $binary = null;
 	private ? DeferredFuture $deferred = null;
 
-	public function __construct(string | Instance | Binary $tl,public ? int $messageId = null,public mixed $identifier = null,public ? int $sequence = null,public bool $contentRelated = true,public bool $keepOldSalt = false,public float $timeout = 0,public ? object $cancellation = null){
+	public function __construct(string | Instance | Binary $tl,public ? int $messageId = null,public mixed $identifier = null,public ? int $sequence = null,public bool $contentRelated = true,public bool $keepOldSalt = false,public float $timeout = 0,public ? object $cancellation = null,public bool $resend = true){
 		if(is_string($tl)):
 			list($what,$space,$name) = array_pad(array_map(strtolower(...),explode(chr(46),$tl,3)),-3,null);
 			if(in_array($space,['functions','types'])):

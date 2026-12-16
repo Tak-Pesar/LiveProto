@@ -28,7 +28,7 @@ final class TcpObfuscated {
 		$tcpObfuscation = new class($tcpClient,$this->obfuscation){
 			public function __construct(protected object $tcpClient,protected Obfuscation $obfuscation){
 			}
-			public function read(int $size,int $timeout = 60) : string {
+			public function read(int $size,? int $timeout = null) : string {
 				return $this->obfuscation->decrypt($this->tcpClient->read(size : $size,timeout : $timeout));
 			}
 		};
