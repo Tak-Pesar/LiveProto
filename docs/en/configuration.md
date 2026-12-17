@@ -257,7 +257,7 @@ Set the tcp connection [`protocol`](en/enums.md#ProtocolType)
 
 ## Proxy
 
-- Type : `...String` <kbd>optional</kbd>
+- Type : `String | ...String` <kbd>optional</kbd>
 
 `SOCKS5` , `SOCKS5H` , `HTTP` and `HTTPS` : You must pass `type` and `address` arguments & `username` and `password` parameters are optional
 
@@ -284,9 +284,11 @@ $settings->setProxy(type : 'socks4',address : '127.0.0.1:443',user : 'ProxyUser'
 
 $settings->setProxy(url : 'socks5://<username>:<password>@127.0.0.1:443');
 
-$settings->setProxy(url : 'socks5h://<username>:<password>@proxy.example.com:1080');
+$settings->setProxy('socks5h://<username>:<password>@proxy.example.com:1080');
 
 $settings->setProxy(type : 'mtproxy',url : 'https://t.me/proxy?server=127.0.0.1&port=443&secret=<secret>');
+
+$settings->setProxy('tg://proxy?server=127.0.0.1&port=443&secret=<secret>');
 
 $settings->setProxy(type : 'https',address : '127.0.0.1:443');
 
@@ -295,6 +297,7 @@ $settings->setProxy(type : 'https',address : 'proxy.example.com:8443',cafile : '
 $settings->setProxy(type : 'http',address : '127.0.0.1:80',username : 'ProxyUser',password : 'ProxyPassword');
 ```
 
+- A single string is read as the `url` , a link that carries a `secret` is an `MTPROXY`
 - The address is only `ip:port` , without a scheme and without the username and the password , the ip may be an IPv4 , an IPv6 like `[2001:db8::1]:1080` or a host name
 - The certificate of a TLS proxy is verified , pass `cafile` for a private certificate authority or `verify : false` to skip the check , both are used only by the TLS types
 - A wrong type or a wrong address fails in `connect()` with a permanent `NetworkError` , before any connection is opened , a wrong `MTPROXY` address throws when the client is created

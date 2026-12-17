@@ -25,7 +25,7 @@ test('proxy : every proxy type carries the connection to the data center',functi
 	$wrapped = new MockProxy(tls : new TlsContext(certificateFile : $files['cert'],privateKeyFile : $files['key']));
 	$cases = array(
 		array($socks,'socks5',array('type'=>'socks5','address'=>'127.0.0.1:'.$socks->port)),
-		array($socks,'socks5',array('url'=>'socks5://localhost:'.$socks->port)),
+		array($socks,'socks5','socks5://localhost:'.$socks->port),
 		array($socks,'socks5',array('url'=>'socks5h://127.0.0.1:'.$socks->port)),
 		array($socks,'socks5',array('type'=>'SOCKS5','address'=>'localhost:'.$socks->port)),
 		array($socks,'socks4',array('type'=>'socks4','address'=>'127.0.0.1:'.$socks->port,'user'=>'someone')),
@@ -77,7 +77,12 @@ test('proxy : the settings keep what was given and a wrong proxy fails at connec
 	endforeach;
 	$settings = new Settings;
 	same(null,$settings->proxy);
-	same(null,$settings->setProxy('socks5://127.0.0.1:1080')->proxy);
+	$proxy = $settings->setProxy('socks5://ProxyUser:ProxyPassword@127.0.0.1:1080')->proxy;
+	same(array('socks5','127.0.0.1:1080','ProxyUser','ProxyPassword'),array($proxy['type'],$proxy['address'],$proxy['username'],$proxy['password']));
+	$proxy = $settings->setProxy('tg://proxy?server=1.2.3.4&port=443&secret=dd0123456789abcdef0123456789abcdef')->proxy;
+	same(array('mtproxy','1.2.3.4:443','dd0123456789abcdef0123456789abcdef'),array($proxy['type'],$proxy['address'],$proxy['secret']));
+	same('mtproxy',$settings->setProxy(url : 'https://t.me/proxy?server=1.2.3.4&port=443&secret=dd0123456789abcdef0123456789abcdef')->proxy['type']);
+	same(null,$settings->setProxy('socks5','127.0.0.1:1080')->proxy);
 	same('/path/to/ca.pem',$settings->setProxy(type : 'https',address : '127.0.0.1:443',cafile : '/path/to/ca.pem')->proxy['cafile']);
 	throws(\Exception::class,fn() : mixed => $settings->setProxy(address : '1.1.1.1:1')->proxy,'type');
 	throws(\Exception::class,fn() : mixed => $settings->setProxy(type : 'socks5')->proxy,'address');
@@ -129,7 +134,7 @@ test('proxy : MTProxy secrets of every kind reach the data center',function() : 
 	foreach($cases as $index => list($secret,$kind,$slow)):
 		$dc = new MockDc($secret);
 		$dc->slow = $slow;
-		$client = client($dc,proxy : $index % 2 ? array('type'=>'mtproxy','url'=>'tg://proxy?server=127.0.0.1&port='.$dc->port.'&secret='.$secret) : array('type'=>'mtproxy','address'=>'127.0.0.1:'.$dc->port,'secret'=>$secret));
+		$client = client($dc,proxy : $index % 2 ? 'tg://proxy?server=127.0.0.1&port='.$dc->port.'&secret='.$secret : array('type'=>'mtproxy','address'=>'127.0.0.1:'.$dc->port,'secret'=>$secret));
 		$client->connect();
 		same('XX',$client->help->getNearestDc()->country,'The secret '.$index.' did not get through');
 		same(array($kind),$dc->kinds);
