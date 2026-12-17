@@ -71,7 +71,7 @@ trait Account {
 			EmailPurpose::LOGINSETUP => array('phone_number'=>$this->load->phonenumber,'phone_code_hash'=>$this->load->phonecodehash),
 			EmailPurpose::LOGINCHANGE => array(),
 			EmailPurpose::PASSPORT => array(),
-			default => \Exception('Unknown email purpose !')
+			default => throw new \Exception('Unknown email purpose !')
 		};
 		return call_user_func(array($this,$purpose->value),...$args);
 	}
