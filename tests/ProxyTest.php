@@ -6,6 +6,8 @@ namespace Tak\Liveproto\Tests;
 
 use Tak\Liveproto\Errors\NetworkError;
 
+use Tak\Liveproto\Network\TcpClient;
+
 use Tak\Liveproto\Utils\Settings;
 
 use Tak\Asyncio\Socket\TlsContext;
@@ -30,7 +32,7 @@ test('proxy : every proxy type carries the connection to the data center',functi
 		array($socks,'socks4',array('url'=>'socks4a://someone@localhost:'.$socks->port)),
 		array($guarded,'socks5',array('type'=>'socks5','address'=>'127.0.0.1:'.$guarded->port,'username'=>'user','password'=>'p@ss:word')),
 		array($simple,'socks5',array('url'=>'socks5://user:secret@127.0.0.1:'.$simple->port)),
-		array($simple,'socks5',array('type'=>'socks5','address'=>'127.0.0.1:'.$simple->port.':user:secret')),
+		array($simple,'socks5',array('type'=>'Socks5','address'=>' localhost:'.$simple->port.' ','username'=>'user','password'=>'secret','user'=>'ignored')),
 		array($guarded,'socks5',array('type'=>'socks5','url'=>'https://t.me/socks?server=127.0.0.1&port='.$guarded->port,'username'=>'user','password'=>'p@ss:word')),
 		array($http,'http',array('type'=>'http','address'=>'127.0.0.1:'.$http->port)),
 		array($http,'http',array('url'=>'http://localhost:'.$http->port)),
@@ -51,6 +53,7 @@ test('proxy : every proxy type carries the connection to the data center',functi
 		same('XX',$client->help->getNearestDc()->country,'The case '.$index.' did not get through');
 		same(1,count($proxy->log),'The case '.$index.' did not use the proxy once');
 		truthy(str_starts_with($proxy->log[0],$kind) and str_contains($proxy->log[0],'127.0.0.1:'.$dc->port),'The case '.$index.' spoke '.$proxy->log[0]);
+		truthy($kind !== 'socks4' or str_ends_with($proxy->log[0],' as someone'),'The case '.$index.' lost the user , it spoke '.$proxy->log[0]);
 		same(1,$dc->accepted);
 		$client->disconnect();
 	endforeach;
@@ -79,12 +82,29 @@ test('proxy : the settings keep what was given and a wrong proxy fails at connec
 	throws(\Exception::class,fn() : mixed => $settings->setProxy(address : '1.1.1.1:1')->proxy,'type');
 	throws(\Exception::class,fn() : mixed => $settings->setProxy(type : 'socks5')->proxy,'address');
 	throws(\Exception::class,fn() : mixed => $settings->setProxy(url : 'socks5://proxy.example.com')->proxy,'address');
+	$addresses = array(
+		'127.0.0.1:443'=>array('127.0.0.1',443),
+		'proxy.example.com:1080'=>array('proxy.example.com',1080),
+		'[2001:db8::1]:3128'=>array('2001:db8::1',3128),
+		'2001:db8::1:3128'=>array('2001:db8::1',3128),
+		' localhost:8080 '=>array('localhost',8080)
+	);
+	foreach($addresses as $address => $expected):
+		same($expected,array_values(TcpClient::address($address)));
+	endforeach;
+	foreach(array('127.0.0.1','::1','127.0.0.1:0','127.0.0.1:99999','127.0.0.1:abc','socks5://127.0.0.1:1080','user:secret@127.0.0.1:1080','127.0.0.1:1080:user:secret','127.0.0.1:1080/path',strval(null)) as $address):
+		throws(\InvalidArgumentException::class,fn() : mixed => TcpClient::address($address),'is invalid');
+	endforeach;
 	Suite::environment(CONNECT_ATTEMPTS : 2,CONNECT_TIMEOUT : 1);
 	$dc = new MockDc;
 	$wrong = array(
 		array(array('type'=>'gopher','address'=>'127.0.0.1:1'),'out of supported range'),
 		array(array('type'=>'socks5','address'=>'::::'),'is invalid'),
-		array(array('type'=>'socks5','address'=>'127.0.0.1:99999'),'is invalid')
+		array(array('type'=>'socks5','address'=>'127.0.0.1:99999'),'is invalid'),
+		array(array('type'=>'socks5','address'=>'127.0.0.1'),'is invalid'),
+		array(array('type'=>'socks5','address'=>'http://127.0.0.1:'.$dc->port),'is invalid'),
+		array(array('type'=>'socks5','address'=>'user:secret@127.0.0.1:'.$dc->port),'is invalid'),
+		array(array('type'=>'https','address'=>'127.0.0.1:'.$dc->port,'cafile'=>'/nowhere/ca.pem'),'CA file')
 	);
 	foreach($wrong as list($setting,$message)):
 		$client = client($dc,proxy : $setting);
@@ -92,6 +112,7 @@ test('proxy : the settings keep what was given and a wrong proxy fails at connec
 		same(false,$error->recoverable);
 		same(false,$client->connected);
 	endforeach;
+	throws(\InvalidArgumentException::class,fn() : mixed => client($dc,proxy : array('type'=>'mtproxy','address'=>'127.0.0.1','secret'=>str_repeat('ab',16))),'is invalid');
 	same(0,$dc->accepted);
 });
 

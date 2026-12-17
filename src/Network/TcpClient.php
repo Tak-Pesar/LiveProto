@@ -38,7 +38,7 @@ final class TcpClient {
 			elseif(strtoupper($proxy['type']) === 'MTPROXY'):
 				$this->socket = $this->mtproxy($proxy);
 			else:
-				$this->socket = new Connection($this->open($ip,$port,$this->proxy($proxy,$proxy['type'])));
+				$this->socket = new Connection($this->open($ip,$port,$this->proxy($proxy)));
 			endif;
 		} catch(Throwable $error){
 			$this->close();
@@ -53,28 +53,41 @@ final class TcpClient {
 		endif;
 		return $socket;
 	}
-	private function proxy(array $proxy,string $type) : Proxy {
+	static public function address(string $address) : array {
+		$parsed = parse_url('tcp://'.trim($address));
+		if(is_array($parsed) and count($parsed) === 3 and isset($parsed['host'],$parsed['port'])):
+			$host = trim($parsed['host'],'[]');
+			if($parsed['port'] > 0 and (filter_var($host,FILTER_VALIDATE_IP) or preg_match('~^[a-z0-9._-]+$~i',$host))):
+				return array('address'=>$host,'port'=>$parsed['port']);
+			endif;
+		endif;
+		throw new \InvalidArgumentException('The proxy address '.$address.' is invalid , it must be like ip:port');
+	}
+	private function proxy(array $proxy) : Proxy {
+		$type = preg_replace('~^(socks[45][ah]?)tls$~i','$1+tls',$proxy['type']);
+		try {
+			list($scheme,$secure) = Proxy::scheme($type);
+		} catch(\InvalidArgumentException $error){
+			throw new \OutOfRangeException('Proxy type '.$proxy['type'].' is out of supported range : socks4 , socks4a , socks5 , socks5h , http , https , mtproxy',0,$error);
+		}
+		list('address'=>$host,'port'=>$port) = self::address($proxy['address']);
+		list($username,$password) = str_starts_with($scheme,'socks4') ? array($proxy['user'],null) : array($proxy['username'],$proxy['password']);
 		$verify = boolval($proxy['verify'] ?? true);
 		$context = match(true){
+			$secure === false => null,
 			isset($proxy['cafile']) => new TlsContext(caFile : strval($proxy['cafile']),verifyPeer : $verify,verifyPeerName : $verify),
 			$verify === false => new TlsContext(verifyPeer : false,verifyPeerName : false),
 			default => null
 		};
-		try {
-			$hop = Proxy::parse($proxy['address'],$context,preg_replace('~^(socks[45][ah]?)tls$~i','$1+tls',$type));
-		} catch(\InvalidArgumentException $error){
-			throw str_contains($error->getMessage(),'scheme') ? new \OutOfRangeException('Proxy type '.$proxy['type'].' is out of supported range : socks4 , socks4a , socks5 , socks5h , http , https , mtproxy',0,$error) : new \InvalidArgumentException('The proxy address '.$proxy['address'].' is invalid , it must be like host:port',0,$error);
-		}
-		$username = str_starts_with($hop->scheme,'socks4') ? ($proxy['user'] ?? $proxy['username']) : $proxy['username'];
-		return new Proxy(strstr(strval($hop),'://',true),$hop->host,$hop->port,$username ?? $hop->username,$proxy['password'] ?? $hop->password,$context);
+		return new Proxy($type,$host,$port,$username,$password,$context);
 	}
 	private function mtproxy(array $proxy) : TlsSocket | Connection {
-		$hop = $this->proxy($proxy,'https');
+		list('address'=>$host,'port'=>$port) = self::address($proxy['address']);
 		if(isset($proxy['secret']) === false or Obfuscation::emulateTls(Obfuscation::fromLink($proxy['secret'])) === false):
-			return new Connection($this->open($hop->host,$hop->port));
+			return new Connection($this->open($host,$port));
 		endif;
 		for($useLegacy = false , $retry = 3; $retry >= 0; $retry--):
-			$socket = $this->open($hop->host,$hop->port);
+			$socket = $this->open($host,$port);
 			try {
 				$tls = new TlsHandshake(proxy : $proxy);
 				return $tls->exchange(socket : $socket,useLegacy : $useLegacy,timeout : $this->timeout);
