@@ -40,6 +40,8 @@ trait Auth {
 			case 'auth.sentCodePaymentRequired':
 				$this->load->step = Authentication::NEED_CODE_PAYMENT_REQUIRED;
 				return $result;
+			default:
+				return $result;
 		endswitch;
 	}
 	public function send_code(string $phone_number,mixed ...$settings) : object {
@@ -95,7 +97,7 @@ trait Auth {
 			try {
 				$result = $this->auth->importBotAuthorization(bot_auth_token : $bot_token,api_id : $this->load->api_id,api_hash : $this->load->api_hash,flags : 0);
 				$this->load->step = Authentication::LOGIN;
-			} catch(\Throwable $error){
+			} catch(RpcError $error){
 				if($error->getCode() == 303):
 					$this->changeDC($error->getValue());
 					$result = $this->sign_in(bot_token : $bot_token);
@@ -107,7 +109,7 @@ trait Auth {
 			try {
 				$result = $this->auth->importWebTokenAuthorization(web_auth_token : $web_token,api_id : $this->load->api_id,api_hash : $this->load->api_hash);
 				$this->load->step = Authentication::LOGIN;
-			} catch(\Throwable $error){
+			} catch(RpcError $error){
 				if($error->getCode() == 303):
 					$this->changeDC($error->getValue());
 					$result = $this->sign_in(web_token : $web_token);
@@ -132,7 +134,7 @@ trait Auth {
 		endif;
 		return $result;
 	}
-	public function reset_login_email() : bool {
+	public function reset_login_email() : object {
 		$result = $this->auth->resetLoginEmail(phone_number : $this->load->phonenumber,phone_code_hash : $this->load->phonecodehash);
 		return $this->apply_sent_code($result);
 	}
