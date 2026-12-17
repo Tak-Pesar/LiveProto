@@ -8,6 +8,8 @@ use Tak\Liveproto\Attributes\Type;
 
 use Tak\Liveproto\Utils\Instance;
 
+use Tak\Liveproto\Enums\FileType;
+
 trait Inline {
 	protected function edit_inline(
 		#[Type('InputBotInlineMessageID')] object $id,
