@@ -20,6 +20,8 @@ use Tak\Liveproto\Attributes\Type;
 
 use Tak\Liveproto\Utils\Instance;
 
+use Tak\Attributes\Common\Vector;
+
 use ArrayIterator;
 
 use InfiniteIterator;
