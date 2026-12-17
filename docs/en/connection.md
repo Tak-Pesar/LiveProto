@@ -61,6 +61,16 @@ A connection can look open while nothing passes through it , so the client check
 - `$client->connect()` throws when the first connection can not be made after `CONNECT_ATTEMPTS` tries , so a wrong proxy does not leave your script hanging
 - Nothing of the above stops the event loop , an error of the transport is delivered to the request that was waiting for it
 
+## Filtered networks
+
+A `http` , `socks4` or `socks5` proxy receives the address of Telegram unencrypted , a filter between you and the proxy can read it and answer in the place of the proxy
+
+- The sign is an error like `The proxy refused the tunnel with the status 302 Found , it redirects to the private address http://10.10.34.35:80 which is not followed`
+- It is a permanent `NetworkError` , the client does not keep retrying it
+- Use a proxy that hides the address : `https` , `socks5s` or an `mtproxy` with an `ee` secret
+
+?> A redirect of a proxy to another public proxy is followed by itself , up to `5` times
+
 ## Tuning
 
 These are read from the environment , the defaults fit most cases
