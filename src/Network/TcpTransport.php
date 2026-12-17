@@ -28,12 +28,10 @@ final class TcpTransport {
 		$tcpClient = new TcpClient(floatval(Settings::envGuess('CONNECT_TIMEOUT',10)),intval(Settings::envGuess('READ_TIMEOUT',60)));
 		$tcpClient->connect($this->ip,$this->port,$this->proxy);
 		$class = strval('\\Tak\\Liveproto\\Network\\Protocols\\'.$this->type->value);
-		$this->protocol = match(true){
-			$this->type === ProtocolType::ABRIDGED => new $class(tcpClient : $tcpClient),
-			$this->type === ProtocolType::INTERMEDIATE => new $class(tcpClient : $tcpClient),
-			$this->type === ProtocolType::PADDEDINTERMEDIATE => new $class(tcpClient : $tcpClient),
-			$this->type === ProtocolType::OBFUSCATED => new $class(tcpClient : $tcpClient,dc_id : $this->dc_id,test_mode : $this->test_mode,media_only : $this->media_only,secret : (is_null($this->proxy) ? null : $this->proxy['secret'])),
-			$this->type === ProtocolType::HTTP => new $class(host : $this->ip,port : $this->port),
+		$this->protocol = match($this->type){
+			ProtocolType::ABRIDGED , ProtocolType::INTERMEDIATE , ProtocolType::PADDEDINTERMEDIATE => new $class(tcpClient : $tcpClient),
+			ProtocolType::OBFUSCATED => new $class(tcpClient : $tcpClient,dc_id : $this->dc_id,test_mode : $this->test_mode,media_only : $this->media_only,secret : (is_null($this->proxy) ? null : $this->proxy['secret'])),
+			ProtocolType::HTTP => new $class(host : $this->ip,port : $this->port),
 			default => new $class
 		};
 		$this->tcpClient = $tcpClient;
