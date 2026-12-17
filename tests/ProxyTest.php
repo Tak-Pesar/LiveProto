@@ -194,6 +194,31 @@ test('proxy : wrong credentials and refused tunnels are told apart',function() :
 	same(0,$dc->accepted);
 });
 
+test('proxy : an HTTP proxy is reached through a filter that answers the first request with a redirect',function() : void {
+	Suite::environment(CONNECT_ATTEMPTS : 2,CONNECT_TIMEOUT : 2);
+	$dc = new MockDc;
+	$proxy = new MockProxy(http : true,username : 'user',password : 'secret');
+	$proxy->filtered = true;
+	$client = client($dc,proxy : array('type'=>'http','address'=>'127.0.0.1:'.$proxy->port,'username'=>'user','password'=>'secret'));
+	$client->connect();
+	same(true,$client->account->updateStatus(offline : false));
+	same(array('filter','http 127.0.0.1:'.$dc->port),$proxy->log);
+	$proxy->drop();
+	same(true,$client->account->updateStatus(offline : false));
+	same(array('filter','http 127.0.0.1:'.$dc->port,'http 127.0.0.1:'.$dc->port),$proxy->log);
+	same(3,$proxy->accepted);
+	$guarded = new MockProxy(http : true,username : 'user',password : 'secret');
+	$guarded->filtered = true;
+	$client = client($dc,proxy : array('url'=>'http://user:wrong@127.0.0.1:'.$guarded->port));
+	$error = throws(NetworkError::class,fn() : mixed => $client->connect(),'it rejected the credentials');
+	same(false,$error->recoverable);
+	same(array('filter','http 127.0.0.1:'.$dc->port),$guarded->log);
+	$guarded->refuse = true;
+	$client = client($dc,proxy : array('url'=>'http://user:secret@127.0.0.1:'.$guarded->port));
+	$error = throws(NetworkError::class,fn() : mixed => $client->connect(),'status 502 Bad Gateway');
+	same(true,$error->recoverable);
+});
+
 test('proxy : a tunnel that drops is rebuilt and nothing is executed twice',function() : void {
 	foreach(array(false,true) as $http):
 		$dc = new MockDc;

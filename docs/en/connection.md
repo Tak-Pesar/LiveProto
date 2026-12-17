@@ -65,9 +65,10 @@ A connection can look open while nothing passes through it , so the client check
 
 A `http` , `socks4` or `socks5` proxy receives the address of Telegram unencrypted , a filter between you and the proxy can read it and answer in the place of the proxy
 
-- The sign is an error like `The proxy refused the tunnel with the status 302 Found , it redirects to the private address http://10.10.34.35:80 which is not followed`
-- It is a permanent `NetworkError` , the client does not keep retrying it
-- Use a proxy that hides the address : `https` , `socks5s` or an `mtproxy` with an `ee` secret
+- With a `http` proxy the filter answers `302` with the address of its block page like `http://10.10.34.35:80` , it matches the `Host` header of the request
+- The client asks the proxy once more without that header and remembers the form that worked , nothing has to be set
+- When the second request is redirected too the error is `The proxy refused the tunnel with the status 302 Found , it redirects to the private address http://10.10.34.35:80 which is not followed` , a permanent `NetworkError`
+- A proxy that hides the address is never touched by this : `https` , `socks5s` or an `mtproxy` with an `ee` secret
 
 ?> A redirect of a proxy to another public proxy is followed by itself , up to `5` times
 
