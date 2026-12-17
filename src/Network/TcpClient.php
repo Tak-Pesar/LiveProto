@@ -53,16 +53,6 @@ final class TcpClient {
 		endif;
 		return $socket;
 	}
-	static public function address(string $address) : array {
-		$parsed = parse_url('tcp://'.trim($address));
-		if(is_array($parsed) and count($parsed) === 3 and isset($parsed['host'],$parsed['port'])):
-			$host = trim($parsed['host'],'[]');
-			if($parsed['port'] > 0 and (filter_var($host,FILTER_VALIDATE_IP) or preg_match('~^[a-z0-9._-]+$~i',$host))):
-				return array('address'=>$host,'port'=>$parsed['port']);
-			endif;
-		endif;
-		throw new \InvalidArgumentException('The proxy address '.$address.' is invalid , it must be like ip:port');
-	}
 	private function proxy(array $proxy) : Proxy {
 		$type = preg_replace('~^(socks[45][ah]?)tls$~i','$1+tls',$proxy['type']);
 		try {
@@ -70,7 +60,7 @@ final class TcpClient {
 		} catch(\InvalidArgumentException $error){
 			throw new \OutOfRangeException('Proxy type '.$proxy['type'].' is out of supported range : socks4 , socks4a , socks5 , socks5h , http , https , mtproxy',0,$error);
 		}
-		list('address'=>$host,'port'=>$port) = self::address($proxy['address']);
+		$address = parse_url('tcp://'.$proxy['address']);
 		list($username,$password) = str_starts_with($scheme,'socks4') ? array($proxy['user'],null) : array($proxy['username'],$proxy['password']);
 		$verify = boolval($proxy['verify'] ?? true);
 		$context = match(true){
@@ -79,10 +69,11 @@ final class TcpClient {
 			$verify === false => new TlsContext(verifyPeer : false,verifyPeerName : false),
 			default => null
 		};
-		return new Proxy($type,$host,$port,$username,$password,$context);
+		return new Proxy($type,trim($address['host'],'[]'),$address['port'],$username,$password,$context);
 	}
 	private function mtproxy(array $proxy) : TlsSocket | Connection {
-		list('address'=>$host,'port'=>$port) = self::address($proxy['address']);
+		$address = parse_url('tcp://'.$proxy['address']);
+		list($host,$port) = array(trim($address['host'],'[]'),$address['port']);
 		if(isset($proxy['secret']) === false or Obfuscation::emulateTls(Obfuscation::fromLink($proxy['secret'])) === false):
 			return new Connection($this->open($host,$port));
 		endif;

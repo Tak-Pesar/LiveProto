@@ -115,6 +115,10 @@ final class Settings {
 					if(is_string($value['type']) === false) throw new \Exception('The value of the `type` parameter in the proxy must be of string type');
 					if(isset($value['address']) === false) throw new \Exception('The `address` parameter value must be set in the proxy');
 					if(is_string($value['address']) === false) throw new \Exception('The value of the `address` parameter in the proxy must be of string type');
+					$value['address'] = trim($value['address']);
+					$address = parse_url('tcp://'.$value['address']);
+					if(is_array($address) === false || count($address) !== 3 || empty($address['host']) || empty($address['port'])) throw new \Exception('The value of the `address` parameter in the proxy must be like ip:port');
+					if(filter_var(trim($address['host'],'[]'),FILTER_VALIDATE_IP) === false and preg_match('~^[a-z0-9._-]+$~i',$address['host']) !== 1) throw new \Exception('The value of the `address` parameter in the proxy must be like ip:port');
 					if(isset($value['username']) === false || is_string($value['username']) === false):
 						$value['username'] = null;
 					endif;

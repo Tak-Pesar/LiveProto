@@ -6,8 +6,6 @@ namespace Tak\Liveproto\Tests;
 
 use Tak\Liveproto\Errors\NetworkError;
 
-use Tak\Liveproto\Network\TcpClient;
-
 use Tak\Liveproto\Utils\Settings;
 
 use Tak\Asyncio\Socket\TlsContext;
@@ -95,20 +93,17 @@ test('proxy : the settings keep what was given and a wrong proxy fails at connec
 		' localhost:8080 '=>array('localhost',8080)
 	);
 	foreach($addresses as $address => $expected):
-		same($expected,array_values(TcpClient::address($address)));
+		$proxy = $settings->setProxy(type : 'socks5',address : $address)->proxy;
+		same(trim($address),$proxy['address']);
+		same($expected,array(trim(parse_url('tcp://'.$proxy['address'],PHP_URL_HOST),'[]'),parse_url('tcp://'.$proxy['address'],PHP_URL_PORT)));
 	endforeach;
-	foreach(array('127.0.0.1','::1','127.0.0.1:0','127.0.0.1:99999','127.0.0.1:abc','socks5://127.0.0.1:1080','user:secret@127.0.0.1:1080','127.0.0.1:1080:user:secret','127.0.0.1:1080/path',strval(null)) as $address):
-		throws(\InvalidArgumentException::class,fn() : mixed => TcpClient::address($address),'is invalid');
+	foreach(array('127.0.0.1','::1','::::','127.0.0.1:0','127.0.0.1:99999','127.0.0.1:abc','socks5://127.0.0.1:1080','user:secret@127.0.0.1:1080','127.0.0.1:1080:user:secret','127.0.0.1:1080/path',strval(null)) as $address):
+		throws(\Exception::class,fn() : mixed => $settings->setProxy(type : 'socks5',address : $address)->proxy,'ip:port');
 	endforeach;
 	Suite::environment(CONNECT_ATTEMPTS : 2,CONNECT_TIMEOUT : 1);
 	$dc = new MockDc;
 	$wrong = array(
 		array(array('type'=>'gopher','address'=>'127.0.0.1:1'),'out of supported range'),
-		array(array('type'=>'socks5','address'=>'::::'),'is invalid'),
-		array(array('type'=>'socks5','address'=>'127.0.0.1:99999'),'is invalid'),
-		array(array('type'=>'socks5','address'=>'127.0.0.1'),'is invalid'),
-		array(array('type'=>'socks5','address'=>'http://127.0.0.1:'.$dc->port),'is invalid'),
-		array(array('type'=>'socks5','address'=>'user:secret@127.0.0.1:'.$dc->port),'is invalid'),
 		array(array('type'=>'https','address'=>'127.0.0.1:'.$dc->port,'cafile'=>'/nowhere/ca.pem'),'CA file')
 	);
 	foreach($wrong as list($setting,$message)):
@@ -117,7 +112,8 @@ test('proxy : the settings keep what was given and a wrong proxy fails at connec
 		same(false,$error->recoverable);
 		same(false,$client->connected);
 	endforeach;
-	throws(\InvalidArgumentException::class,fn() : mixed => client($dc,proxy : array('type'=>'mtproxy','address'=>'127.0.0.1','secret'=>str_repeat('ab',16))),'is invalid');
+	throws(\Exception::class,fn() : mixed => client($dc,proxy : array('type'=>'mtproxy','address'=>'127.0.0.1','secret'=>str_repeat('ab',16))),'ip:port');
+	throws(\Exception::class,fn() : mixed => client($dc,proxy : array('type'=>'socks5','address'=>'http://127.0.0.1:'.$dc->port)),'ip:port');
 	same(0,$dc->accepted);
 });
 
