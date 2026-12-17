@@ -627,6 +627,7 @@ final class MockProxy {
 	public int $accepted = 0;
 	public bool $refuse = false;
 	public bool $mute = false;
+	public bool $filtered = false;
 	public array $log = array();
 	private array $tunnels = array();
 	private ? Server $server = null;
@@ -749,6 +750,11 @@ final class MockProxy {
 		while(is_string($line = $client->line()) and $line !== strval(null)):
 			$headers []= $line;
 		endwhile;
+		if($this->filtered and preg_grep('~^Host:~i',$headers)):
+			$this->log []= 'filter';
+			$client->write('HTTP/1.1 302 found'.chr(13).chr(10).'Location: http://10.10.34.35:80'.str_repeat(chr(13).chr(10),2));
+			return null;
+		endif;
 		if(preg_match('~^CONNECT (\S+):(\d+) HTTP/1\.[01]$~',$request,$match) !== 1):
 			$client->write('HTTP/1.1 405 Method Not Allowed'.str_repeat(chr(13).chr(10),2));
 			return null;
