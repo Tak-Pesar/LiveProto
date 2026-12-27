@@ -5,6 +5,7 @@
   - [نگاه کلی](fa/)
   - [شروعی سریع](en/quickstart.md)
   - [نصب](en/installation.md)
+  - [داکر](en/docker.md)
   - [مثال ها](en/examples.md)
   - [HTTP در مقابل MTProto](en/vs.md)
   - [سرورهای آزمایشی](en/testservers.md)

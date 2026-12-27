@@ -87,7 +87,7 @@ extension=tgcrypto.so
 
 ### Docker
 
-The image of LiveProto is based on `php:8.4-cli` , so the extension can be built on top of it
+The [image of LiveProto](en/docker.md) is based on `php:8.4-cli` , so the extension can be built on top of it
 
 ```dockerfile
 FROM taknone/liveproto:latest
@@ -104,6 +104,14 @@ RUN set -eux; \
 	cp target/release/libtgcrypto.so "$(php-config --extension-dir)/tgcrypto.so"; \
 	docker-php-ext-enable tgcrypto; \
 	rm -rf /tmp/tgcrypto "$HOME/.cargo" "$HOME/.rustup"
+```
+
+> Build it and run your script with the new image
+
+```bash
+docker build -t liveproto-tgcrypto .
+
+docker run --rm -it --init -v "$PWD":/app liveproto-tgcrypto php bot.php
 ```
 
 ---

@@ -106,13 +106,29 @@ Install Docker and verify `docker --version`
 docker pull taknone/liveproto:latest
 ```
 
-> Try an interactive shell & Run example
+> Run your script from its own folder , PHP , Composer and the library are already inside the image
 
 ```bash
-docker run --rm -it taknone/liveproto:latest /bin/sh
-
-php /app/examples/bot-example.php
+docker run --rm -it --init -v "$PWD":/app taknone/liveproto:latest php bot.php
 ```
+
+> And load the library like this in your script
+
+```php
+<?php
+
+require_once 'vendor/autoload.php';
+```
+
+> Or try an interactive shell & Run example
+
+```bash
+docker run --rm -it -w /opt/liveproto taknone/liveproto:latest /bin/sh
+
+php examples/bot-example.php
+```
+
+?> Note, The [Docker](en/docker.md) page explains Docker Compose , the database services , using your own packages and building your own image
 
 ---
 
