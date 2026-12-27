@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="lp-icon1-title lp-icon1-desc">
+  <title id="lp-icon1-title">LiveProto icon: auth key</title>
+  <desc id="lp-icon1-desc">A key whose bow is a leaf with a dewdrop-shaped hole. Its bit is made of three plain steps.</desc>
+
+  <!-- Shaft and bit: drawn on a 45 degree grid. One line of data per tooth, each tooth is shorter than the last.
+       The dark half reaches well under the lit half, so no hairline shows at small sizes -->
+  <g id="lp-icon1-shaft">
+    <path fill="#227CA0" d="
+      M244 256l21 21-65 65a8.5 8.5 0 0 0 0 12
+      l40 40a8.5 8.5 0 0 1 0 12l-14 14a8.5 8.5 0 0 1-12 0l-40-40a8.5 8.5 0 0 0-12 0l-9 9a8.5 8.5 0 0 0 0 12
+      l24 24a8.5 8.5 0 0 1 0 12l-14 14a8.5 8.5 0 0 1-12 0l-24-24a8.5 8.5 0 0 0-12 0l-9 9a8.5 8.5 0 0 0 0 12
+      l8 8a8.5 8.5 0 0 1 0 12l-25 25a8.5 8.5 0 0 1-12 0l-35-35l4-16L232 256Z"/>
+    <path fill="#62B8E2" d="M225 237l20 20L43 459l-14-14a8.5 8.5 0 0 1 0-12Z"/>
+  </g>
+
+  <!-- Bow: the leaf with its hole, then the half that catches the light, walking round the hole -->
+  <g id="lp-icon1-leaf">
+    <path fill="#61AE39" fill-rule="evenodd" d="
+      M225 277C31.7 93.5 336.2 38.1 477.1 18.1A6 6 0 0 1 483.9 24.9C463.9 165.8 408.5 470.3 225 277Z
+      M322.6 119.5A4 4 0 0 1 329.4 119.5C342 140.8 366 165.1 366 189A40 40 0 0 1 286 189C286 165.1 310 140.8 322.6 119.5Z"/>
+    <path fill="#8FD14F" d="
+      M225 277C31.7 93.5 336.2 38.1 477.1 18.1A6 6 0 0 1 482.2 19.8L351 151
+      C343.7 140.1 335.3 129.4 329.4 119.5A4 4 0 0 0 322.6 119.5C310 140.8 286 165.1 286 189A40 40 0 0 0 292 210Z"/>
+  </g>
+</svg>
