@@ -11,6 +11,8 @@ First of all, you need to adjust its settings to your liking
 ?> Note, Only the `API ID` and the `API HASH` are needed to start , everything else has a default value and the code below only shows all of them in one place
 
 ```php
+use Tak\Liveproto\Tl\Schema;
+
 use Tak\Liveproto\Utils\Settings;
 
 $settings = new Settings();
@@ -44,11 +46,11 @@ $settings->setDC(1);
 $settings->setProtocol(Tak\Liveproto\Enums\ProtocolType::FULL);
 $settings->setProxy(type : 'socks5',address : '127.0.0.1:443',username : 'ProxyUser',password : 'ProxyPassword');
 $settings->setTakeout(message_users : true,message_chats : true,message_megagroups : true,message_channels : true);
-$params = \Tak\Liveproto\Tl\Schema::create('jsonObject',[
+$params = Schema::create('jsonObject',[
 	'value'=>array(
-		\Tak\Liveproto\Tl\Schema::create('jsonObjectValue',[
+		Schema::create('jsonObjectValue',[
 			'key'=>'tz_offset',
-			'value'=>\Tak\Liveproto\Tl\Schema::create('jsonNumber',[
+			'value'=>Schema::create('jsonNumber',[
 				'value'=>(float) (new DateTime('now',new DateTimeZone(date_default_timezone_get())))->getOffset()
 			])
 		])
