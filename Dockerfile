@@ -13,25 +13,34 @@ RUN set -eux; \
 
 RUN set -eux; \
 	docker-php-ext-configure zip; \
-	docker-php-ext-install -j"$(nproc)" xml; \
 	docker-php-ext-install -j"$(nproc)" gmp; \
 	docker-php-ext-install -j"$(nproc)" zip; \
 	docker-php-ext-install -j"$(nproc)" sockets; \
-	docker-php-ext-install -j"$(nproc)" mbstring; \
-	docker-php-ext-install -j"$(nproc)" fileinfo; \
-	docker-php-ext-install -j"$(nproc)" curl; \
 	docker-php-ext-install -j"$(nproc)" intl; \
-	docker-php-ext-install -j"$(nproc)" pdo pdo_sqlite;
+	docker-php-ext-install -j"$(nproc)" pcntl;
+
+COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
+
+ENV COMPOSER_ALLOW_SUPERUSER=1 \
+	COMPOSER_HOME=/tmp/composer \
+	LIVEPROTO_HOME=/opt/liveproto
+
+WORKDIR $LIVEPROTO_HOME
+
+COPY .github/composer.json $LIVEPROTO_HOME/
+RUN set -eux; \
+	composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader; \
+	composer clear-cache; \
+	rm -rf "$COMPOSER_HOME"
+
+COPY examples $LIVEPROTO_HOME/examples
 
 RUN set -eux; \
-	curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+	{ \
+	  echo "include_path = \".:/usr/local/lib/php:$LIVEPROTO_HOME\""; \
+	  echo "memory_limit = -1"; \
+	} > "$PHP_INI_DIR/conf.d/liveproto.ini"
 
 WORKDIR /app
-
-COPY .github/composer.json /app/
-RUN set -eux; \
-	composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
-
-COPY . /app
 
 CMD ["php", "-v"]
