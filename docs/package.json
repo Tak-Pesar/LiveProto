@@ -1,0 +1,28 @@
+{
+	"name": "liveproto-docs",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"description": "Documentation website of LiveProto",
+	"scripts": {
+		"build": "node site/build.js",
+		"dev": "node site/build.js --serve --watch",
+		"preview": "node site/build.js --serve"
+	},
+	"engines": {
+		"node": ">=20"
+	},
+	"devDependencies": {
+		"@fontsource-variable/inter": "^6.0.0",
+		"@fontsource-variable/jetbrains-mono": "^6.0.0",
+		"@fontsource-variable/vazirmatn": "^6.0.0",
+		"esbuild": "^0.28.2",
+		"highlight.js": "^11.13.0",
+		"lucide-static": "^1.96.0",
+		"markdown-it": "^14.4.0",
+		"markdown-it-emoji": "^3.1.0",
+		"mermaid": "^11.17.2",
+		"minisearch": "^7.3.0",
+		"simple-icons": "^16.41.0"
+	}
+}
