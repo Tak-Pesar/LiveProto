@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="lp-badge-title lp-badge-desc">
+  <title id="lp-badge-title">LiveProto badge</title>
+  <desc id="lp-badge-desc">One white shape on a leaf-green tile: the upper half is a leaf with its stem, the lower half is a folded paper plane wing.</desc>
+
+  <path id="lp-badge-tile" fill="#61AE39" d="M0 256C0 56 56 0 256 0S512 56 512 256 456 512 256 512 0 456 0 256Z"/>
+
+  <!-- One 45 degree axis from stem to nose. The slot is the leaf's midrib and the plane's fold at once -->
+  <path id="lp-badge-mark" fill="#FFFFFF" d="
+    M134 408A21.2 21.2 0 0 1 104 378
+    L141.3 340.7A16 16 0 0 0 140.7 317.5
+    C-25.3 167.2 261.5 135.7 404.9 97
+    A9 9 0 0 1 416 107.5
+    L353.5 413.2A12 12 0 0 1 333.2 419.2
+    L254 340A8.5 8.5 0 0 1 254 328
+    L341 241A14.1 14.1 0 0 0 321 221Z"/>
+</svg>
