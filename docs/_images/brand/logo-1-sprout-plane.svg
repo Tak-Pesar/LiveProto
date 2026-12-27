@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="lp-logo1-title lp-logo1-desc">
+  <title id="lp-logo1-title">LiveProto logo: sprout and paper plane</title>
+  <desc id="lp-logo1-desc">A sprout with one green leaf on the left. Its right leaf is a blue paper plane, nose up, about to lift off the stem.</desc>
+
+  <defs>
+    <!-- The foot gets a little lighter, so the stem also holds on dark pages -->
+    <linearGradient id="lp-logo1-stem-tone" gradientUnits="userSpaceOnUse" x1="0" y1="386" x2="0" y2="484">
+      <stop offset="0" stop-color="#216623"/>
+      <stop offset="1" stop-color="#3C8A2C"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Left leaf: full shape first, then the half that catches the light -->
+  <g id="lp-logo1-leaf">
+    <path fill="#61AE39" d="M245 398C67 388.3 38.7 221.5 17.2 125.5A6 6 0 0 1 24.4 118.4C109 139 213.8 155.2 235 346L245.2 410.3Z"/>
+    <path fill="#8FD14F" d="M19.4 119.4A6 6 0 0 1 24.4 118.4C109 139 213.8 155.2 235 346L245.2 410.3C267.9 341.2 104.8 185.5 19.4 119.4Z"/>
+  </g>
+
+  <!-- Stem: one shape from the foot, up into the midrib and over to the plane -->
+  <path id="lp-logo1-stem" fill="url(#lp-logo1-stem-tone)" d="
+    M230.3 482.6A15.9 15.9 0 0 1 204.5 464.1
+    C214.2 449.1 221.1 427.5 229.1 402.5
+    C251.2 340.1 73.9 168.6 19.1 119.6L19.7 119.2
+    C72.4 155 195 253.6 243.9 337.2
+    A5 5 0 0 0 252.8 336.7
+    C262.2 315.1 274.1 293.2 290.2 272.1L295 265.7L322.2 286.2L317.4 292.6
+    C269.1 358 266.1 437 230.3 482.6Z"/>
+
+  <!-- Paper plane: full shape, light upper wing, dark keel that continues the stem -->
+  <g id="lp-logo1-plane">
+    <path fill="#62B8E2" d="M227.4 234.8A12 12 0 0 1 226.7 214.7L485.5 32.2A6 6 0 0 1 494.7 38.9L399.3 344.5A12 12 0 0 1 379.7 349.8L317.4 292.6L317.9 288.6L294 270.6L290.2 272.1Z"/>
+    <path fill="#93D2EF" d="M290.2 272.1L227.4 234.8A12 12 0 0 1 226.7 214.7L485.5 32.2A6 6 0 0 1 491.8 31.8Z"/>
+    <path fill="#227CA0" d="M290.2 272.1L491.8 31.8A6 6 0 0 1 492.9 32.5L317.4 292.6Z"/>
+  </g>
+</svg>

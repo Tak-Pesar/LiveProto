@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="lp-icon2-title lp-icon2-desc">
+  <title id="lp-icon2-title">LiveProto icon: session store</title>
+  <desc id="lp-icon2-desc">A database cylinder made of three discs, used as a planter: a sprout with two leaves grows out of its top.</desc>
+
+  <!-- Discs from bottom to top: shaded right half (2 units tucked under), then the lit left half.
+       The 22 unit gaps are true parallels of the disc above -->
+  <g id="lp-icon2-disc-3">
+    <path fill="#227CA0" d="M254 442H256C280.3 442 343.5 439.9 383.4 422.4A9 9 0 0 1 396 430.6V444A140 38 0 0 1 254 482Z"/>
+    <path fill="#62B8E2" d="M116 430.6A9 9 0 0 1 128.6 422.4C168.5 439.9 231.7 442 256 442V482A140 38 0 0 1 116 444Z"/>
+  </g>
+  <g id="lp-icon2-disc-2">
+    <path fill="#227CA0" d="M254 380H256C280.3 380 343.5 377.9 383.4 360.4A9 9 0 0 1 396 368.6V382A140 38 0 0 1 254 420Z"/>
+    <path fill="#62B8E2" d="M116 368.6A9 9 0 0 1 128.6 360.4C168.5 377.9 231.7 380 256 380V420A140 38 0 0 1 116 382Z"/>
+  </g>
+  <g id="lp-icon2-disc-1">
+    <path fill="#227CA0" d="M254 280H396V320A140 38 0 0 1 254 358Z"/>
+    <path fill="#62B8E2" d="M116 280H256V358A140 38 0 0 1 116 320Z"/>
+    <ellipse cx="256" cy="280" rx="140" ry="38" fill="#93D2EF"/>
+    <ellipse cx="256" cy="280" rx="46" ry="12.5" fill="#227CA0"/>
+  </g>
+
+  <!-- Sprout: two mirrored leaves, then the stem that stands in the hole -->
+  <g id="lp-icon2-leaf-left">
+    <path fill="#61AE39" d="M248 223C118 229 84.5 107 61.8 35.6A6 6 0 0 1 68.4 27.8C133.4 37.7 212.5 45 246 201L249 214Z"/>
+    <path fill="#8FD14F" d="M63.5 29.3A6 6 0 0 1 68.4 27.8C133.4 37.7 212.5 45 246 201L249 214C237.6 174.9 131.6 73.9 63.5 29.3Z"/>
+  </g>
+  <g id="lp-icon2-leaf-right">
+    <path fill="#61AE39" d="M264 223C394 229 427.5 107 450.2 35.6A6 6 0 0 0 443.6 27.8C378.6 37.7 299.5 45 266 201L263 214Z"/>
+    <path fill="#8FD14F" d="M448.5 29.3A6 6 0 0 0 443.6 27.8C378.6 37.7 299.5 45 266 201L263 214C274.4 174.9 380.4 73.9 448.5 29.3Z"/>
+  </g>
+  <path id="lp-icon2-stem" fill="#216623" d="M240 208A16 16 0 0 1 272 208V291.7A46 12.5 0 0 1 240 291.7Z"/>
+</svg>

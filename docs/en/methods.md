@@ -1598,7 +1598,7 @@ Usable by :
 - [x] Bots
 
 > [!NOTE]
-> In the result, the closure `download` , it takes parameters ( `$destination` , `$progresscallback` , `$key` , `$iv` , `$transfer_kind` , `$mime_type` ) that are passed to the [perform_download](en/functions.md#perform_download) method
+> In the result, the closure `download` , it takes parameters ( `$destination` , `$progresscallback` , `$key` , `$iv` , `$transfer_kind` , `$mime_type` ) that are passed to the [perform_download](en/methods.md#perform_download) method
 
 ##### <pre>Arguments</pre>
 - file_id(<small>string</small>) <kbd style="color : red">required</kbd> :
@@ -1727,7 +1727,7 @@ Usable by :
 - [ ] Bots
 
 > [!NOTE]
-> In the result , the closure `click` , it also takes additional parameters (mixed ...$args) that are passed to the [click_inline](en/functions.md#click_inline) method
+> In the result , the closure `click` , it also takes additional parameters (mixed ...$args) that are passed to the [click_inline](en/methods.md#click_inline) method
 
 ##### <pre>Arguments</pre>
 - bot(<small>string</small>,<small>int</small>,<small>object</small>) <kbd style="color : red">required</kbd> :
@@ -1772,7 +1772,7 @@ Usable by :
 - [ ] Bots
 
 > [!NOTE]
-> In the result , the closure `click` , it also takes additional parameters (mixed ...$args) that are passed to the [click_inline](en/functions.md#click_inline) method
+> In the result , the closure `click` , it also takes additional parameters (mixed ...$args) that are passed to the [click_inline](en/methods.md#click_inline) method
 
 ##### <pre>Arguments</pre>
 - bot(<small>string</small>,<small>int</small>,<small>object</small>) <kbd style="color : red">required</kbd> :
@@ -1802,7 +1802,7 @@ Usable by :
 - [ ] Bots
 
 > [!NOTE]
-> It is better not to use this function directly because its closure is intended for the output of methods related to inline queries. In the result, the closure `click` , it also takes additional parameters (mixed ...$args) that are passed to the [click_button](en/functions.md#click_button) method
+> It is better not to use this function directly because its closure is intended for the output of methods related to inline queries. In the result, the closure `click` , it also takes additional parameters (mixed ...$args) that are passed to the [click_button](en/methods.md#click_button) method
 
 ##### <pre>Arguments</pre>
 - query_id(<small>int</small>) <kbd style="color : red">required</kbd> :
@@ -2014,7 +2014,7 @@ Usable by :
 - [ ] Bots
 
 > [!NOTE]
-> Please use method [send_secret_media](en/functions.md#send_secret_media) instead
+> Please use method [send_secret_media](en/methods.md#send_secret_media) instead
 
 ##### <pre>Arguments</pre>
 - peer(<small>string</small>,<small>int</small>,<small>object</small>) <kbd style="color : red">required</kbd> :
@@ -2401,7 +2401,7 @@ Usable by :
   - Path to the file on local disk to be encrypted and uploaded
 
 - ...arguments(<small>mixed</small>) <kbd onclick = "alert('default : empty')">optional</kbd> :
-  - Any additional parameters you give will be passed to the [upload_file](en/functions.md#upload_file)
+  - Any additional parameters you give will be passed to the [upload_file](en/methods.md#upload_file)
 
 ##### <pre>Returns</pre>
 An array containing An instance of [InputEncryptedFile](https://tl.liveproto.dev/#/type/InputEncryptedFile) and encryption details
