@@ -121,8 +121,9 @@ trait SecretChat {
 		$this->notify_layer($chat->id);
 	}
 	public function close_secret_chat(string | int | object $peer,mixed ...$arguments) : bool {
-		$id = $this->remove_secret($peer);
-		return $this->messages->discardEncryption($id,...$arguments);
+		$chat = $this->get_secret_chat($peer);
+		$this->remove_secret_chat($peer);
+		return $this->messages->discardEncryption($chat['id'],...$arguments);
 	}
 	public function getTTL(string | int | object $peer) : int {
 		$chat = $this->get_secret_chat($peer);

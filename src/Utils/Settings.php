@@ -195,19 +195,17 @@ final class Settings {
 		$snake = Tools::camelTosnake($name);
 		$names = array($name,$camel,lcfirst($camel),$snake,strtoupper($snake));
 		foreach($names as $name):
-			$env = $_ENV[$name] ?? null;
-			if(is_null($env) === false):
-				return $env;
-			endif;
 			/* Env can be `true` / `false` / `integer` / `JSON` (array) */
-			$env = getenv($name);
-			if($env !== false):
-				$json = json_decode(strval($env),true);
+			$env = $_ENV[$name] ?? getenv($name);
+			if(is_string($env)):
+				$json = json_decode($env,true);
 				return match(true){
 					is_numeric($env) => intval($env),
 					boolval(is_null($json) === false) => $json,
 					default => $env
 				};
+			elseif($env !== false):
+				return $env;
 			endif;
 		endforeach;
 		return $default;

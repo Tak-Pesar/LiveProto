@@ -46,14 +46,14 @@ trait FileId {
 			$accessHash = $reader->readLong();
 			$headers = get_headers($url,true);
 			$size = 0;
-			$mimeType = null;
+			$mimeType = strval(null);
 			if($headers !== false):
 				$headers = array_change_key_case($headers,CASE_LOWER);
 				if(isset($headers['content-length'])):
-					$size = $headers['content-length'];
+					$size = intval(is_array($headers['content-length']) ? end($headers['content-length']) : $headers['content-length']);
 				endif;
 				if(isset($headers['content-type'])):
-					$mimeType = $headers['content-type'];
+					$mimeType = strval(is_array($headers['content-type']) ? end($headers['content-type']) : $headers['content-type']);
 				endif;
 			endif;
 			$input = $this->inputWebDocument(url : $url,size : $size,mime_type : $mimeType,attributes : array($this->documentAttributeFilename(file_name : basename($url))));

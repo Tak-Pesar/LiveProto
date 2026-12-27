@@ -227,7 +227,7 @@ final class Updates {
 				elseif(Instance::is($update->chat,'encryptedChatRequested')):
 					$this->client->accept_secret_chat($update->chat);
 				elseif(Instance::is($update->chat,'encryptedChatDiscarded')):
-					$this->client->remove_secret($update->chat->id);
+					$this->client->remove_secret_chat($update->chat->id);
 				endif;
 			endif;
 		} catch(Throwable $error){

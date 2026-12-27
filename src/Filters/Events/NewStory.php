@@ -35,11 +35,11 @@ final class NewStory extends Filter {
 				throw new \Exception('The update does not contain a valid peer id');
 			}
 		};
-		$event->respond = function(mixed ...$args) use($event) : object {
+		$event->respond = function(mixed ...$args) use($event) : object | array {
 			$peer = $event->getPeer();
 			return $event->send_content($peer,...$args);
 		};
-		$event->reply = function(mixed ...$args) use($event) : object {
+		$event->reply = function(mixed ...$args) use($event) : object | array {
 			$peer = $event->getPeer();
 			$reply_to = array_key_exists('input_reply_to',$args) ? $args['input_reply_to'] : [];
 			$args += ['reply_to'=>$event->inputReplyToStory($peer,$event->story->id,...$reply_to)];
@@ -56,16 +56,14 @@ final class NewStory extends Filter {
 			$args += ['entities'=>$drop_caption ? null : $event->story->entities];
 			return $event->getClient()->messages->sendMedia($to,$media,$message,random_int(PHP_INT_MIN,PHP_INT_MAX),...$args);
 		};
-		$event->reaction = function(string | int | array | null $reaction,mixed ...$args) use($event) : object {
+		$event->reaction = function(string | int | null $reaction,mixed ...$args) use($event) : object {
 			$peer = $event->getPeer();
 			if(is_null($reaction)):
 				$reaction = $event->reactionEmpty();
 			elseif(is_string($reaction)):
-				$reaction = array($event->reactionEmoji($reaction));
+				$reaction = $event->reactionEmoji($reaction);
 			elseif(is_int($reaction)):
-				$reaction = array($event->reactionCustomEmoji($reaction));
-			elseif(is_array($reaction)):
-				$reaction = array_map(fn(string | int | null $emoji) : object => is_string($emoji) ? $event->reactionEmoji($emoji) : (is_int($emoji) ? $event->reactionCustomEmoji($emoji) : $event->reactionEmpty()),$reaction);
+				$reaction = $event->reactionCustomEmoji($reaction);
 			endif;
 			$args += ['reaction'=>$reaction];
 			return $event->getClient()->stories->sendReaction($peer,$event->story->id,...$args);

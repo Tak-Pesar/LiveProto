@@ -117,7 +117,7 @@ trait Media {
 			# messageMediaPoll#773f4e66 flags:# poll:Poll results:PollResults attached_media:flags.0?MessageMedia = MessageMedia; #
 			'messageMediaPoll' => $this->inputMediaPoll(
 				poll : $messageMedia->poll,
-				correct_answers : array_filter($messageMedia->results->results,fn(object $pollAnswerVoters) : bool => boolval($pollAnswerVoters->correct)),
+				correct_answers : array_keys(array_filter($messageMedia->poll->answers,fn(object $pollAnswer) : bool => array_any(is_array($messageMedia->results->results) ? $messageMedia->results->results : array(),fn(object $pollAnswerVoters) : bool => boolval($pollAnswerVoters->correct and $pollAnswerVoters->option === $pollAnswer->option)))) ?: null,
 				attached_media : is_null($messageMedia->attached_media) ? null : $this->get_input_media($messageMedia->attached_media),
 				solution : $messageMedia->results->solution,
 				solution_entities : $messageMedia->results->solution_entities,

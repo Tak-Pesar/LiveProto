@@ -281,11 +281,12 @@ trait Buttons {
 	) : object {
 		$index = (is_null($i) === false and is_null($j)) ? $i : null;
 		$x = 0;
-		$y = 0;
+		$z = 0;
 		if(Instance::is($reply_markup,'replyKeyboardMarkup','replyInlineMarkup')):
 			foreach($reply_markup->rows as $row):
+				$y = 0;
 				foreach($row->buttons as $button):
-					if(is_null($index) === false and $index === ($x + $y)):
+					if(is_null($index) === false and $index === $z):
 						return $button;
 					elseif($i === $x and $j === $y):
 						return $button;
@@ -299,6 +300,7 @@ trait Buttons {
 						return $button;
 					endif;
 					$y++;
+					$z++;
 				endforeach;
 				$x++;
 			endforeach;

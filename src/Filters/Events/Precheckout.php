@@ -31,12 +31,12 @@ final class Precheckout extends Filter {
 		$event->getPeerId = function() use($event) : int {
 			return $event->user_id;
 		};
-		$event->respond = function(mixed ...$args) use($event) : object {
+		$event->respond = function(mixed ...$args) use($event) : object | array {
 			$args += ['businessConnectionId'=>isset($event->connection_id) ? $event->connection_id : null];
 			$peer = $event->getPeer();
 			return $event->send_content($peer,...$args);
 		};
-		$event->approve = function(...$args) use($event) : object {
+		$event->approve = function(...$args) use($event) : bool {
 			return $event->getClient()->messages->setBotPrecheckoutResults($event->query_id,...$args);
 		};
 		unset($event->addBoundMethods);

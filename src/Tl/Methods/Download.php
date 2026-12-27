@@ -147,7 +147,9 @@ trait Download {
 				endif;
 				return $destination;
 			case TransferKind::STREAM:
-				yield $bytes;
+				return (function() use($bytes) : Generator {
+					yield $bytes;
+				})();
 			case TransferKind::BROWSER:
 				$extension = $this->getFileExtension($mime_type);
 				$filename = md5($bytes).(empty($extension) ? null : chr(46).$extension);
@@ -198,7 +200,7 @@ trait Download {
 		} catch(RpcError $error){
 			if($error->getCode() == 303):
 				$dc_id = $error->getValue();
-				return $this->download_chunks($size,$dc_id,$location,$progresscallback,$key,$iv,$offset,$limit);
+				return yield from $this->download_chunks($size,$dc_id,$location,$progresscallback,$key,$iv,$offset,$limit);
 			else:
 				throw $error;
 			endif;
@@ -446,7 +448,7 @@ trait Download {
 	}
 	protected function download_photo(
 		mixed $to,
-		#[Type('MessageMediaPhoto','Photo')] object $file,
+		#[Type('MessageMedia','Photo')] object $file,
 		bool $big = true,
 		? callable $progresscallback = null,
 		? string $key = null,
@@ -475,7 +477,7 @@ trait Download {
 	}
 	protected function download_profile_photo(
 		mixed $to,
-		#[Type('User','Chat','Channel','UserFull','ChatFull','ChannelFull')] object $file,
+		#[Type('User','Chat','UserFull','ChatFull')] object $file,
 		bool $big = true,
 		? callable $progresscallback = null,
 		? string $key = null,
@@ -494,14 +496,14 @@ trait Download {
 			return $this->download_photo($to,$photo,$big,$progresscallback,$key,$iv,$transfer_kind);
 		elseif(Instance::is($file,'chatFull','channelFull')):
 			$photo = $file->chat_photo ? $file->chat_photo : throw new \InvalidArgumentException('The user does not contain the chat photo property !');
-			return $this->download_photo($to,$photo,$big,$progresscallback,$key,$iv);
+			return $this->download_photo($to,$photo,$big,$progresscallback,$key,$iv,$transfer_kind);
 		else:
-			return $this->download_photo($to,$file,$big,$progresscallback,$key,$iv);
+			return $this->download_photo($to,$file,$big,$progresscallback,$key,$iv,$transfer_kind);
 		endif;
 	}
 	protected function download_document(
 		mixed $to,
-		#[Type('MessageMediaDocument','Document')] object $file,
+		#[Type('MessageMedia','Document')] object $file,
 		bool $thumb = false,
 		bool $big = true,
 		? callable $progresscallback = null,
@@ -537,7 +539,7 @@ trait Download {
 	}
 	public function download_web_document(
 		mixed $to,
-		#[Type('WebDocument','WebDocumentNoProxy','DecryptedMessageMediaWebPage','InputWebDocument')] object $file,
+		#[Type('WebDocument','InputWebDocument','secret.DecryptedMessageMedia')] object $file,
 		? callable $progresscallback = null,
 		? string $key = null,
 		? string $iv = null,
@@ -561,7 +563,7 @@ trait Download {
 	}
 	protected function download_contact(
 		mixed $to,
-		#[Type('MessageMediaContact','InputMediaContact','BotInlineMessageMediaContact','InputBotInlineMessageMediaContact')] object $file,
+		#[Type('MessageMedia','InputMedia','BotInlineMessage','InputBotInlineMessage')] object $file,
 		? callable $progresscallback = null,
 		? string $key = null,
 		? string $iv = null,
@@ -572,7 +574,7 @@ trait Download {
 	}
 	protected function download_secret_file(
 		mixed $to,
-		#[Type('UpdateNewEncryptedMessage','DecryptedMessage','EncryptedFile')] object $file,
+		#[Type('Update','secret.DecryptedMessage','EncryptedFile')] object $file,
 		? callable $progresscallback = null,
 		? string $key = null,
 		? string $iv = null,

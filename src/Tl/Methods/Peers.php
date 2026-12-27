@@ -4,7 +4,6 @@ declare(strict_types = 1);
 
 namespace Tak\Liveproto\Tl\Methods;
 
-use Exception;
 use Tak\Liveproto\Enums\PeerType;
 
 use Tak\Liveproto\Attributes\Type;

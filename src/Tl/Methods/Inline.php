@@ -28,7 +28,7 @@ trait Inline {
 		else:
 			$inputMedia = null;
 		endif;
-		$inputReplyMarkup = is_array($reply_markup) ? $this->create_reply_markup($reply_markup) : $reply_markup;
+		$inputReplyMarkup = is_array($reply_markup) ? $this->create_reply_markup(...$reply_markup) : $reply_markup;
 		$parser = match(strtolower(strval($parse_mode))){
 			'html' , 'htm' => $this->html(...),
 			'markdown' , 'markdownv2' , 'md' => $this->markdown(...),

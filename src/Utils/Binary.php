@@ -226,7 +226,7 @@ final class Binary implements Stringable {
 				return strval(null);
 			endif;
 		} catch(\Throwable){
-			return strval($constructorId);
+			return strval($constructorId ?? null);
 		}
 	}
 }

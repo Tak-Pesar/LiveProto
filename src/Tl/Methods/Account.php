@@ -23,7 +23,7 @@ trait Account {
 		$account->new_algo->salt1 .= random_bytes(32);
 		$checker = new Password();
 		$password = is_null($password) ? (isset($this->load->password) ? $this->load->password : null) : $password;
-		if(isset($account->has_password) === false and is_null($password) === false):
+		if(boolval($account->has_password) === false and is_null($password) === false):
 			$password = null;
 		endif;
 		if(is_null($password) === false):

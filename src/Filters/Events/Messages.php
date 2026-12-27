@@ -37,22 +37,22 @@ final class Messages extends Filter {
 		};
 		$event->getReply = function() use($event) : object | false {
 			if(Instance::is($event->message->reply_to,'messageReplyHeader')):
-				$messages = (Instance::is($event->message->peer_id,'peerUser') ? $event->getClient()->messages->getMessages(array($event->getClient()->inputMessageID($event->message->reply_to->reply_to_msg_id))) : $event->getClient()->channels->getMessages($event->getPeer(),array($event->getClient()->inputMessageID($event->message->reply_to->reply_to_msg_id))));
+				$messages = (Instance::is($event->message->peer_id,'peerChannel') ? $event->getClient()->channels->getMessages($event->getPeer(),array($event->getClient()->inputMessageID($event->message->reply_to->reply_to_msg_id))) : $event->getClient()->messages->getMessages(array($event->getClient()->inputMessageID($event->message->reply_to->reply_to_msg_id))));
 				# messages.messagesNotModified#74535f21 count:int = messages.Messages; #
 				return isset($messages->messages) ? end($messages->messages) : $event;
 			elseif(Instance::is($event->message->reply_to,'messageReplyStoryHeader')):
-				$stories = $event->getClient()->stories->getStoriesByID($event->get_input_peer($event->message->reply_to->user_id),array($event->message->reply_to->story_id));
+				$stories = $event->getClient()->stories->getStoriesByID($event->get_input_peer($event->message->reply_to->peer),array($event->message->reply_to->story_id));
 				return end($stories->stories);
 			else:
 				return false;
 			endif;
 		};
-		$event->respond = function(mixed ...$args) use($event) : object {
+		$event->respond = function(mixed ...$args) use($event) : object | array {
 			$peer = $event->getPeer();
 			$args += ['businessConnectionId'=>isset($event->connection_id) ? $event->connection_id : null];
 			return $event->send_content($peer,...$args);
 		};
-		$event->reply = function(mixed ...$args) use($event) : object {
+		$event->reply = function(mixed ...$args) use($event) : object | array {
 			$peer = $event->getPeer();
 			$reply_to = array_key_exists('input_reply_to',$args) ? $args['input_reply_to'] : [];
 			$args += ['reply_to'=>$event->inputReplyToMessage($event->message->id,...$reply_to),'businessConnectionId'=>isset($event->connection_id) ? $event->connection_id : null];
@@ -85,13 +85,11 @@ final class Messages extends Filter {
 			endif;
 		};
 		$event->delete = function(? true $revoke = null) use($event) : object {
-			return Instance::is($event->message->peer_id,'peerUser') ? $event->getClient()->messages->deleteMessages(array($event->message->id),$revoke,businessConnectionId : isset($event->connection_id) ? $event->connection_id : null) : $event->getClient()->channels->deleteMessages($event->getPeer(),array($event->message->id));
+			return Instance::is($event->message->peer_id,'peerChannel') ? $event->getClient()->channels->deleteMessages($event->getPeer(),array($event->message->id)) : $event->getClient()->messages->deleteMessages(array($event->message->id),$revoke,businessConnectionId : isset($event->connection_id) ? $event->connection_id : null);
 		};
 		$event->reaction = function(string | int | array | null $reaction,mixed ...$args) use($event) : object {
 			$peer = $event->getPeer();
-			if(is_null($reaction)):
-				$reaction = $event->reactionEmpty();
-			elseif(is_string($reaction)):
+			if(is_string($reaction)):
 				$reaction = array($event->reactionEmoji($reaction));
 			elseif(is_int($reaction)):
 				$reaction = array($event->reactionCustomEmoji($reaction));
@@ -101,10 +99,10 @@ final class Messages extends Filter {
 			$args += ['reaction'=>$reaction];
 			return $event->getClient()->messages->sendReaction($peer,$event->message->id,...$args);
 		};
-		$event->paidReaction = function(int $count = 0x1,mixed ...$args) use($event) : bool {
+		$event->paidReaction = function(int $count = 0x1,mixed ...$args) use($event) : object {
 			$peer = $event->getPeer();
 			$random_id = intval(time() << 32) | random_int(0x0,0xffffffff);
-			return $event->getClient()-messages->sendPaidReaction($peer,$event->message->id,$count,$random_id,...$args);
+			return $event->getClient()->messages->sendPaidReaction($peer,$event->message->id,$count,$random_id,...$args);
 		};
 		$event->screenshot = function(array $reply_to = array()) use($event) : object {
 			$reply_to = $event->inputReplyToMessage($event->message->id,...$reply_to);

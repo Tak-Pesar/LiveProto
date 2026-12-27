@@ -36,12 +36,12 @@ final class CallbackQuery extends Filter {
 				throw new \Exception('The update does not contain a valid peer id');
 			}
 		};
-		$event->respond = function(mixed ...$args) use($event) : object {
+		$event->respond = function(mixed ...$args) use($event) : object | array {
 			$peer = $event->getPeer();
 			$args += ['businessConnectionId'=>isset($event->connection_id) ? $event->connection_id : null];
 			return $event->send_content($peer,...$args);
 		};
-		$event->reply = function(mixed ...$args) use($event) : object {
+		$event->reply = function(mixed ...$args) use($event) : object | array {
 			if($event->class === 'updateBotCallbackQuery' or $event->class === 'updateBusinessBotCallbackQuery'):
 				$peer = $event->getPeer();
 				$reply_to = array_key_exists('input_reply_to',$args) ? $args['input_reply_to'] : [];
@@ -95,7 +95,7 @@ final class CallbackQuery extends Filter {
 		};
 		$event->delete = function(? true $revoke = null) use($event) : object {
 			if($event->class === 'updateBotCallbackQuery'):
-				return Instance::is($event->peer,'peerUser') ? $event->getClient()->messages->deleteMessages(array($event->msg_id),$revoke,businessConnectionId : isset($event->connection_id) ? $event->connection_id : null) : $event->getClient()->channels->deleteMessages($event->getPeer(),array($event->msg_id));
+				return Instance::is($event->peer,'peerChannel') ? $event->getClient()->channels->deleteMessages($event->getPeer(),array($event->msg_id)) : $event->getClient()->messages->deleteMessages(array($event->msg_id),$revoke,businessConnectionId : isset($event->connection_id) ? $event->connection_id : null);
 			elseif($event->class === 'updateInlineBotCallbackQuery' or $event->class === 'updateBusinessBotCallbackQuery'):
 				throw new \Exception('This method is not available for this update');
 			endif;
@@ -103,9 +103,7 @@ final class CallbackQuery extends Filter {
 		$event->reaction = function(string | int | array | null $reaction,mixed ...$args) use($event) : object {
 			$peer = $event->getPeer();
 			if($event->class === 'updateBotCallbackQuery'):
-				if(is_null($reaction)):
-					$reaction = $event->reactionEmpty();
-				elseif(is_string($reaction)):
+				if(is_string($reaction)):
 					$reaction = array($event->reactionEmoji($reaction));
 				elseif(is_int($reaction)):
 					$reaction = array($event->reactionCustomEmoji($reaction));
@@ -113,15 +111,19 @@ final class CallbackQuery extends Filter {
 					$reaction = array_map(fn(string | int | null $emoji) : object => is_string($emoji) ? $event->reactionEmoji($emoji) : (is_int($emoji) ? $event->reactionCustomEmoji($emoji) : $event->reactionEmpty()),$reaction);
 				endif;
 				$args += ['reaction'=>$reaction];
-				return $event->getClient()->messages->sendReaction($peer,$event->id,...$args);
+				return $event->getClient()->messages->sendReaction($peer,$event->msg_id,...$args);
 			elseif($event->class === 'updateInlineBotCallbackQuery' or $event->class === 'updateBusinessBotCallbackQuery'):
 				throw new \Exception('This method is not available for this update');
 			endif;
 		};
-		$event->paidReaction = function(int $count = 0x1,mixed ...$args) use($event) : bool {
+		$event->paidReaction = function(int $count = 0x1,mixed ...$args) use($event) : object {
 			$peer = $event->getPeer();
-			$random_id = intval(time() << 32) | random_int(0x0,0xffffffff);
-			return $event->getClient()-messages->sendPaidReaction($peer,$event->id,$count,$random_id,...$args);
+			if($event->class === 'updateBotCallbackQuery'):
+				$random_id = intval(time() << 32) | random_int(0x0,0xffffffff);
+				return $event->getClient()->messages->sendPaidReaction($peer,$event->msg_id,$count,$random_id,...$args);
+			elseif($event->class === 'updateInlineBotCallbackQuery' or $event->class === 'updateBusinessBotCallbackQuery'):
+				throw new \Exception('This method is not available for this update');
+			endif;
 		};
 		$event->answerCallback = function(int $cache,mixed ...$args) use($event) : bool {
 			return $event->getClient()->messages->setBotCallbackAnswer($event->query_id,$cache,...$args);
