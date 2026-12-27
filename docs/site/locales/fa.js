@@ -8,6 +8,7 @@ export default {
 	nav: {
 		docs: 'مستندات',
 		start: 'شروع کار',
+		guides: 'راهنما ها',
 		api: 'مرجع API',
 		changelog: 'تغییرات',
 		home: 'خانه',

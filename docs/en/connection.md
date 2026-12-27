@@ -89,13 +89,3 @@ These are read from the environment , the defaults fit most cases
 putenv('PING_INTERVAL=30');
 putenv('RECONNECT_MAX_DELAY=10');
 ```
-
-## Tests
-
-The network layer has its own tests , they run offline against a mock data center and mock proxies on both drivers
-
-```bash
-php tests/run.php --driver=both
-php tests/run.php --driver=swoole recovery
-php tests/run.php --help
-```

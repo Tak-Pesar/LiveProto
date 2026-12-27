@@ -17,6 +17,18 @@
   - [دیتابیس](en/database.md)
   - [احراز](en/authorization.md)
   - [اجرا متود ها](en/invoking.md)
+  - [اجرا کردن](en/running.md)
+
+- راهنما ها
+
+  - [پیر ها](en/peers.md)
+  - [پیام ها](en/messages.md)
+  - [قالب بندی](en/formatting.md)
+  - [کیبورد ها](en/keyboards.md)
+  - [فایل ها](en/files.md)
+  - [چت های سکرت](en/secretchats.md)
+  - [آبجکت های TL](en/objects.md)
+  - [همزمانی](en/concurrency.md)
 
 - مرجع API
 

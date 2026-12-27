@@ -8,6 +8,8 @@
 
 First of all, you need to adjust its settings to your liking
 
+?> Note, Only the `API ID` and the `API HASH` are needed to start , everything else has a default value and the code below only shows all of them in one place
+
 ```php
 use Tak\Liveproto\Utils\Settings;
 
@@ -32,14 +34,14 @@ $settings->setReceiveUpdates(false);
 $settings->setMaxConnections(10);
 $settings->setMinConnections(5);
 $settings->setMediaWorkers(3);
-$settings->setParallelDownloads(50);
-$settings->setParallelUploads(3);
+$settings->setParallelDownloads(8);
+$settings->setParallelUploads(10);
 $settings->setAutoCachePeers(false);
 $settings->setAutoReconnect(true);
-$settings->setIPv6(true);
+$settings->setIPv6(false);
 $settings->setTestMode(false);
 $settings->setDC(1);
-$settings->setProtocol(Tak\Liveproto\Enums\ProtocolType::TcpFull);
+$settings->setProtocol(Tak\Liveproto\Enums\ProtocolType::FULL);
 $settings->setProxy(type : 'socks5',address : '127.0.0.1:443',username : 'ProxyUser',password : 'ProxyPassword');
 $settings->setTakeout(message_users : true,message_chats : true,message_megagroups : true,message_channels : true);
 $params = \Tak\Liveproto\Tl\Schema::create('jsonObject',[
@@ -55,7 +57,7 @@ $params = \Tak\Liveproto\Tl\Schema::create('jsonObject',[
 $settings->setParams($params);
 $settings->setSaveTime(3);
 $settings->setHideLog(false);
-$settings->setMaxSizeLog(100 * 1024 * 1024);
+$settings->setMaxSizeLog(10 * 1024 * 1024);
 $settings->setPathLog('Liveproto.log');
 
 
@@ -66,6 +68,10 @@ $settings->setPassword('Password');
 $settings->setDatabase('DatabaseName');
 ```
 
+- Every `set` method returns the settings object , so the calls can be chained like `$settings->setApiId(5368212)->setApiHash('...')`
+- The names are not case sensitive and every setting has a `get` method too , like `$settings->getApiId()`
+- A setting can also be written and read as a property , like `$settings->hideLog = true`
+
 ---
 
 ## API ID
@@ -75,6 +81,8 @@ $settings->setDatabase('DatabaseName');
 
 If this parameter is not set, the api id of an official client is used by default, The API ID you obtained from https://my.telegram.org
 
+?> Note, After the first run the value is kept in the [session](en/database.md) and the saved one is used from then on
+
 !> If your client is not [official](en/configuration.md#Params), using the **API ID** of an [official](en/configuration.md#Params) client is dangerous
 
 ## API HASH
@@ -82,7 +90,7 @@ If this parameter is not set, the api id of an official client is used by defaul
 - Type : `String` <kbd style="color : red">required</kbd>
 - Default : `3e0cb5efcd52300aec5994fdfc5bdc16`
 
-If this parameter is not set, the api hash of an official client is used by default, The API HASH you obtained from https://my.telegram.org
+If this parameter is not set, the api hash of an official client is used by default, The API HASH you obtained from https://my.telegram.org , it is always `32` characters
 
 !> If your client is not [official](en/configuration.md#Params), using the **API HASH** of an [official](en/configuration.md#Params) client is dangerous
 
@@ -112,7 +120,7 @@ Default is an [official](en/configuration.md#Params) app version
 - Type : `String` <kbd>optional</kbd>
 - Default : `$Locale`
 
-If the intl extension is enable, it will be used, otherwise the default value is 'en-US'
+If the intl extension is enabled, the locale of the system is used, otherwise the default value is 'en-US'
 
 ## Lang Pack
 
@@ -126,7 +134,7 @@ If the intl extension is enable, it will be used, otherwise the default value is
 - Type : `String` <kbd>optional</kbd>
 - Default : `$Locale`
 
-If the intl extension is enable, it will be used, otherwise the default value is 'en'
+If the intl extension is enabled, the language of the system is used, otherwise the default value is 'en'
 
 ## Hot Reload
 
@@ -136,6 +144,10 @@ If the intl extension is enable, it will be used, otherwise the default value is
 If this parameter is set to false, The previous process creates a lock on the session, preventing it from being executed again
 
 ?> Note, If false, To be more clear, it executes one process, keeps one in the queue, and cancels subsequent executions OR If true, Every time you run the script, the previous process is disconnected and killed, and a new process is run with the new script and updated code
+
+- Stopping the previous process needs the `posix` extension and handling the signals ( `Ctrl+C` , `SIGTERM` , `SIGHUP` ) needs the `pcntl` extension
+- The `text` and the memory [sessions](en/database.md) are not locked at all
+- Read more in [Running](en/running.md#hot-reload)
 
 ## Flood Sleep Threshold
 
@@ -149,14 +161,16 @@ If you encounter a FLOOD error, and if it is less than the set value, it will re
 - Type : `Boolean` <kbd>optional</kbd>
 - Default : `True`
 
-If this parameter is set to false,use invokeWithoutUpdates(query = initConnection), If you give false value, your session will no longer receive updates
+If this parameter is set to false, the client does not ask Telegram for the updates it missed ( `updates.getDifference` ) when the connection comes back after a [reconnect](en/connection.md)
+
+?> Note, To send one request without subscribing its connection to the updates , pass `receiveUpdates : false` to that request , read more in [Invoking](en/invoking.md#disabling-updates)
 
 ## Max Connections
 
 - Type : `Integer` <kbd>optional</kbd>
 - Default : `10`
 
-Specifies the maximum number of connections for the media
+Specifies the maximum number of connections for the media , between `1` and `100`
 
 !> Increasing the number of connections only helps in cases where the client is trying to upload or download multiple files at the same time
 
@@ -167,7 +181,7 @@ Specifies the maximum number of connections for the media
 
 !> Try not to lower it too much as you may experience problems with upload speed and media upload
 
-Minimum number of connections required for media connections
+Minimum number of connections required for media connections , between `1` and the value of [Max Connections](en/configuration.md#max-connections)
 
 ## Media Workers
 
@@ -176,14 +190,14 @@ Minimum number of connections required for media connections
 
 !> Higher values may increase download speed but will also increase CPU, memory usage, and the number of simultaneous network connections
 
-Returns the maximum number of parallel worker processes used for downloading / uploading media. This value controls how many concurrent download / upload requests can be executed when fetching / sending large files
+The maximum number of groups of requests that wait for their answers at the same time while a file is downloading , each group has as many requests as [Parallel Downloads](en/configuration.md#parallel-downloads)
 
 ## Parallel Downloads
 
 - Type : `Integer` <kbd>optional</kbd>
 - Default : `8`
 
-The number of requests sent simultaneously to download the file
+The number of requests sent simultaneously to download the file , between `1` and `100`
 
 !> Increasing it does not always mean increasing download speed and may cause problems
 
@@ -192,7 +206,7 @@ The number of requests sent simultaneously to download the file
 - Type : `Integer` <kbd>optional</kbd>
 - Default : `10`
 
-The number of requests sent simultaneously to upload the file
+The number of requests sent simultaneously to upload the file , between `1` and `100`
 
 !> Increasing it may significantly increase resource consumption, but may also increase upload speed
 
@@ -246,7 +260,9 @@ If this parameter is set to true, you will be connected to [Telegram's test serv
 - Type : `Integer` <kbd>optional</kbd>
 - Default : `0 | Random`
 
-Enter the number of the data center you want to connect to
+Enter the number of the data center you want to connect to , from `1` to `5` ( from `1` to `3` on the [test servers](en/testservers.md) ) , with `0` one of them is picked randomly
+
+?> Note, It is only used when the session is created , after the login Telegram moves the client to the data center of the account by itself
 
 ## Protocol
 
@@ -254,6 +270,8 @@ Enter the number of the data center you want to connect to
 - Default : `ProtocolType::FULL`
 
 Set the tcp connection [`protocol`](en/enums.md#ProtocolType)
+
+?> Note, With an `MTPROXY` the protocol is always `ProtocolType::OBFUSCATED` , whatever you set here
 
 ## Proxy
 
@@ -309,28 +327,30 @@ $settings->setProxy(type : 'http',address : '127.0.0.1:80',username : 'ProxyUser
 - Type : `Object | JSONValue` <kbd>optional</kbd>
 - Default : `Null`
 
-This parameter is only used for official clients
+This parameter is only used for official clients , it is sent as the `params` of [initConnection](https://tl.liveproto.dev/#/method/initConnection) and must be a [JSONValue](https://tl.liveproto.dev/#/type/JSONValue) object like the one in the code above
 
 ## Save Time
 
 - Type : `Integer | Float` <kbd>optional</kbd>
 - Default : `3`
 
-The value is in seconds and after this time your information is saved in the database
+The value is in seconds and after this time your information is saved in the database , between `1` and `60`
+
+?> Note, The session is also saved at once when the client disconnects
 
 ## Hide Log
 
 - Type : `Boolean` <kbd>optional</kbd>
 - Default : `False`
 
-If its value is true, then no more logs will be printed
+If its value is true, then no more logs will be printed , the log file is still written
 
 ## Max Size Log
 
 - Type : `Integer` <kbd>optional</kbd>
 - Default : `10 * 1024 * 1024 | 10MB`
 
-This parameter must be given in bytes, if the size of your log file reaches this value, it will be deleted automatically
+This parameter must be given in bytes, if the size of your log file reaches this value, it will be deleted automatically , with `0` no log file is written at all
 
 ## Path Log
 
@@ -339,9 +359,15 @@ This parameter must be given in bytes, if the size of your log file reaches this
 
 You can set the log file path in which file the logs are saved
 
+?> Note, The log follows the `error_reporting` of PHP , with `error_reporting(0)` nothing is printed and nothing is written
+
+## Database Settings
+
+These are only used by the [session databases](en/database.md) that run on a server
+
 ### Server
 
-- Type : `Integer` <kbd>optional</kbd>
+- Type : `String` <kbd>optional</kbd>
 - Default : `localhost`
 
 The IP of the server on which the database is to be set, You can also add the port to it ( like : `127.0.0.1:3307` )
@@ -350,17 +376,38 @@ The IP of the server on which the database is to be set, You can also add the po
 
 - Type : `String` <kbd style="color : red">required</kbd>
 
-Your database username
+Your database username , optional for MongoDB and Redis
 
 ### Password
 
 - Type : `String` <kbd style="color : red">required</kbd>
 
-Your database password
+Your database password , optional for MongoDB and Redis
 
 ### Database
 
 - Type : `String` <kbd>optional</kbd>
 - Default : `$Username`
 
-Your database name, By default, the database username value is set for it ( For Redis it is the number of the database )
+Your database name, By default, the database username value is set for it ( For Redis it is the number of the database and for SQLite it is the path of the file without `.db` )
+
+---
+
+## Environment Variables
+
+A setting that you did not set in your code is looked up in the environment variables , the name is the name of the setting without any separator , in lower case or in upper case
+
+```bash
+APIID=5368212 APIHASH=87fb8a7a6dc103f87e2e27a30868ce86 HIDELOG=true php bot.php
+```
+
+| Value of the variable | What the setting gets |
+|------------|------------|
+| A number like `5368212` | Integer |
+| `true` or `false` | Boolean |
+| A JSON like `{"type":"socks5","address":"127.0.0.1:1080"}` | Array |
+| Anything else | String |
+
+!> The values are converted only when they are read with `getenv` , when the `variables_order` of your `php.ini` contains `E` the variables are in `$_ENV` and they are used as plain strings , so a number or a boolean is ignored and the default value is used , setting them in your code is always safe
+
+?> Note, The network and the memory of the client are tuned with their own variables , read [Tuning](en/connection.md#tuning) and [Memory](en/running.md#memory)

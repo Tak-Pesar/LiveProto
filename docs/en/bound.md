@@ -4,6 +4,28 @@
 
 ---
 
+```php
+use Tak\Liveproto\Filters\Filter;
+
+use Tak\Liveproto\Filters\Events\NewMessage;
+
+use Tak\Liveproto\Filters\Interfaces\Incoming;
+
+#[Filter(new NewMessage())]
+function newMessage(Incoming $update) : void {
+	$update->reply('I got your message in the chat '.$update->getPeerId());
+	$update->reaction('👍');
+}
+```
+
+- A bound method is called on the update itself and it already knows the chat and the message , so you only pass what is left
+- Besides them , every [library method](en/methods.md) and every [raw method](en/invoking.md) can be called on the update too , like `$update->get_me()` or `$update->messages->getHistory(...)` , and `$update->getClient()` gives you the client
+- `$update->class` is the name of the raw update , like `updateNewChannelMessage`
+- The type of the chat as a text ( `private` , `group` , `supergroup` , `channel` ) is in `$update->message->type` for the messages and in `$update->type` for the callback queries and the inline queries
+- `$update->message->format()` returns the entities of the message and each one has the part of the text it covers in `text`
+
+---
+
 ### getPeer
 
 > Used to get input peer
@@ -76,7 +98,7 @@
 
 | Parameter | Type | Default | Description |
 | :---: | :---: | :---: | :--- |
-| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [send_content](https://docs.liveproto.dev/#/en/methods?id=send_content) |
+| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [send_content](en/methods.md#send_content) |
 
 <details>
 <summary style="color : slateblue">Belongs to which handlers ?!</summary>
@@ -111,7 +133,7 @@
 
 | Parameter | Type | Default | Description |
 | :---: | :---: | :---: | :--- |
-| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [send_content](https://docs.liveproto.dev/#/en/methods?id=send_content) |
+| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [send_content](en/methods.md#send_content) |
 | `input_reply_to` | `array` | empty `array()` | The values of this variable are passed to [InputReplyTo](https://tl.liveproto.dev/#/type/InputReplyTo) **except for** the values of `reply_to_msg_id` and `peer` and `story_id`  |
 
 <details>
@@ -166,7 +188,7 @@
 
 | Parameter | Type | Default | Description |
 | :---: | :---: | :---: | :--- |
-| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [edit_content](https://docs.liveproto.dev/#/en/methods?id=edit_content) or [edit_inline](https://docs.liveproto.dev/#/en/methods?id=edit_inline) |
+| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [edit_content](en/methods.md#edit_content) or [edit_inline](en/methods.md#edit_inline) |
 
 <details>
 <summary style="color : slateblue">Belongs to which handlers ?!</summary>

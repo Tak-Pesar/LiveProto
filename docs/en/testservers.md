@@ -14,7 +14,15 @@ Connecting to Telegram's test servers lets you exercise authentication and basic
 
 ## Test server addresses
 
-A commonly used test IP in Telegram docs is `149.154.167.40` listening on port `80`, prefer port `80` when trying the test server
+With `$settings->setTestMode(true)` the library uses its own list of test data centers ( `1` to `3` ) on port `80` , you do not need to enter any address
+
+| DC | IPv4 | IPv6 |
+|------------|------------|------------|
+| `1` | `149.154.175.40` | `2001:b28:f23d:f001::e` |
+| `2` | `149.154.167.40` | `2001:67c:4e8:f002::e` |
+| `3` | `149.154.175.117` | `2001:b28:f23d:f003::e` |
+
+!> A session belongs to the servers it was created on , never use a session of the main servers with the test mode or the opposite
 
 ---
 
@@ -28,7 +36,7 @@ The login code sent by Telegram to these test numbers is predictable in the test
 
 ## Example
 
-> Below are example snippets showing how you might connect LiveProto to a Telegram test server, The library exposes flexible session and connection handling, the exact API surface may vary by version, the snippets show two approaches ( set DC ID on the settings vs set IP and PORT on the client )
+> The example below connects to a test server , sends the code to a test phone number and signs in , the data center is chosen in the settings or directly on the client
 
 ```php
 <?php
@@ -55,7 +63,7 @@ $client = new Client(null,null,$settings);
 
 /*
  * OR you can do it directly :
- * $client->setDC(id : 2,ip : '149.154.167.40',port : 443);
+ * $client->setDC(ip : '149.154.167.40',port : 80,id : 2);
  */
 
 $client->connect();
@@ -86,3 +94,4 @@ Because test servers are public and designed for development :
 
 * If the predictable login code ( e.g. `22222` ) does not work, try repeating the `dc_id` six times ( e.g. `222222` )
 * If your client cannot connect to the test IP, verify local network rules or firewall settings. Some hosts block non-443 outbound traffic
+* If you get `PHONE_NUMBER_UNOCCUPIED` or the sign in asks for a sign up , the test number has no account yet , create it with `$client->sign_up(first_name : 'Test',last_name : 'User')`
