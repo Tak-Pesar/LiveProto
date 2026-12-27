@@ -2,14 +2,17 @@
 
 - معرفی
 
+  - [نگاه کلی](fa/)
   - [شروعی سریع](en/quickstart.md)
   - [نصب](en/installation.md)
+  - [مثال ها](en/examples.md)
   - [HTTP در مقابل MTProto](en/vs.md)
   - [سرورهای آزمایشی](en/testservers.md)
 
 - شروع کردن
 
   - [پیکربندی](en/configuration.md)
+  - [اتصال](en/connection.md)
   - [دیتابیس](en/database.md)
   - [احراز](en/authorization.md)
   - [اجرا متود ها](en/invoking.md)
