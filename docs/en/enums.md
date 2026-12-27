@@ -148,7 +148,7 @@ $settings->setProtocol(ProtocolType::ABRIDGED);
   - SELF_DESTRUCTING_VOICENOTE <kbd>self_destructing_voicenote</kbd>
   - SIZE <kbd>size</kbd>
 
-You will see it when getting the file info from file id bot api , and you give it to [`get_input_media_uploaded`](en/files.md#sending-a-file) to say how a file must be sent
+You will see it when getting the file info from file id bot api , and you give it to [`get_input_media_uploaded`](en/methods.md#get_input_media_uploaded) to say how a file must be sent
 
 ```php
 $info = $client->from_file_id(file_id : 'AgACAgEAAxkBAAL8XWdvz06uHzhKi17HUUnqAAFfFYuaewACN64xG2S5eUfdMz8mKD2olQEAAwIAA3MAAzYE');
@@ -191,7 +191,7 @@ var_dump($type->getChatType()); // string(7) "channel"
   - REQUESTED <kbd>1</kbd>
   - ACCEPTED <kbd>2</kbd>
 
-It is the state of renewing the key of a [secret chat](en/secretchats.md) , the library does it by itself
+It is the state of renewing the key of a [secret chat](en/methods.md#start_secret_chat) , the library does it by itself
 
 ```php
 var_dump($client->get_secret(3416815559)['rekey']);
@@ -207,14 +207,14 @@ var_dump($client->get_secret(3416815559)['rekey']);
   - CALLBACK <kbd>callback</kbd>
   - BROWSER <kbd>browser</kbd>
 
-It tells [`download_media`](en/files.md#downloading) what to do with the file
+It tells [`download_media`](en/methods.md#download_media) what to do with the file
 
 | Case | What happens |
 |------------|------------|
 | `FILE` | The file is saved in the `destination` path and the path is returned , it is the default one |
 | `STREAM` | Nothing is saved , a generator is returned that gives you the file part by part |
 | `BROWSER` | The file is sent to the browser of the visitor with the support of the `Range` header , the `destination` is the name of the file |
-| `CALLBACK` | It is for the uploads , read [`upload_callback`](en/files.md#uploading-from-another-source) |
+| `CALLBACK` | It is for the uploads , read [`upload_callback`](en/methods.md#upload_callback) |
 
 ```php
 use Tak\Liveproto\Enums\TransferKind;

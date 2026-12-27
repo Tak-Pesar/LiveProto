@@ -137,7 +137,7 @@ Usable by :
   - Used to sign in via telegram web
 
 - email(<small>string</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
-  - Set email verification
+  - The code that Telegram sent to the login email of the account , it is used when the code is delivered by email
 
 ##### <pre>Returns</pre>
 An instance of [auth.Authorization](https://tl.liveproto.dev/#/type/auth.Authorization)
@@ -146,7 +146,7 @@ An instance of [auth.Authorization](https://tl.liveproto.dev/#/type/auth.Authori
 ```php
 $client->sign_in(code : 12345);
 
-$client->sign_in(code : 12345,email : 'tak@liveproto.dev');
+$client->sign_in(email : '123456');
 
 $client->sign_in(password : 'HelloWorld');
 
@@ -490,7 +490,7 @@ Usable by :
   - The message object containing the button , an instance of [Message](https://tl.liveproto.dev/#/type/Message)
 
 - i(<small>int</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
-  - Row index of the button
+  - Row index of the button , when `j` is not given it is the index of the button counted through all the rows , both start from 0
 
 - j(<small>int</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
   - Column index of the button
@@ -569,7 +569,7 @@ Usable by :
   - The reply markup of a message , an instance of [ReplyMarkup](https://tl.liveproto.dev/#/type/ReplyMarkup)
 
 - i(<small>int</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
-  - Row index of the button
+  - Row index of the button , when `j` is not given it is the index of the button counted through all the rows , both start from 0
 
 - j(<small>int</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
   - Column index of the button
@@ -1861,7 +1861,7 @@ Usable by :
   - New media to attach. Can be a local file path or an object of type [MessageMedia](https://tl.liveproto.dev/#/type/MessageMedia)
 
 - reply_markup(<small>array</small>,<small>object</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
-  - A [ReplyMarkup](https://tl.liveproto.dev/#/type/ReplyMarkup) object , or an array of keyboard rows that is passed to [create_reply_markup](en/methods.md#create_reply_markup)
+  - A [ReplyMarkup](https://tl.liveproto.dev/#/type/ReplyMarkup) object , or an array whose keys are the arguments of [create_reply_markup](en/methods.md#create_reply_markup) , like `['inline_keyboard'=>$rows]` or `['keyboard'=>$rows,'resize'=>true]`
 
 - file_type(<small>FileType</small>) <kbd onclick = "alert('default : FileType::DOCUMENT')">optional</kbd> :
   - File type used when uploading a local media file , uses the [`FileType`](en/enums.md#FileType) enum
@@ -2688,7 +2688,7 @@ Usable by :
   - Send this message as the specified peer
 
 - reply_markup(<small>array</small>,<small>object</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
-  - A [ReplyMarkup](https://tl.liveproto.dev/#/type/ReplyMarkup) object , or an array of keyboard rows that is passed to [create_reply_markup](en/methods.md#create_reply_markup)
+  - A [ReplyMarkup](https://tl.liveproto.dev/#/type/ReplyMarkup) object , or an array whose keys are the arguments of [create_reply_markup](en/methods.md#create_reply_markup) , like `['inline_keyboard'=>$rows]` or `['keyboard'=>$rows,'resize'=>true]`
 
 - file_type(<small>FileType</small>) <kbd onclick = "alert('default : FileType::DOCUMENT')">optional</kbd> :
   - Specifies how to treat a string media ( document , photo , etc.) Uses the [`FileType`](en/enums.md#FileType) enum
@@ -2705,6 +2705,8 @@ An instance of [Updates](https://tl.liveproto.dev/#/type/Updates) or an array of
 ##### <pre>Example</pre>
 ```php
 $client->send_content(peer : '@TakNone',message : 'Hello <b>world</b> !',parse_mode : 'HTML'); // send text only
+
+$client->send_content(peer : '@TakNone',message : 'Choose one',reply_markup : ['inline_keyboard'=>[[['text'=>'Docs','url'=>'https://docs.liveproto.dev'],['text'=>'Click me','callback_data'=>'clicked']]]]); // send an inline keyboard ( bots )
 
 $attributes = array($client->documentAttributeVideo(duration : 60,w : 512,h : 512)); // this is optional
 
@@ -2741,7 +2743,7 @@ Usable by :
   - New media to attach. Can be a local file path or an object of type [MessageMedia](https://tl.liveproto.dev/#/type/MessageMedia)
 
 - reply_markup(<small>array</small>,<small>object</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
-  - A [ReplyMarkup](https://tl.liveproto.dev/#/type/ReplyMarkup) object , or an array of keyboard rows that is passed to [create_reply_markup](en/methods.md#create_reply_markup)
+  - A [ReplyMarkup](https://tl.liveproto.dev/#/type/ReplyMarkup) object , or an array whose keys are the arguments of [create_reply_markup](en/methods.md#create_reply_markup) , like `['inline_keyboard'=>$rows]` or `['keyboard'=>$rows,'resize'=>true]`
 
 - file_type(<small>FileType</small>) <kbd onclick = "alert('default : FileType::DOCUMENT')">optional</kbd> :
   - File type used when uploading a local media file , uses the [`FileType`](en/enums.md#FileType) enum

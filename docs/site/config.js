@@ -42,7 +42,7 @@ export default {
 	tabs: [
 		{ key: 'docs',page: 'overview',match: ['overview','examples','vs','testservers','tgcrypto','phptgcalls'] },
 		{ key: 'start',page: 'quickstart',match: ['quickstart','installation','docker','configuration','connection','database','authorization','invoking','running'] },
-		{ key: 'guides',page: 'peers',match: ['peers','messages','formatting','keyboards','files','secretchats','objects','concurrency'] },
+		{ key: 'guides',page: 'objects',match: ['objects','concurrency'] },
 		{ key: 'api',page: 'methods',match: ['methods','bound','enums','handlers','errors','client'] },
 		{ key: 'changelog',page: 'changelog',match: ['changelog'] }
 	],
@@ -60,12 +60,6 @@ export default {
 		authorization: 'key-round',
 		invoking: 'send',
 		running: 'square-terminal',
-		peers: 'users',
-		messages: 'message-square',
-		formatting: 'type',
-		keyboards: 'keyboard',
-		files: 'paperclip',
-		secretchats: 'lock-keyhole',
 		objects: 'boxes',
 		concurrency: 'workflow',
 		methods: 'braces',

@@ -55,7 +55,7 @@ See the [Quick start](en/quickstart.md) guide for more details
 | Install the library | [Installation](en/installation.md) or [Docker](en/docker.md) |
 | Create a client and log in | [Quick start](en/quickstart.md) and [Authorization](en/authorization.md) |
 | Receive messages and answer them | [Handling Updates](en/handlers.md) and [Bound Methods](en/bound.md) |
-| Send messages , keyboards and files | [Messages](en/messages.md) , [Keyboards](en/keyboards.md) and [Files](en/files.md) |
+| Send messages , keyboards and files | [Methods](en/methods.md) |
 | Call a method of the Telegram API | [Invoking](en/invoking.md) |
 | Run it on a server | [Running](en/running.md) |
 

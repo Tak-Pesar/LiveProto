@@ -279,7 +279,7 @@ function newMessage(Incoming $update) : void {
 
 | Parameter | Type | Default | Description |
 | :---: | :---: | :---: | :--- |
-| `reaction` | `mixed` | <kbd style="color : red">required</kbd> | If it is null, the reaction will be deleted, if it is a string, the same emoji will be selected as the reaction, if it is a integer, its custom emoji will be selected, and if it is an array, a list of reactions will be played simultaneously |
+| `reaction` | `mixed` | <kbd style="color : red">required</kbd> | If it is null, the reaction will be deleted, if it is a string, the same emoji will be selected as the reaction, if it is a integer, its custom emoji will be selected, and if it is an array, a list of reactions will be played simultaneously ( a story takes only one reaction, so an array is not accepted there ) |
 | `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [sendReaction](https://tl.liveproto.dev/#/method/messages.sendReaction) or [sendReaction](https://tl.liveproto.dev/#/method/stories.sendReaction) for stories |
 
 <details>
@@ -401,7 +401,7 @@ function newMessage(Incoming $update) : void {
 
 | Parameter | Type | Default | Description |
 | :---: | :---: | :---: | :--- |
-| `approved` | `true` | `null` | If true, The last user's request is accepted provided that `all` is `false` |
+| `approved` | `true` | `null` | If true, the request is accepted , otherwise it is dismissed |
 | `all` | `bool` | `false` | If true, All requests are hidden |
 | `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [hideAllChatJoinRequests](https://tl.liveproto.dev/#/method/messages.hideAllChatJoinRequests) , provided that `all` equals `true` |
 

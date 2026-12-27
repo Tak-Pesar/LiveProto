@@ -127,8 +127,7 @@ Visit [Docs LiveProto](https://docs.LiveProto.dev) and [TL LiveProto](https://tl
 |------------|------------|
 | First steps | [Quick start](https://docs.LiveProto.dev/en/quickstart/) , [Installation](https://docs.LiveProto.dev/en/installation/) , [Configuration](https://docs.LiveProto.dev/en/configuration/) , [Authorization](https://docs.LiveProto.dev/en/authorization/) |
 | Updates | [Update Handlers](https://docs.LiveProto.dev/en/handlers/) , [Bound Methods](https://docs.LiveProto.dev/en/bound/) |
-| Sending | [Messages](https://docs.LiveProto.dev/en/messages/) , [Formatting](https://docs.LiveProto.dev/en/formatting/) , [Keyboards](https://docs.LiveProto.dev/en/keyboards/) , [Files](https://docs.LiveProto.dev/en/files/) |
-| Telegram API | [Invoking Methods](https://docs.LiveProto.dev/en/invoking/) , [Peers](https://docs.LiveProto.dev/en/peers/) , [TL Objects](https://docs.LiveProto.dev/en/objects/) , [RPC Errors](https://docs.LiveProto.dev/en/errors/) |
+| Telegram API | [Invoking Methods](https://docs.LiveProto.dev/en/invoking/) , [Methods](https://docs.LiveProto.dev/en/methods/) , [TL Objects](https://docs.LiveProto.dev/en/objects/) , [RPC Errors](https://docs.LiveProto.dev/en/errors/) |
 | Running | [Running](https://docs.LiveProto.dev/en/running/) , [Concurrency](https://docs.LiveProto.dev/en/concurrency/) , [Connection](https://docs.LiveProto.dev/en/connection/) , [Docker](https://docs.LiveProto.dev/en/docker/) |
 
 ## 📜 License

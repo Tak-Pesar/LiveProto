@@ -410,6 +410,4 @@ APIID=5368212 APIHASH=87fb8a7a6dc103f87e2e27a30868ce86 HIDELOG=true php bot.php
 | A JSON like `{"type":"socks5","address":"127.0.0.1:1080"}` | Array |
 | Anything else | String |
 
-!> The values are converted only when they are read with `getenv` , when the `variables_order` of your `php.ini` contains `E` the variables are in `$_ENV` and they are used as plain strings , so a number or a boolean is ignored and the default value is used , setting them in your code is always safe
-
 ?> Note, The network and the memory of the client are tuned with their own variables , read [Tuning](en/connection.md#tuning) and [Memory](en/running.md#memory)

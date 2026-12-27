@@ -21,12 +21,6 @@
 
 - Guides
 
-  - [Peers](en/peers.md)
-  - [Messages](en/messages.md)
-  - [Formatting](en/formatting.md)
-  - [Keyboards](en/keyboards.md)
-  - [Files](en/files.md)
-  - [Secret Chats](en/secretchats.md)
   - [TL Objects](en/objects.md)
   - [Concurrency](en/concurrency.md)
 

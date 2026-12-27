@@ -139,7 +139,6 @@ $client->disconnect();
 ## What is next
 
 - [Handling Updates](en/handlers.md) , receive what happens in the account
-- [Messages](en/messages.md) , [Keyboards](en/keyboards.md) and [Files](en/files.md) , the things you send
+- [Methods](en/methods.md) , the methods of the library for messages , keyboards , files and peers
 - [Invoking](en/invoking.md) , call every method of the Telegram API
-- [Peers](en/peers.md) , how to point to a user , a group or a channel
 - [Running](en/running.md) , keep it alive on a server

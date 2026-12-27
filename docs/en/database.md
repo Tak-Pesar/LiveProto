@@ -22,7 +22,7 @@
 - The second parameter of the client is the mode and the first one is the name of the session , the settings of the server are explained in [Database Settings](en/configuration.md#database-settings)
 - For the databases the session name becomes the name of a table or a collection , so it can only have letters , digits and `_` , and it should start with a letter
 - Each session name is one account , to run several accounts use different names , read [Concurrency](en/concurrency.md#multiple-accounts)
-- Besides the authorization , the session keeps the peers that the client has seen , this is what lets you use an id or a username later , read [Peers](en/peers.md)
+- Besides the authorization , the session keeps the peers that the client has seen , this is what lets you use an id or a username later , read [`get_input_peer`](en/methods.md#get_input_peer)
 
 !> A session gives full access to the account , keep the session file and the database safe and never share them
 
