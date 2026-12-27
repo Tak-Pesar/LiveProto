@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="lp-logo2-title lp-logo2-desc">
+  <title id="lp-logo2-title">LiveProto logo: leaf bubble</title>
+  <desc id="lp-logo2-desc">A chat bubble that is a leaf: the tail is its stem, and two dewdrop eyes look out of it.</desc>
+
+  <!-- Leaf: full shape first, then the half that catches the light. The edge between them is the midrib -->
+  <g id="lp-logo2-leaf">
+    <path fill="#61AE39" d="
+      M483.8 36.9A7 7 0 0 0 475.1 28.2
+      C307.9 78.3 42 12.2 42 250
+      C42 314 70 358 104 388
+      C112.5 395.5 111 406 103 414
+      C84 433 64 450 40 462
+      C24 470 30 494 50 490
+      C90 482 118 454 148 454
+      C176 454 208 470 262 470
+      C499.8 470 433.7 204.1 483.8 36.9Z"/>
+    <path fill="#8FD14F" d="
+      M481 29.1A7 7 0 0 0 475.1 28.2
+      C307.9 78.3 42 12.2 42 250
+      C42 314 70 358 104 388
+      C112.5 395.5 111 406 103 414
+      C84 433 64 450 40 462
+      C31.3 466.4 29.1 475.5 32.1 482.2
+      C94.8 462 114.5 405.7 150 346
+      C195.2 269.4 354.1 121.5 481 29.1Z"/>
+  </g>
+
+  <!-- Eyes: blue drop, light lens, pupil, glint. Both drops stand on y = 324 -->
+  <g id="lp-logo2-eye-left">
+    <path fill="#62B8E2" d="M186 139.8A4.6 4.6 0 0 1 194 139.8C214.2 175.9 256 217.4 256 258A66 66 0 0 1 124 258C124 217.4 165.8 175.9 186 139.8Z"/>
+    <path fill="#EAF7FD" d="M192.4 138.1C207.8 174.6 241.5 216.8 241.5 258A58.7 58.7 0 0 1 124 258C124 217.4 165.8 175.9 186 139.8A4.6 4.6 0 0 1 192.4 138.1Z"/>
+    <ellipse cx="192" cy="262" rx="33.4" ry="38" fill="#123D1C"/>
+    <circle cx="181.4" cy="246.8" r="12.2" fill="#FFFFFF"/>
+  </g>
+  <g id="lp-logo2-eye-right">
+    <path fill="#62B8E2" d="M336.9 184.9A3.5 3.5 0 0 1 343.1 184.9C358.3 212.1 390 243.2 390 274A50 50 0 0 1 290 274C290 243.2 321.7 212.1 336.9 184.9Z"/>
+    <path fill="#EAF7FD" d="M341.8 183.6C353.5 211.1 379 242.8 379 274A44.5 44.5 0 0 1 290 274C290 243.2 321.7 212.1 336.9 184.9A3.5 3.5 0 0 1 341.8 183.6Z"/>
+    <ellipse cx="336" cy="277" rx="25.5" ry="29" fill="#123D1C"/>
+    <circle cx="327.9" cy="265.4" r="9.3" fill="#FFFFFF"/>
+  </g>
+</svg>
