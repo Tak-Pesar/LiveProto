@@ -77,7 +77,7 @@ function header(ctx){
 	const languages = ctx.alternates.map((alternate) => {
 		const language = config.languages[alternate.locale];
 		const active = alternate.locale === ctx.locale;
-		return '<li><a href="' + alternate.path + '" hreflang="' + alternate.locale + '" lang="' + alternate.locale + '" dir="' + language.dir + '"' + (active ? ' class="is-active" aria-current="true"' : '') + '><span class="lang-code">' + language.short + '</span><span>' + e(language.label) + '</span>' + (active ? icon('check') : '') + '</a></li>';
+		return '<li><a href="' + alternate.path + '" hreflang="' + alternate.locale + '" lang="' + alternate.locale + '"' + (active ? ' class="is-active" aria-current="true"' : '') + '><span class="lang-code" dir="ltr">' + language.short + '</span><span dir="' + language.dir + '">' + e(language.label) + '</span>' + (active ? icon('check') : '') + '</a></li>';
 	}).join('');
 	return [
 		'<header class="topbar">',
@@ -132,7 +132,7 @@ function sidebar(ctx){
 		'</div>',
 		'<div class="sidebar-scroll" data-scroll="sidebar">',
 		'<div class="sidebar-top">',
-		'<a class="version" href="' + route(ctx.base,ctx.locale,'changelog') + '" aria-label="' + e(t.nav.version) + '" dir="ltr">v' + e(ctx.version) + '</a>',
+		'<a class="pill pill-version" href="' + route(ctx.base,ctx.locale,'changelog') + '" aria-label="' + e(t.nav.version) + '" dir="ltr">v' + e(ctx.version) + '</a>',
 		'<a class="sidebar-link" href="' + config.tl + '" target="_blank" rel="noopener">' + e(t.nav.tl) + icon('external-link') + '</a>',
 		'</div>',
 		tabs(ctx,'sidebar-tabs'),

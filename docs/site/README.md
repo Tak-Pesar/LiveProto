@@ -38,7 +38,7 @@ The syntax of the old Docsify website keeps working : `?>` and `!>` notes , `> [
 | `site/config.js` | Name , links , languages , header tabs , page icons and search suggestions |
 | `site/locales/*.js` | Texts of the interface and the landing page for each language |
 | `site/samples/*.php` | Code samples of the landing page |
-| `site/theme/*.css` | Styles , the colors are in `tokens.css` |
+| `site/theme/*.css` | Styles , the colors , sizes and radii of both themes are in `tokens.css` , the hover , press , focus and ripple rules are in `interact.css` |
 | `site/client/*.js` | Scripts of the browser ( theme , sidebar , search , copy ... ) |
 | `site/lib/*.js` | Markdown renderer , page discovery and HTML templates |
 

@@ -18,7 +18,7 @@ const modules = path.join(root,'node_modules');
 const args = process.argv.slice(2);
 const base = (process.env.BASE_PATH || '/').replace(/\/?$/,'/');
 const languages = Object.keys(config.languages);
-const styles = ['tokens.css','base.css','layout.css','prose.css','search.css','home.css'];
+const styles = ['tokens.css','base.css','layout.css','prose.css','search.css','home.css','interact.css'];
 const fonts = [
 	{ module: '@fontsource-variable/inter',sheet: 'wght.css',files: ['inter-latin-wght-normal.woff2','inter-latin-ext-wght-normal.woff2'] },
 	{ module: '@fontsource-variable/inter',sheet: 'wght-italic.css',files: ['inter-latin-wght-italic.woff2'] },

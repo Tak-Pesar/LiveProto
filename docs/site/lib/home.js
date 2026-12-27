@@ -17,11 +17,6 @@ const commands = {
 	installer: 'bash <(curl -Ls https://raw.githubusercontent.com/TakNone/LiveProto/master/install.sh)'
 };
 
-const images = {
-	session: 'icon-2-session-store.svg',
-	auth: 'icon-1-auth-key.svg'
-};
-
 function cube(ctx){
 	return [
 		'<svg class="cube" viewBox="0 0 440 470" role="img" aria-label="' + e(ctx.t.home.cube) + '">',
@@ -110,12 +105,12 @@ export function landing(ctx){
 		'</div>',
 		'<div class="hero-art">' + cube(ctx) + '</div>',
 		'</div>',
-		'<ul class="strip">' + t.strip.map((item) => '<li><span class="strip-icon">' + icon(item.icon) + '</span><span class="strip-copy"><strong>' + e(item.title) + '</strong><span>' + e(item.text) + '</span></span></li>').join('') + '</ul>',
+		'<ul class="strip">' + t.strip.map((item) => '<li><span class="tile">' + icon(item.icon) + '</span><span class="strip-copy"><strong>' + e(item.title) + '</strong><span>' + e(item.text) + '</span></span></li>').join('') + '</ul>',
 		'</section>',
 
 		'<section class="section" id="features">',
 		'<header class="section-head"><p class="eyebrow">' + e(t.features.eyebrow) + '</p><h2>' + e(t.features.heading) + '</h2><p>' + e(t.features.text) + '</p></header>',
-		'<ul class="cards">' + t.features.items.map((item) => '<li class="card"><span class="card-icon' + (item.image ? ' card-icon-image' : '') + '">' + (item.image ? '<img src="' + ctx.base + '_images/brand/' + images[item.image] + '" width="30" height="30" alt="" loading="lazy">' : icon(item.icon)) + '</span><h3>' + e(item.title) + '</h3><p>' + item.text + '</p><a class="card-link" href="' + go(item.link) + '"><span>' + e(item.action) + '</span>' + arrow + '</a></li>').join('') + '</ul>',
+		'<ul class="cards">' + t.features.items.map((item) => '<li class="card"><span class="tile">' + icon(item.icon) + '</span><h3>' + e(item.title) + '</h3><p>' + item.text + '</p><a class="card-link" href="' + go(item.link) + '"><span>' + e(item.action) + '</span>' + arrow + '</a></li>').join('') + '</ul>',
 		'</section>',
 
 		'<section class="section section-split" id="quickstart">',
@@ -142,7 +137,7 @@ export function landing(ctx){
 		'<section class="section" id="ecosystem">',
 		'<header class="section-head"><p class="eyebrow">' + e(t.ecosystem.eyebrow) + '</p><h2>' + e(t.ecosystem.heading) + '</h2></header>',
 		'<div class="ecosystem">',
-		'<ul class="cards cards-wide">' + t.ecosystem.items.map((item) => '<li class="card card-row"><span class="card-icon">' + icon(item.icon) + '</span><div><h3><a href="' + links[item.key] + '" target="_blank" rel="noopener"><span dir="auto">' + e(item.title) + '</span>' + icon('external-link') + '</a></h3><p>' + e(item.text) + '</p></div></li>').join('') + '</ul>',
+		'<ul class="cards cards-wide">' + t.ecosystem.items.map((item) => '<li class="card card-row"><span class="tile">' + icon(item.icon) + '</span><div><h3><a href="' + links[item.key] + '" target="_blank" rel="noopener"><span dir="auto">' + e(item.title) + '</span>' + icon('external-link') + '</a></h3><p>' + e(item.text) + '</p></div></li>').join('') + '</ul>',
 		'<div class="requirements"><h3>' + icon('list-checks') + '<span>' + e(t.requirements.heading) + '</span></h3><ul>' + t.requirements.items.map((item) => '<li>' + icon('check') + '<span>' + e(item.replace('{php}',config.php)) + '</span></li>').join('') + '</ul><p class="requirements-meta" dir="ltr">' + brand('php') + '<span>PHP ' + e(config.php) + '+</span>' + brand('composer') + '<span>' + e(config.package) + '</span>' + icon('scale') + '<span>' + e(config.license) + '</span></p></div>',
 		'</div>',
 		'</section>',
@@ -150,7 +145,7 @@ export function landing(ctx){
 		'<section class="section" id="community">',
 		'<div class="community">',
 		'<div class="community-copy"><img src="' + ctx.base + '_images/brand/logo-2-leaf-bubble.svg" width="84" height="84" alt="" loading="lazy"><p class="eyebrow">' + e(t.community.eyebrow) + '</p><h2>' + e(t.community.heading) + '</h2><p>' + e(t.community.text) + '</p></div>',
-		'<ul class="community-links">' + ['chat','news','snippets'].map((key) => '<li><a href="' + config.community[key] + '" target="_blank" rel="noopener"><span class="card-icon">' + (key === 'chat' ? icon('message-circle') : (key === 'news' ? icon('megaphone') : icon('scissors'))) + '</span><span class="community-link-copy"><strong>' + e(t.community[key]) + '</strong><span>' + e(t.community[key + 'Text']) + '</span></span>' + arrow + '</a></li>').join('') + '</ul>',
+		'<ul class="community-links">' + ['chat','news','snippets'].map((key) => '<li><a href="' + config.community[key] + '" target="_blank" rel="noopener"><span class="tile">' + (key === 'chat' ? icon('message-circle') : (key === 'news' ? icon('megaphone') : icon('scissors'))) + '</span><span class="community-link-copy"><strong>' + e(t.community[key]) + '</strong><span>' + e(t.community[key + 'Text']) + '</span></span>' + arrow + '</a></li>').join('') + '</ul>',
 		'</div>',
 		'</section>',
 

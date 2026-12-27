@@ -104,7 +104,7 @@ export default {
 			{ icon: 'zap',title: 'Pure PHP',text: 'No external runtime' },
 			{ icon: 'refresh-cw',title: 'Async by design',text: 'Powered by Fibers' },
 			{ icon: 'users',title: 'Bot & user accounts',text: 'Full MTProto support' },
-			{ icon: 'database',title: 'Session management',text: 'Persistent sessions' },
+			{ icon: 'database',title: 'Session storage',text: 'Persistent sessions' },
 			{ icon: 'shield-check',title: 'Reliable networking',text: 'Reconnect & resend' }
 		],
 		features: {
@@ -115,10 +115,10 @@ export default {
 				{ icon: 'layers',title: 'Full MTProto protocol',text: 'A complete implementation of Telegram\'s low level protocol : key exchange , encryption , transports and the TL layer are handled for you.',link: 'vs',action: 'MTProto vs Bot API' },
 				{ icon: 'zap',title: 'Asynchronous I/O',text: 'Built on PHP Fibers with Asyncio and optional Swoole coroutines. Requests never block each other , downloads and uploads run in parallel.',link: 'configuration',action: 'Tune the client' },
 				{ icon: 'bell',title: 'Expressive update handlers',text: 'Subscribe with attributes , closures or class methods and narrow updates down with composable filters like <code dir="ltr">Incoming & IsPrivate</code>.',link: 'handlers',action: 'Handle updates' },
-				{ image: 'session',title: 'Sessions wherever you want',text: 'MySQL , PostgreSQL , MongoDB , Redis , SQLite , string , text or memory. Every database uses a native asynchronous driver , without PDO.',link: 'database',action: 'Pick a database' },
+				{ icon: 'database',title: 'Sessions wherever you want',text: 'MySQL , PostgreSQL , MongoDB , Redis , SQLite , string , text or memory. Every database uses a native asynchronous driver , without PDO.',link: 'database',action: 'Pick a database' },
 				{ icon: 'network',title: 'A connection that heals itself',text: 'Lost sockets reconnect with backoff , pending requests are resent safely with the same message id and missed updates are fetched again.',link: 'connection',action: 'How reconnection works' },
 				{ icon: 'route',title: 'Every kind of proxy',text: 'SOCKS5 , SOCKS4 , HTTP and HTTPS proxies , TLS variants and MTProxy with plain , <code dir="ltr">dd</code> or fake TLS secrets , set with a single call.',link: 'configuration#proxy',action: 'Proxy settings' },
-				{ image: 'auth',title: 'Authorization made simple',text: 'Log in as a user with phone , code and password or as a bot with a token , from the CLI or the web , and keep the session for the next run.',link: 'authorization',action: 'Sign in' },
+				{ icon: 'key-round',title: 'Authorization made simple',text: 'Log in as a user with phone , code and password or as a bot with a token , from the CLI or the web , and keep the session for the next run.',link: 'authorization',action: 'Sign in' },
 				{ icon: 'braces',title: 'Friendly and raw API together',text: 'Use bound methods such as <code dir="ltr">reply()</code> and <code dir="ltr">download()</code> , or call any raw Telegram method through chaining or dynamic invocation.',link: 'invoking',action: 'Invoke methods' },
 				{ icon: 'gauge',title: 'Built for many accounts',text: 'Connection pools , media workers , flood wait handling and automatic peer caching keep memory and CPU low when you run a lot of sessions.',link: 'configuration',action: 'See the settings' }
 			]

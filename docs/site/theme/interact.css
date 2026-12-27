@@ -1,0 +1,143 @@
+:where(a, button, summary, input, .card, .search-field, kbd[data-tip]) {
+	transition: color var(--fast), background-color var(--fast), border-color var(--fast), opacity var(--fast), filter var(--fast), text-decoration-color var(--fast), box-shadow var(--normal) var(--ease), transform var(--normal) var(--ease);
+}
+
+:where(a, button, summary, input, label, kbd[data-tip]) {
+	touch-action: manipulation;
+}
+
+:where(button, summary, nav a, [role='tab'], .button, .pill, .brand, .card-link, .lang-menu a, .steps a, .community-links a, .edit, .sidebar-link, .footer-repo) {
+	-webkit-user-select: none;
+	user-select: none;
+	-webkit-touch-callout: none;
+}
+
+:where(a, img):not(.prose *) {
+	-webkit-user-drag: none;
+}
+
+:where(.button, .code-copy, .to-top, a.pill, .icon-button, .lang-button, .heading-anchor, .code-source, .search-esc, .group-toggle, .search-heading button, a.item, .tabs a, .sidebar-tabs a, .lang-menu a, .toc-list a, .toc-mobile a, .toc-mobile summary, .prose summary, .search-trigger, .search-item, .steps a, .install-tabs button, .window-tabs button, .card, .pager, .community-links a) {
+	position: relative;
+}
+
+@media (hover: hover) {
+	:where(.icon-button, .lang-button, .heading-anchor, .code-source, .search-esc, .group-toggle, .search-heading button, a.item, .tabs a, .sidebar-tabs a, .lang-menu a, .toc-list a, .toc-mobile a, .toc-mobile summary, .prose summary, .search-trigger, .search-item, .steps a, .install-tabs button, .window-tabs button):hover {
+		background-color: var(--hover);
+		color: var(--text);
+	}
+
+	:where(.card, .pager, .community-links a):hover {
+		border-color: var(--accent-line);
+		box-shadow: var(--shadow);
+		transform: translateY(-2px);
+	}
+
+	:where(.button-primary, a.pill-version):hover {
+		filter: brightness(1.07);
+		box-shadow: var(--accent-edge), 0 14px 34px -10px var(--accent-shadow);
+	}
+
+	:where(.button-ghost, .code-copy, .to-top):hover {
+		border-color: var(--accent-line);
+		background-color: var(--accent-soft);
+		color: var(--text);
+	}
+
+	:where(.breadcrumbs a, .edit, .sidebar-link, .footer-columns nav a, .footer-made a, .footer-repo):hover {
+		color: var(--link);
+	}
+}
+
+:where(.icon-button, .lang-button, .heading-anchor, .code-source, .search-esc, .group-toggle, .search-heading button, a.item, .tabs a, .sidebar-tabs a, .lang-menu a, .toc-list a, .toc-mobile a, .toc-mobile summary, .prose summary, .search-trigger, .search-item, .steps a, .install-tabs button, .window-tabs button):active {
+	background-color: var(--press);
+	color: var(--text);
+}
+
+:where(.icon-button, .lang-button, .heading-anchor, .code-source, .search-esc, .group-toggle):active {
+	transform: scale(.92);
+}
+
+:where(.button, .code-copy, .to-top, a.pill):active {
+	transform: scale(.97);
+}
+
+:where(.card, .pager, .community-links a):active {
+	border-color: var(--accent-line);
+	box-shadow: none;
+	transform: scale(.985);
+}
+
+:where(.breadcrumbs a, .edit, .sidebar-link, .footer-columns nav a, .footer-made a, .footer-repo, .brand, .prose a):active {
+	opacity: .64;
+}
+
+:where(a.item, .tabs a, .sidebar-tabs a, .lang-menu a, .toc-list a, .toc-mobile a, .toc-mobile summary, .prose summary, .search-item, .install-tabs button, .window-tabs button, .code pre, .install-panel pre, .group-toggle):focus-visible {
+	outline-offset: -2px;
+}
+
+:where(.card-link, .card-row h3 a):focus-visible {
+	outline: none;
+}
+
+:where(.card-link, .card-row h3 a):focus-visible::after {
+	border-radius: var(--radius-lg);
+	outline: 2px solid var(--ring);
+	outline-offset: -2px;
+}
+
+.ripples {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	border-radius: inherit;
+	pointer-events: none;
+}
+
+.ripple {
+	position: absolute;
+	border-radius: 50%;
+	background: currentColor;
+	opacity: var(--ripple);
+	transform: scale(0);
+	animation: ripple var(--slow) var(--ease) forwards;
+	transition: opacity .28s linear;
+}
+
+.ripple.is-leaving {
+	opacity: 0;
+}
+
+@keyframes ripple {
+	to {
+		transform: scale(1);
+	}
+}
+
+@media (pointer: coarse) {
+	a.item {
+		padding-block: 10px;
+	}
+
+	.toc-mobile a {
+		padding-block: 8px;
+	}
+
+	.lang-menu a {
+		padding-block: 10px;
+	}
+
+	.code-copy,
+	.code-source {
+		height: var(--control-sm);
+	}
+
+	.footer-columns li + li {
+		margin-block-start: 14px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ripples {
+		display: none;
+	}
+}

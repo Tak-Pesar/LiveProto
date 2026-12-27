@@ -23,13 +23,25 @@ function slug(text){
 	return String(text).trim().toLowerCase().replace(/<[^>]+>/g,'').replace(/[\u2000-\u206F\u2E00-\u2E7F\u060C\u061B\u061F\\'!"#$%&()*+,./:;<=>?@[\]^`{|}~]/g,'').replace(/\s/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'').replace(/^(\d)/,'_$1');
 }
 
+function token(name){
+	return getComputedStyle(root).getPropertyValue(name).trim();
+}
+
 function theme(){
 	const buttons = document.querySelectorAll('[data-theme-toggle]');
+	const meta = document.querySelector('meta[name="theme-color"]');
+	const paint = () => {
+		if(meta !== null){
+			meta.setAttribute('content',token('--chrome'));
+		}
+	};
 	const apply = (name) => {
 		root.setAttribute('data-theme',name);
 		buttons.forEach((button) => button.setAttribute('aria-pressed',String(name === 'light')));
+		paint();
 		document.dispatchEvent(new CustomEvent('themechange',{ detail: name }));
 	};
+	paint();
 	buttons.forEach((button) => {
 		button.setAttribute('aria-pressed',String(root.getAttribute('data-theme') === 'light'));
 		button.addEventListener('click',() => {
@@ -392,53 +404,35 @@ function diagrams(){
 	blocks.forEach((block) => block.setAttribute('data-source',block.textContent));
 	let counter = 0;
 	const draw = async() => {
-		const dark = root.getAttribute('data-theme') !== 'light';
+		const paint = (name) => token('--diagram-' + name);
 		window.mermaid.initialize({
 			startOnLoad: false,
 			securityLevel: 'strict',
 			theme: 'base',
 			fontFamily: '"Inter Variable", "Vazirmatn Variable", system-ui, sans-serif',
-			themeVariables: dark ? {
-				darkMode: true,
-				background: '#0a1512',
-				primaryColor: '#0f241d',
-				primaryTextColor: '#e6f2ec',
-				primaryBorderColor: '#2be08e',
-				lineColor: '#7fb7a0',
-				secondaryColor: '#11302a',
-				tertiaryColor: '#0c1a16',
-				noteBkgColor: '#123328',
-				noteTextColor: '#d9f7ea',
-				noteBorderColor: '#1f6b50',
-				actorBkg: '#0f241d',
-				actorBorder: '#2be08e',
-				actorTextColor: '#e6f2ec',
-				signalColor: '#a9bdb4',
-				signalTextColor: '#e6f2ec',
-				labelBoxBkgColor: '#0f241d',
-				labelTextColor: '#e6f2ec',
-				loopTextColor: '#e6f2ec',
-				activationBkgColor: '#1a4d3b',
-				activationBorderColor: '#2be08e',
-				sequenceNumberColor: '#03130c'
-			} : {
-				background: '#ffffff',
-				primaryColor: '#e7f8ef',
-				primaryTextColor: '#0c1b16',
-				primaryBorderColor: '#0a8f56',
-				lineColor: '#40534b',
-				secondaryColor: '#eef4f1',
-				tertiaryColor: '#f4f7f5',
-				noteBkgColor: '#f2e8d5',
-				noteTextColor: '#0c1b16',
-				noteBorderColor: '#d9c9a6',
-				actorBkg: '#e7f8ef',
-				actorBorder: '#0a8f56',
-				actorTextColor: '#0c1b16',
-				signalColor: '#40534b',
-				signalTextColor: '#0c1b16',
-				activationBkgColor: '#c9efdc',
-				activationBorderColor: '#0a8f56'
+			themeVariables: {
+				darkMode: root.getAttribute('data-theme') !== 'light',
+				background: paint('surface'),
+				primaryColor: paint('node'),
+				primaryTextColor: paint('text'),
+				primaryBorderColor: paint('border'),
+				lineColor: paint('line'),
+				secondaryColor: paint('node-alt'),
+				tertiaryColor: paint('surface'),
+				noteBkgColor: paint('note'),
+				noteTextColor: paint('text'),
+				noteBorderColor: paint('note-border'),
+				actorBkg: paint('node'),
+				actorBorder: paint('border'),
+				actorTextColor: paint('text'),
+				signalColor: paint('line'),
+				signalTextColor: paint('text'),
+				labelBoxBkgColor: paint('node'),
+				labelTextColor: paint('text'),
+				loopTextColor: paint('text'),
+				activationBkgColor: paint('active'),
+				activationBorderColor: paint('border'),
+				sequenceNumberColor: paint('number')
 			}
 		});
 		for(const block of blocks){
@@ -782,6 +776,73 @@ function chrome(){
 	}
 }
 
+function ripples(){
+	const hosts = '.button,.code-copy,.to-top,a.pill,.icon-button,.lang-button,.heading-anchor,.code-source,.search-esc,.group-toggle,.search-heading button,a.item,.tabs a,.sidebar-tabs a,.lang-menu a,.toc-list a,.toc-mobile a,.toc-mobile summary,.prose summary,.search-trigger,.search-item,.steps a,.install-tabs button,.window-tabs button,.card,.pager,.community-links a';
+	const events = ['pointerup','pointercancel','pointerleave'];
+	const spawn = (host,x,y) => {
+		const box = host.getBoundingClientRect();
+		const left = x === null ? box.width / 2 : x - box.left;
+		const top = y === null ? box.height / 2 : y - box.top;
+		const size = Math.hypot(Math.max(left,box.width - left),Math.max(top,box.height - top)) * 2;
+		let layer = host.querySelector(':scope > .ripples');
+		if(layer === null){
+			layer = document.createElement('i');
+			layer.className = 'ripples';
+			layer.setAttribute('aria-hidden','true');
+			host.appendChild(layer);
+		}
+		const wave = document.createElement('i');
+		wave.className = 'ripple';
+		wave.style.width = size + 'px';
+		wave.style.height = size + 'px';
+		wave.style.left = (left - size / 2) + 'px';
+		wave.style.top = (top - size / 2) + 'px';
+		layer.appendChild(wave);
+		return wave;
+	};
+	const fade = (wave) => {
+		wave.classList.add('is-leaving');
+		setTimeout(() => {
+			const layer = wave.parentNode;
+			wave.remove();
+			if(layer !== null && layer.childElementCount === 0){
+				layer.remove();
+			}
+		},300);
+	};
+	document.addEventListener('pointerdown',(event) => {
+		const host = event.target.closest(hosts);
+		if(host === null || host.disabled === true || reduced.matches || (event.pointerType === 'mouse' && event.button !== 0)){
+			return;
+		}
+		const wave = spawn(host,event.clientX,event.clientY);
+		const release = () => {
+			events.forEach((name) => host.removeEventListener(name,release));
+			setTimeout(() => fade(wave),160);
+		};
+		events.forEach((name) => host.addEventListener(name,release));
+	},{ passive: true });
+	document.addEventListener('keydown',(event) => {
+		if((event.key !== 'Enter' && event.key !== ' ') || event.repeat || reduced.matches || event.target.matches('input')){
+			return;
+		}
+		const host = event.target.closest(hosts);
+		if(host !== null && host.disabled !== true){
+			const wave = spawn(host,null,null);
+			setTimeout(() => fade(wave),240);
+		}
+	});
+}
+
+function modality(){
+	document.addEventListener('pointerdown',() => root.classList.add('is-pointer'),{ capture: true,passive: true });
+	document.addEventListener('keydown',(event) => {
+		if(event.key === 'Tab' || event.key.indexOf('Arrow') === 0){
+			root.classList.remove('is-pointer');
+		}
+	},{ capture: true });
+}
+
 function prefetch(){
 	const seen = new Set();
 	const connection = navigator.connection;
@@ -819,4 +880,6 @@ anchors();
 hits();
 finder();
 chrome();
+modality();
+ripples();
 prefetch();
