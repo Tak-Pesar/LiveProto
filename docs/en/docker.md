@@ -304,17 +304,3 @@ docker pull taknone/liveproto:latest
 
 docker compose up -d
 ```
-
----
-
-## Problems
-
-| What you see | Reason | What to do |
-|------------|------------|------------|
-| The script does not wait for the phone number or the code | The container has no terminal | Add `-it` , or use `docker compose run --rm liveproto` |
-| You have to log in again after every start | Your folder is not mounted , the session stayed in the removed container | Add `-v "$PWD":/app` and keep the `.db` or `.session` file |
-| `docker stop` takes `10` seconds | PHP is the first process of the container and does not get the signal | Add `--init` , or `init: true` in Compose |
-| `Class "Tak\Liveproto\Network\Client" not found` | Your folder has its own `vendor` without LiveProto | Add `taknone/liveproto` to your `composer.json` and run `composer update` |
-| A `liveproto.php` file appears in your folder | The script used the `file_exists` check and downloaded the Phar file | Use `require_once 'vendor/autoload.php';` directly |
-| You can not edit or delete the session file on Linux | It was created by `root` | Add `--user "$(id -u):$(id -g)"` |
-| `Access denied` or `Authentication failed` from the database | The password in `.env` was changed after the first start | Use the first password , or delete the volume |
