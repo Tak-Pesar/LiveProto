@@ -37,6 +37,7 @@
 
 - پلاگین ها / اکستنشن ها
 
-  - [تگ کریپتو](https://github.com/TakNone/tgcrypto)
+  - [تگ کریپتو](en/tgcrypto.md)
+  - [پی اچ پی تگ کالز](en/phptgcalls.md)
 
 - [تغییرات](changelog)
