@@ -1,8 +1,8 @@
 # Invoking
 
-?> Note, Here we want to explain to you how exactly you can use raw [functions](https://tl.liveproto.dev/#/method) and directly exchange your requests between your client and Telegram servers
+?> Note, Here we want to explain to you how exactly you can use raw [functions](https://tl.liveproto.dev/method) and directly exchange your requests between your client and Telegram servers
 
-- Every method of the Telegram API is available , the list with the parameters of each one is in the [TL reference](https://tl.liveproto.dev/#/method)
+- Every method of the Telegram API is available , the list with the parameters of each one is in the [TL reference](https://tl.liveproto.dev/method)
 - A method like `messages.sendMessage` is called as `$client->messages->sendMessage(...)` and a method without a namespace like `invokeWithLayer` is called directly as `$client->invokeWithLayer(...)`
 - The parameters are passed by name , exactly as they are in the schema , the optional ones can be left out and a `true` flag is passed as `true`
 - The result is a [TL object](en/objects.md) and an error of Telegram is thrown as an [RpcError](en/errors.md)
@@ -146,7 +146,7 @@ var_dump($config->extra);
 
 #### Telegram Business
 
-The [invokeWithBusinessConnection](https://tl.liveproto.dev/#/method/invokeWithBusinessConnection) invoke a method using a Telegram Business Bot connection
+The [invokeWithBusinessConnection](https://tl.liveproto.dev/method/invokeWithBusinessConnection) invoke a method using a Telegram Business Bot connection
 
 ```php
 var_dump($client->messages->sendMessage(peer : $peer,message : 'A message is sent via Telegram Business Bot',random_id : random_int(PHP_INT_MIN,PHP_INT_MAX),businessConnectionId : 'Abcd...'));
@@ -154,7 +154,7 @@ var_dump($client->messages->sendMessage(peer : $peer,message : 'A message is sen
 
 #### Disabling updates
 
-The [invokeWithoutUpdates](https://tl.liveproto.dev/#/method/invokeWithoutUpdates) can be used to invoke a request without subscribing the used connection for updates ( this is enabled by default for file queries )
+The [invokeWithoutUpdates](https://tl.liveproto.dev/method/invokeWithoutUpdates) can be used to invoke a request without subscribing the used connection for updates ( this is enabled by default for file queries )
 
 ```php
 $temp = $client->getTemp(dc_id : 2,expires_in : 24 * 60 * 60);
@@ -209,7 +209,7 @@ var_dump($messages);
 
 ## Constructors
 
-> The objects that a method needs as a parameter are created the same way , by the name of the [constructor](https://tl.liveproto.dev/#/constructor)
+> The objects that a method needs as a parameter are created the same way , by the name of the [constructor](https://tl.liveproto.dev/constructor)
 
 ```php
 $user = $client->inputPeerUser(user_id : 777000,access_hash : 0);

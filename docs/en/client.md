@@ -108,6 +108,6 @@ $client = new Client('session','sqlite',$settings);
 |------------|------------|------------|
 | `$client->settings` | `Settings` | The [settings](en/configuration.md) you passed to the client |
 | `$client->connected` | `bool` | Whether the client is connected now |
-| `$client->config` | `object` | The [config](https://tl.liveproto.dev/#/constructor/config) of Telegram , available after `connect` |
+| `$client->config` | `object` | The [config](https://tl.liveproto.dev/constructor/config) of Telegram , available after `connect` |
 | `$client->dcOptions` | `array` | The connections the client has opened |
 | `$client->takeoutid` | `int` | The id of the [takeout](en/configuration.md#takeout) session , or `0` |

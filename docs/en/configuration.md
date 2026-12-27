@@ -246,7 +246,7 @@ If its value is false, it uses Telegram IP version 4 (ipv4), and if it is true, 
 - Type : `...Mixed` <kbd>optional</kbd>
 - Default : `False`
 
-You can pass anything that method [initTakeoutSession](https://tl.liveproto.dev/#/method/account.initTakeoutSession) accepts as a parameter
+You can pass anything that method [initTakeoutSession](https://tl.liveproto.dev/method/account.initTakeoutSession) accepts as a parameter
 
 !> Note, You can also provide an empty array to enable it , like `$settings->setTakeout(array())`
 
@@ -329,7 +329,7 @@ $settings->setProxy(type : 'http',address : '127.0.0.1:80',username : 'ProxyUser
 - Type : `Object | JSONValue` <kbd>optional</kbd>
 - Default : `Null`
 
-This parameter is only used for official clients , it is sent as the `params` of [initConnection](https://tl.liveproto.dev/#/method/initConnection) and must be a [JSONValue](https://tl.liveproto.dev/#/type/JSONValue) object like the one in the code above
+This parameter is only used for official clients , it is sent as the `params` of [initConnection](https://tl.liveproto.dev/method/initConnection) and must be a [JSONValue](https://tl.liveproto.dev/type/JSONValue) object like the one in the code above
 
 ## Save Time
 

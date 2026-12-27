@@ -8,9 +8,9 @@
 
 | Kind | Example | What it is |
 |------------|------------|------------|
-| [Method](https://tl.liveproto.dev/#/method) | `messages.sendMessage` | A request that you send , read [Invoking](en/invoking.md) |
-| [Constructor](https://tl.liveproto.dev/#/constructor) | `inputPeerUser` | One exact shape of an object |
-| [Type](https://tl.liveproto.dev/#/type) | `InputPeer` | A group of constructors , a parameter of the type `InputPeer` accepts any of `inputPeerUser` , `inputPeerChat` , `inputPeerChannel` ... |
+| [Method](https://tl.liveproto.dev/method) | `messages.sendMessage` | A request that you send , read [Invoking](en/invoking.md) |
+| [Constructor](https://tl.liveproto.dev/constructor) | `inputPeerUser` | One exact shape of an object |
+| [Type](https://tl.liveproto.dev/type) | `InputPeer` | A group of constructors , a parameter of the type `InputPeer` accepts any of `inputPeerUser` , `inputPeerChat` , `inputPeerChannel` ... |
 
 ?> Note, The page of each method in the [TL reference](https://tl.liveproto.dev) shows its parameters , the type of each one and the type of its result
 
@@ -116,7 +116,7 @@ var_dump(count($users)); // int(1)
 
 ## Updates
 
-> Many methods , like sending a message , return an [Updates](https://tl.liveproto.dev/#/type/Updates) object , it is the same thing that your [handlers](en/handlers.md) receive , and the new message is inside its `updates`
+> Many methods , like sending a message , return an [Updates](https://tl.liveproto.dev/type/Updates) object , it is the same thing that your [handlers](en/handlers.md) receive , and the new message is inside its `updates`
 
 ```php
 $result = $client->send_content('me','Hello');

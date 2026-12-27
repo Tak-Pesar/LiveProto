@@ -195,7 +195,7 @@ $client->start(); // You must start the client to receive updates
 
 !> Note that handlers without type event have <mark>no bound method</mark> and are completely raw !
 
-?> Note, A handler for one or more raw updates is written with the `Update` filter , like `#[Filter(new Update('updateUserStatus','updateUserTyping'))]` , the names are the [constructors](https://tl.liveproto.dev/#/type/Update) of the `Update` type
+?> Note, A handler for one or more raw updates is written with the `Update` filter , like `#[Filter(new Update('updateUserStatus','updateUserTyping'))]` , the names are the [constructors](https://tl.liveproto.dev/type/Update) of the `Update` type
 
 ---
 
