@@ -19,7 +19,7 @@ function newMessage(Incoming $update) : void {
 ```
 
 - A bound method is called on the update itself and it already knows the chat and the message , so you only pass what is left
-- Besides them , every [library method](en/methods.md) and every [raw method](en/invoking.md) can be called on the update too , like `$update->get_me()` or `$update->messages->getHistory(...)` , and `$update->getClient()` gives you the client
+- Besides them , every [library method](en/methods.md) can be called on the update too , like `$update->get_me()` , and `$update->getClient()` gives you the client
 - `$update->class` is the name of the raw update , like `updateNewChannelMessage`
 - The type of the chat as a text ( `private` , `group` , `supergroup` , `channel` ) is in `$update->message->type` for the messages and in `$update->type` for the callback queries and the inline queries
 - `$update->message->format()` returns the entities of the message and each one has the part of the text it covers in `text`
