@@ -41,7 +41,7 @@ export default {
 	tocLevels: 2,
 	tabs: [
 		{ key: 'docs',page: 'overview',match: ['overview','examples','vs','testservers','tgcrypto','phptgcalls'] },
-		{ key: 'start',page: 'quickstart',match: ['quickstart','installation','configuration','connection','database','authorization','invoking'] },
+		{ key: 'start',page: 'quickstart',match: ['quickstart','installation','docker','configuration','connection','database','authorization','invoking'] },
 		{ key: 'api',page: 'methods',match: ['methods','bound','enums','handlers','errors','client'] },
 		{ key: 'changelog',page: 'changelog',match: ['changelog'] }
 	],
@@ -49,6 +49,7 @@ export default {
 		overview: 'book-open',
 		quickstart: 'rocket',
 		installation: 'download',
+		docker: 'container',
 		examples: 'file-code-2',
 		vs: 'scale',
 		testservers: 'flask-conical',

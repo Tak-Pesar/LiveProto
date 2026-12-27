@@ -5,6 +5,7 @@
   - [Overview](en/)
   - [Quick start](en/quickstart.md)
   - [Installation](en/installation.md)
+  - [Docker](en/docker.md)
   - [Examples](en/examples.md)
   - [HTTP API vs MTProto](en/vs.md)
   - [Test Servers](en/testservers.md)

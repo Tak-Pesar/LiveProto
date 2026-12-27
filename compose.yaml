@@ -1,0 +1,115 @@
+services:
+
+  liveproto:
+    image: taknone/liveproto:latest
+    init: true
+    tty: true
+    stdin_open: true
+    restart: unless-stopped
+    working_dir: /app
+    volumes:
+      - ./:/app
+    environment:
+      DB_USERNAME: ${DB_USERNAME:-liveproto}
+      DB_PASSWORD: ${DB_PASSWORD:-liveproto}
+      DB_DATABASE: ${DB_DATABASE:-liveproto}
+    depends_on:
+      mysql:
+        condition: service_healthy
+        required: false
+      postgresql:
+        condition: service_healthy
+        required: false
+      mongodb:
+        condition: service_healthy
+        required: false
+      redis:
+        condition: service_healthy
+        required: false
+    command: php ${LIVEPROTO_SCRIPT:-bot.php}
+
+  mysql:
+    image: mysql:8.4
+    profiles:
+      - mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_USER: ${DB_USERNAME:-liveproto}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-liveproto}
+      MYSQL_DATABASE: ${DB_DATABASE:-liveproto}
+      MYSQL_RANDOM_ROOT_PASSWORD: 'yes'
+    volumes:
+      - mysql:/var/lib/mysql
+    healthcheck:
+      test: ['CMD', 'mysqladmin', 'ping', '--host=127.0.0.1', '--silent']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  postgresql:
+    image: postgres:17
+    profiles:
+      - postgresql
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USERNAME:-liveproto}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-liveproto}
+      POSTGRES_DB: ${DB_DATABASE:-liveproto}
+    volumes:
+      - postgresql:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready --host=127.0.0.1 --username="$$POSTGRES_USER" --dbname="$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  mongodb:
+    image: mongo:8.0
+    profiles:
+      - mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${DB_USERNAME:-liveproto}
+      MONGO_INITDB_ROOT_PASSWORD: ${DB_PASSWORD:-liveproto}
+      MONGO_INITDB_DATABASE: ${DB_DATABASE:-liveproto}
+    volumes:
+      - mongodb:/data/db
+    configs:
+      - source: mongodb
+        target: /docker-entrypoint-initdb.d/liveproto.js
+    healthcheck:
+      test: ['CMD', 'mongosh', '--quiet', '--eval', 'quit(db.adminCommand("ping").ok ? 0 : 1)']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  redis:
+    image: redis:8
+    profiles:
+      - redis
+    restart: unless-stopped
+    environment:
+      REDISCLI_AUTH: ${DB_PASSWORD:-liveproto}
+    volumes:
+      - redis:/data
+    command: ['redis-server', '--appendonly', 'yes', '--requirepass', '${DB_PASSWORD:-liveproto}']
+    healthcheck:
+      test: ['CMD-SHELL', 'redis-cli ping | grep PONG']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  mysql:
+  postgresql:
+  mongodb:
+  redis:
+
+configs:
+  mongodb:
+    content: |
+      db.getSiblingDB(process.env.MONGO_INITDB_DATABASE).createUser({
+        user : process.env.MONGO_INITDB_ROOT_USERNAME,
+        pwd : process.env.MONGO_INITDB_ROOT_PASSWORD,
+        roles : ['readWrite']
+      });

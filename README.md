@@ -44,6 +44,14 @@ endif;
 require_once 'liveproto.php';
 ```
 
+Run via Docker :
+
+```bash
+docker run --rm -it --init -v "$PWD":/app taknone/liveproto:latest php bot.php
+```
+
+PHP , Composer and the library are already inside the image , see the [Docker](https://docs.LiveProto.dev/en/docker/) page for Docker Compose and the database services
+
 ---
 
 ## 🏁 Getting Started
