@@ -40,7 +40,7 @@ export default {
 	notFound: '404.md',
 	tocLevels: 2,
 	tabs: [
-		{ key: 'docs',page: 'overview',match: ['overview','examples','vs','testservers'] },
+		{ key: 'docs',page: 'overview',match: ['overview','examples','vs','testservers','tgcrypto','phptgcalls'] },
 		{ key: 'start',page: 'quickstart',match: ['quickstart','installation','configuration','connection','database','authorization','invoking'] },
 		{ key: 'api',page: 'methods',match: ['methods','bound','enums','handlers','errors','client'] },
 		{ key: 'changelog',page: 'changelog',match: ['changelog'] }
@@ -63,6 +63,8 @@ export default {
 		handlers: 'bell',
 		errors: 'triangle-alert',
 		client: 'component',
+		tgcrypto: 'lock',
+		phptgcalls: 'megaphone',
 		changelog: 'history'
 	},
 	suggestions: ['quickstart','configuration','handlers','methods','errors']

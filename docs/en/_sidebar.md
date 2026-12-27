@@ -37,6 +37,7 @@
 
 - Plugins / Extensions
 
-  - [TgCrypto](https://github.com/TakNone/tgcrypto)
+  - [TgCrypto](en/tgcrypto.md)
+  - [PhpTgCalls](en/phptgcalls.md)
 
 - [Changelog](changelog)

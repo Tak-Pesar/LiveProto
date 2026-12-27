@@ -125,3 +125,12 @@ Typically used to perform a local install, fetch dependencies, or run helper set
 ```bash
 bash <(curl -Ls https://raw.githubusercontent.com/TakNone/LiveProto/master/install.sh)
 ```
+
+---
+
+## Plugins / Extensions
+
+These are optional and each of them is installed separately
+
+- [TgCrypto](en/tgcrypto.md) , a PHP extension that speeds up the encryption and decryption of MTProto
+- [PhpTgCalls](en/phptgcalls.md) , voice chats , live streams and private calls of Telegram
