@@ -4,6 +4,28 @@ You can install the library and use it in two ways, the first way is to use Phar
 
 ---
 
+## Requirements
+
+| Requirement | Note |
+|------------|------------|
+| PHP `8.4` or higher , 64-bit | The CLI is the best place to run it , a web server works too |
+| `openssl` , `gmp` , `json` , `xml` , `dom` , `filter` , `hash` , `zlib` , `fileinfo` | Required extensions of the library , it refuses to load without them |
+| `sockets` | Required by [Asyncio](https://github.com/TakNone/Asyncio) |
+| `pcntl` and `posix` | Optional , clean stop with `Ctrl+C` and the [hot reload](en/configuration.md#hot-reload) |
+| `swoole` | Optional , coroutine driver of the event loop |
+| `tgcrypto` | Optional , faster encryption , read [TgCrypto](en/tgcrypto.md) |
+| `intl` | Optional , the language of the system is used as the default [lang code](en/configuration.md#lang-code) |
+
+```bash
+php -v
+
+php -m
+```
+
+?> Note, The [Docker](en/docker.md) image and the [Bash Installer](en/installation.md#bash-installer) bring all of them , you do not need a database extension like `PDO` for any of the [session databases](en/database.md)
+
+---
+
 ## Phar
 
 If you want to have a quick and easy start, it is recommended to use this method, you can download library in the form of a single file as `liveproto.php`
@@ -72,6 +94,8 @@ require_once 'vendor/autoload.php';
 
 ### Composer from scratch 
 
+`taknone/bootstrapper` is a Composer plugin that compiles the TL schema of Telegram when the library is installed , Composer asks for your permission the first time and with the `allow-plugins` below it does not ask
+
 > `composer.json` file content :
 
 ```json
@@ -134,12 +158,20 @@ php examples/bot-example.php
 
 ## Bash Installer
 
-Typically used to perform a local install, fetch dependencies, or run helper setup commands provided by the project maintainers
+It finds the package manager of your system ( `apt` , `dnf` , `yum` , `pacman` , `apk` or `brew` ) , installs PHP with the required extensions and Composer , then installs the library with Composer in the `library` folder of your home directory ( `~/library` )
 
 > Run the remote install script
 
 ```bash
 bash <(curl -Ls https://raw.githubusercontent.com/TakNone/LiveProto/master/install.sh)
+```
+
+> Then load the library from that folder in your script
+
+```php
+<?php
+
+require_once getenv('HOME').'/library/vendor/autoload.php';
 ```
 
 ---

@@ -35,7 +35,7 @@ final class InlineQuery extends Filter {
 				throw new \Exception('The update does not contain a valid peer id');
 			}
 		};
-		$event->respond = function(mixed ...$args) use($event) : object {
+		$event->respond = function(mixed ...$args) use($event) : object | array {
 			$peer = $event->getPeer();
 			return $event->send_content($peer,...$args);
 		};

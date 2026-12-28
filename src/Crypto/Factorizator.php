@@ -44,7 +44,8 @@ readonly class Factorizator {
 			$y = $x;
 			$limit = 1 << ($i + 18);
 			for($j = 1;$j < $limit;$j++):
-				$a = $b = $c = $x;
+				$a = $b = $x;
+				$c = $q;
 				$x = self::mul($a,$b,$c,$what);
 				$z = ($x < $y) ? $y - $x : $x - $y;
 				$g = self::gcd($z,$what);

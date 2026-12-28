@@ -8,6 +8,24 @@
 > [!TIP]
 > You can add the port to the server for all of them ( like : `127.0.0.1:3307` )
 
+| Mode | Where it is saved | What it needs |
+|------------|------------|------------|
+| [`mysql`](en/database.md#mysql) | A table in your MySQL database | Server , Username , Password , Database |
+| [`postgresql`](en/database.md#postgresql) | A table in your PostgreSQL database | Server , Username , Password , Database |
+| [`mongodb`](en/database.md#mongodb) | A collection in your MongoDB database | Server , Database |
+| [`redis`](en/database.md#redis) | A hash in your Redis server | Server |
+| [`sqlite`](en/database.md#sqlite) | The file `YourSessionName.db` beside your script | Nothing |
+| [`string`](en/database.md#string) | The file `YourSessionName.session` beside your script | Nothing |
+| [`text`](en/database.md#text) | Nowhere , you keep the text yourself | The text of the session |
+| [`null`](en/database.md#memory) | Only in the RAM | Nothing |
+
+- The second parameter of the client is the mode and the first one is the name of the session , the settings of the server are explained in [Database Settings](en/configuration.md#database-settings)
+- For the databases the session name becomes the name of a table or a collection , so it can only have letters , digits and `_` , and it should start with a letter
+- Each session name is one account , to run several accounts use different names , read [Concurrency](en/concurrency.md#multiple-accounts)
+- Besides the authorization , the session keeps the peers that the client has seen , this is what lets you use an id or a username later , read [`get_input_peer`](en/methods.md#get_input_peer)
+
+!> A session gives full access to the account , keep the session file and the database safe and never share them
+
 ## MySQL
 
 MySQL database is currently the most optimal way and I recommend it to you
@@ -113,6 +131,8 @@ SQLite database is easy to set up and testing
 
 !> The file is read and written by a pure PHP engine, do not open the same file with another SQLite program while your client is running
 
+?> The file is `YourSessionName.db` in the working directory , with `$settings->setDatabase('./folder/file')` it is `./folder/file.db` and several sessions can share that one file
+
 ```php
 use Tak\Liveproto\Network\Client;
 
@@ -151,6 +171,8 @@ $client = new Client('YourSessionName','string',$settings);
 ## Text
 
 After launching and logging in, you can get the entire session as a text string and use it instead of the session name and save it wherever you want
+
+!> A client that runs in the `text` mode does not save anything , the peers it sees and the changes of the session are lost when it stops , take the text again with `strval($client)` if you need them
 
 ```php
 use Tak\Liveproto\Network\Client;

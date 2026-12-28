@@ -72,9 +72,9 @@ trait Auth {
 		#[\SensitiveParameter] ? string $web_token = null,
 		? string $email = null
 	) : object {
-		if(is_null($code) === false):
+		if(is_null($code) === false or is_null($email) === false):
 			try {
-				$result = $this->auth->signIn(phone_code : strval($code),email_verification : $email,phone_number : $this->load->phonenumber,phone_code_hash : $this->load->phonecodehash);
+				$result = $this->auth->signIn(phone_code : is_null($code) ? null : strval($code),email_verification : is_null($email) ? null : $this->emailVerificationCode(code : $email),phone_number : $this->load->phonenumber,phone_code_hash : $this->load->phonecodehash);
 				if(Instance::is($result,'auth.authorization')):
 					$this->load->step = Authentication::LOGIN;
 				elseif(Instance::is($result,'auth.authorizationSignUpRequired')):
@@ -118,7 +118,7 @@ trait Auth {
 				endif;
 			}
 		else:
-			throw new \LogicException('One of the code / password / bot_token / web_token parameters must be entered in the sign_in method !');
+			throw new \LogicException('One of the code / password / bot_token / web_token / email parameters must be entered in the sign_in method !');
 		endif;
 		$this->save_authorization($result);
 		return $result;

@@ -21,7 +21,7 @@ use Iterator;
 use Closure;
 
 trait Dialog {
-	protected function parse_dialogs(#[Type('messages.Dialogs','messages.SavedDialogs','messages.peerDialogs')] object $results) : array {
+	protected function parse_dialogs(#[Type('messages.Dialogs','messages.SavedDialogs','messages.PeerDialogs')] object $results) : array {
 		$dialogs = array();
 		$peers = array_merge($results->chats,$results->users);
 		foreach($results->dialogs as $dialog):
@@ -187,7 +187,7 @@ trait Dialog {
 			if(Instance::is($difference,'updates.channelDifference')):
 				$pts = $difference->pts;
 			elseif(Instance::is($difference,'updates.channelDifferenceTooLong')):
-				if(isset($difference->dialog->pts) and is_null($difference->final)):
+				if(isset($difference->dialog->pts) and boolval($difference->final) === false):
 					$pts = $difference->dialog->pts;
 					continue;
 				else:

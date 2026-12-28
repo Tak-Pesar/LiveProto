@@ -17,6 +17,12 @@
   - [Database](en/database.md)
   - [Authorization](en/authorization.md)
   - [Invoking Methods](en/invoking.md)
+  - [Running](en/running.md)
+
+- Guides
+
+  - [TL Objects](en/objects.md)
+  - [Concurrency](en/concurrency.md)
 
 - API Reference
 

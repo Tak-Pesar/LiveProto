@@ -29,7 +29,6 @@ final class Obfuscation {
 		$reversed = strrev($init);
 		$decryptKey = substr($reversed,8,32);
 		$decryptIV = substr($reversed,40,16);
-		$keyRev = substr($reversed,8,32);
 		if(is_string($secret)):
 			$secret = self::truncate(self::fromLink($secret));
 			$encryptKey = hash('sha256',$encryptKey.$secret,true);

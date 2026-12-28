@@ -17,6 +17,12 @@
   - [دیتابیس](en/database.md)
   - [احراز](en/authorization.md)
   - [اجرا متود ها](en/invoking.md)
+  - [اجرا کردن](en/running.md)
+
+- راهنما ها
+
+  - [آبجکت های TL](en/objects.md)
+  - [همزمانی](en/concurrency.md)
 
 - مرجع API
 

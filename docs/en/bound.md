@@ -4,6 +4,28 @@
 
 ---
 
+```php
+use Tak\Liveproto\Filters\Filter;
+
+use Tak\Liveproto\Filters\Events\NewMessage;
+
+use Tak\Liveproto\Filters\Interfaces\Incoming;
+
+#[Filter(new NewMessage())]
+function newMessage(Incoming $update) : void {
+	$update->reply('I got your message in the chat '.$update->getPeerId());
+	$update->reaction('👍');
+}
+```
+
+- A bound method is called on the update itself and it already knows the chat and the message , so you only pass what is left
+- Besides them , every [library method](en/methods.md) can be called on the update too , like `$update->get_me()` , and `$update->getClient()` gives you the client
+- `$update->class` is the name of the raw update , like `updateNewChannelMessage`
+- The type of the chat as a text ( `private` , `group` , `supergroup` , `channel` ) is in `$update->message->type` for the messages and in `$update->type` for the callback queries and the inline queries
+- `$update->message->format()` returns the entities of the message and each one has the part of the text it covers in `text`
+
+---
+
 ### getPeer
 
 > Used to get input peer
@@ -76,7 +98,7 @@
 
 | Parameter | Type | Default | Description |
 | :---: | :---: | :---: | :--- |
-| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [send_content](https://docs.liveproto.dev/#/en/methods?id=send_content) |
+| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [send_content](en/methods.md#send_content) |
 
 <details>
 <summary style="color : slateblue">Belongs to which handlers ?!</summary>
@@ -111,8 +133,8 @@
 
 | Parameter | Type | Default | Description |
 | :---: | :---: | :---: | :--- |
-| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [send_content](https://docs.liveproto.dev/#/en/methods?id=send_content) |
-| `input_reply_to` | `array` | empty `array()` | The values of this variable are passed to [InputReplyTo](https://tl.liveproto.dev/#/type/InputReplyTo) **except for** the values of `reply_to_msg_id` and `peer` and `story_id`  |
+| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [send_content](en/methods.md#send_content) |
+| `input_reply_to` | `array` | empty `array()` | The values of this variable are passed to [InputReplyTo](https://tl.liveproto.dev/type/InputReplyTo) **except for** the values of `reply_to_msg_id` and `peer` and `story_id`  |
 
 <details>
 <summary style="color : slateblue">Belongs to which handlers ?!</summary>
@@ -137,8 +159,8 @@
 | Parameter | Type | Default | Description |
 | :---: | :---: | :---: | :--- |
 | `peer` | `mixed` | <kbd style="color : red">required</kbd> | This is to specify which peer to forward the message to |
-| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [forwardMessages](https://tl.liveproto.dev/#/method/messages.forwardMessages) For stories, they are passed to the the [sendMedia](https://tl.liveproto.dev/#/method/messages.sendMedia) |
-| `input_reply_to` | `array` | empty `array()` | The values of this variable are passed to [InputReplyTo](https://tl.liveproto.dev/#/type/InputReplyTo) **including** the values of `reply_to_msg_id` or `peer` and `story_id`  |
+| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [forwardMessages](https://tl.liveproto.dev/method/messages.forwardMessages) For stories, they are passed to the the [sendMedia](https://tl.liveproto.dev/method/messages.sendMedia) |
+| `input_reply_to` | `array` | empty `array()` | The values of this variable are passed to [InputReplyTo](https://tl.liveproto.dev/type/InputReplyTo) **including** the values of `reply_to_msg_id` or `peer` and `story_id`  |
 
 <details>
 <summary style="color : slateblue">Belongs to which handlers ?!</summary>
@@ -166,7 +188,7 @@
 
 | Parameter | Type | Default | Description |
 | :---: | :---: | :---: | :--- |
-| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [edit_content](https://docs.liveproto.dev/#/en/methods?id=edit_content) or [edit_inline](https://docs.liveproto.dev/#/en/methods?id=edit_inline) |
+| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [edit_content](en/methods.md#edit_content) or [edit_inline](en/methods.md#edit_inline) |
 
 <details>
 <summary style="color : slateblue">Belongs to which handlers ?!</summary>
@@ -190,7 +212,7 @@
 
 | Parameter | Type | Default | Description |
 | :---: | :---: | :---: | :--- |
-| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [updatePinnedMessage](https://tl.liveproto.dev/#/method/messages.updatePinnedMessage) |
+| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [updatePinnedMessage](https://tl.liveproto.dev/method/messages.updatePinnedMessage) |
 
 <details>
 <summary style="color : slateblue">Belongs to which handlers ?!</summary>
@@ -213,7 +235,7 @@
 | Parameter | Type | Default | Description |
 | :---: | :---: | :---: | :--- |
 | `all` | `bool` | `false` | If true, all messages in the current chat will be unpinned |
-| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [updatePinnedMessage](https://tl.liveproto.dev/#/method/messages.updatePinnedMessage), If the `all` parameter is `true`, they are passed to the [unpinAllMessages](https://tl.liveproto.dev/#/method/messages.unpinAllMessages) |
+| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [updatePinnedMessage](https://tl.liveproto.dev/method/messages.updatePinnedMessage), If the `all` parameter is `true`, they are passed to the [unpinAllMessages](https://tl.liveproto.dev/method/messages.unpinAllMessages) |
 
 <details>
 <summary style="color : slateblue">Belongs to which handlers ?!</summary>
@@ -257,8 +279,8 @@
 
 | Parameter | Type | Default | Description |
 | :---: | :---: | :---: | :--- |
-| `reaction` | `mixed` | <kbd style="color : red">required</kbd> | If it is null, the reaction will be deleted, if it is a string, the same emoji will be selected as the reaction, if it is a integer, its custom emoji will be selected, and if it is an array, a list of reactions will be played simultaneously |
-| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [sendReaction](https://tl.liveproto.dev/#/method/messages.sendReaction) or [sendReaction](https://tl.liveproto.dev/#/method/stories.sendReaction) for stories |
+| `reaction` | `mixed` | <kbd style="color : red">required</kbd> | If it is null, the reaction will be deleted, if it is a string, the same emoji will be selected as the reaction, if it is a integer, its custom emoji will be selected, and if it is an array, a list of reactions will be played simultaneously ( a story takes only one reaction, so an array is not accepted there ) |
+| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [sendReaction](https://tl.liveproto.dev/method/messages.sendReaction) or [sendReaction](https://tl.liveproto.dev/method/stories.sendReaction) for stories |
 
 <details>
 <summary style="color : slateblue">Belongs to which handlers ?!</summary>
@@ -283,7 +305,7 @@
 | Parameter | Type | Default | Description |
 | :---: | :---: | :---: | :--- |
 | `count` | `int` | `1` | The number of reactions you want to apply to the message |
-| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [sendPaidReaction](https://tl.liveproto.dev/#/method/messages.sendPaidReaction) |
+| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [sendPaidReaction](https://tl.liveproto.dev/method/messages.sendPaidReaction) |
 
 <details>
 <summary style="color : slateblue">Belongs to which handlers ?!</summary>
@@ -306,7 +328,7 @@
 | Parameter | Type | Default | Description |
 | :---: | :---: | :---: | :--- |
 | `cache` | `int` | <kbd style="color : red">required</kbd> | Cache validity time |
-| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [setBotCallbackAnswer](https://tl.liveproto.dev/#/method/messages.setBotCallbackAnswer) |
+| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [setBotCallbackAnswer](https://tl.liveproto.dev/method/messages.setBotCallbackAnswer) |
 
 <details>
 <summary style="color : slateblue">Belongs to which handlers ?!</summary>
@@ -323,12 +345,12 @@
 
 | Parameter | Type | Default | Description |
 | :---: | :---: | :---: | :--- |
-| `results` | `array` | <kbd style="color : red">required</kbd> | Vector of [results](https://tl.liveproto.dev/#/type/InputBotInlineResult) for the inline query |
+| `results` | `array` | <kbd style="color : red">required</kbd> | Vector of [results](https://tl.liveproto.dev/type/InputBotInlineResult) for the inline query |
 | `cache` | `int` | <kbd style="color : red">required</kbd> | The maximum amount of time in seconds that the result of the inline query may be cached on the server |
 | `switch_text` | `string` | `null` | Text for the button that switches the user to a private chat with the bot and sends the bot a start message with the parameter `start_parameter` or Text of the button `webapp` |
 | `switch_url` | `string` | `null` | The `webapp` URL |
 | `start_param` | `string` | `null` | The parameter for the `/start parameter` |
-| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [setInlineBotResults](https://tl.liveproto.dev/#/method/messages.setInlineBotResults) |
+| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [setInlineBotResults](https://tl.liveproto.dev/method/messages.setInlineBotResults) |
 
 <details>
 <summary style="color : slateblue">Belongs to which handlers ?!</summary>
@@ -345,7 +367,7 @@
 
 | Parameter | Type | Default | Description |
 | :---: | :---: | :---: | :--- |
-| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [exportStoryLink](https://tl.liveproto.dev/#/method/stories.exportStoryLink) |
+| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [exportStoryLink](https://tl.liveproto.dev/method/stories.exportStoryLink) |
 
 <details>
 <summary style="color : slateblue">Belongs to which handlers ?!</summary>
@@ -362,7 +384,7 @@
 
 | Parameter | Type | Default | Description |
 | :---: | :---: | :---: | :--- |
-| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [getPeerStories](https://tl.liveproto.dev/#/method/stories.getPeerStories) |
+| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [getPeerStories](https://tl.liveproto.dev/method/stories.getPeerStories) |
 
 <details>
 <summary style="color : slateblue">Belongs to which handlers ?!</summary>
@@ -379,9 +401,9 @@
 
 | Parameter | Type | Default | Description |
 | :---: | :---: | :---: | :--- |
-| `approved` | `true` | `null` | If true, The last user's request is accepted provided that `all` is `false` |
+| `approved` | `true` | `null` | If true, the request is accepted , otherwise it is dismissed |
 | `all` | `bool` | `false` | If true, All requests are hidden |
-| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [hideAllChatJoinRequests](https://tl.liveproto.dev/#/method/messages.hideAllChatJoinRequests) , provided that `all` equals `true` |
+| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [hideAllChatJoinRequests](https://tl.liveproto.dev/method/messages.hideAllChatJoinRequests) , provided that `all` equals `true` |
 
 <details>
 <summary style="color : slateblue">Belongs to which handlers ?!</summary>
@@ -417,7 +439,7 @@
 
 | Parameter | Type | Default | Description |
 | :---: | :---: | :---: | :--- |
-| `reply_to` | `array` | empty `array()` | The values of this variable are passed to [InputReplyTo](https://tl.liveproto.dev/#/type/InputReplyTo) except for the values of `reply_to_msg_id` |
+| `reply_to` | `array` | empty `array()` | The values of this variable are passed to [InputReplyTo](https://tl.liveproto.dev/type/InputReplyTo) except for the values of `reply_to_msg_id` |
 
 <details>
 <summary style="color : slateblue">Belongs to which handlers ?!</summary>
@@ -437,7 +459,7 @@
 
 | Parameter | Type | Default | Description |
 | :---: | :---: | :---: | :--- |
-| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [block](https://tl.liveproto.dev/#/method/contacts.block) |
+| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [block](https://tl.liveproto.dev/method/contacts.block) |
 
 <details>
 <summary style="color : slateblue">Belongs to which handlers ?!</summary>
@@ -457,7 +479,7 @@
 
 | Parameter | Type | Default | Description |
 | :---: | :---: | :---: | :--- |
-| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [unblock](https://tl.liveproto.dev/#/method/contacts.unblock) |
+| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [unblock](https://tl.liveproto.dev/method/contacts.unblock) |
 
 <details>
 <summary style="color : slateblue">Belongs to which handlers ?!</summary>
@@ -539,7 +561,7 @@
 
 | Parameter | Type | Default | Description |
 | :---: | :---: | :---: | :--- |
-| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [toggleSuggestedPostApproval](https://tl.liveproto.dev/#/method/messages.toggleSuggestedPostApproval) |
+| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [toggleSuggestedPostApproval](https://tl.liveproto.dev/method/messages.toggleSuggestedPostApproval) |
 
 <details>
 <summary style="color : slateblue">Belongs to which handlers ?!</summary>
@@ -559,7 +581,7 @@
 
 | Parameter | Type | Default | Description |
 | :---: | :---: | :---: | :--- |
-| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [setBotPrecheckoutResults](https://tl.liveproto.dev/#/method/messages.setBotPrecheckoutResults) |
+| `...args` | `mixed` | <kbd style="color : dodgerblue">optional</kbd> | Any additional parameters you give will be passed to the [setBotPrecheckoutResults](https://tl.liveproto.dev/method/messages.setBotPrecheckoutResults) |
 
 <details>
 <summary style="color : slateblue">Belongs to which handlers ?!</summary>

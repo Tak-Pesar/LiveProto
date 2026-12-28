@@ -18,7 +18,7 @@ Here we want to introduce the Enumerations that are used in <mark>LiveProto</mar
   - NEED_SIGNUP <kbd>6</kbd>
   - LOGIN <kbd>7</kbd>
 
-You can take the step in which your session is now using the following method and do the next step yourself
+You can take the step in which your session is now using the following method and do the next step yourself , the meaning of each step is in [Authorization](en/authorization.md#authorization-state)
 
 ```php
 use Tak\Liveproto\Enums\Authentication;
@@ -81,7 +81,7 @@ It is used for [`send_email_code`](en/methods.md#send_email_code) and [`verify_e
 ```php
 use Tak\Liveproto\Enums\EmailPurpose;
 
-$client->send_email_code(email : ' Tak@liveproto.dev',email_purpose : EmailPurpose::LOGINCHANGE);
+$client->send_email_code(email : 'Tak@liveproto.dev',email_purpose : EmailPurpose::LOGINCHANGE);
 
 $client->verify_email(code : 123456,email_purpose : EmailPurpose::LOGINCHANGE);
 ```
@@ -98,13 +98,22 @@ $client->verify_email(code : 123456,email_purpose : EmailPurpose::LOGINCHANGE);
   - OBFUSCATED <kbd>TcpObfuscated</kbd>
   - HTTP <kbd>Http</kbd>
 
-It is used in [`settings`](en/quickstart.md#Settings)
+It is used in [`settings`](en/configuration.md#protocol)
 
 ```php
 use Tak\Liveproto\Enums\ProtocolType;
 
 $settings->setProtocol(ProtocolType::ABRIDGED);
 ```
+
+| Case | Description |
+|------------|------------|
+| `FULL` | The default one , every packet has its length , a sequence number and a checksum |
+| `ABRIDGED` | The lightest one , only `1` or `4` bytes are added to every packet |
+| `INTERMEDIATE` | A fixed `4` bytes length before every packet |
+| `PADDEDINTERMEDIATE` | The same as intermediate with some random bytes at the end of every packet |
+| `OBFUSCATED` | The packets are encrypted once more , so the connection does not look like MTProto , it is always used with an `MTPROXY` |
+| `HTTP` | The packets are sent as HTTP requests , useful where only HTTP is allowed |
 
 ---
 
@@ -139,7 +148,7 @@ $settings->setProtocol(ProtocolType::ABRIDGED);
   - SELF_DESTRUCTING_VOICENOTE <kbd>self_destructing_voicenote</kbd>
   - SIZE <kbd>size</kbd>
 
-You will see such a thing only when getting the file info from file id bot api
+You will see it when getting the file info from file id bot api , and you give it to [`get_input_media_uploaded`](en/methods.md#get_input_media_uploaded) to say how a file must be sent
 
 ```php
 $info = $client->from_file_id(file_id : 'AgACAgEAAxkBAAL8XWdvz06uHzhKi17HUUnqAAFfFYuaewACN64xG2S5eUfdMz8mKD2olQEAAwIAA3MAAzYE');
@@ -164,8 +173,14 @@ var_dump($info->file_type); // enum(Tak\Liveproto\Enums\FileType::PROFILE_PHOTO)
 You can use the following method to get the peer type to find out what this @username is related to, channel or group , ...
 
 ```php
-var_dump($client->get_peer_type('@LiveProto')); // enum(Tak\Liveproto\Enums\PeerType::CHANNEL)
+$type = $client->get_peer_type('@LiveProto');
+
+var_dump($type); // enum(Tak\Liveproto\Enums\PeerType::CHANNEL)
+
+var_dump($type->getChatType()); // string(7) "channel"
 ```
+
+> The `getChatType` method groups them as `private` ( SELF , USER , BOT ) , `group` ( CHAT ) , `supergroup` ( MEGAGROUP , GIGAGROUP ) , `channel` ( CHANNEL ) and `unknown`
 
 ---
 
@@ -175,6 +190,8 @@ var_dump($client->get_peer_type('@LiveProto')); // enum(Tak\Liveproto\Enums\Peer
   - IDLE <kbd>0</kbd>
   - REQUESTED <kbd>1</kbd>
   - ACCEPTED <kbd>2</kbd>
+
+It is the state of renewing the key of a [secret chat](en/methods.md#start_secret_chat) , the library does it by itself
 
 ```php
 var_dump($client->get_secret(3416815559)['rekey']);
@@ -189,6 +206,15 @@ var_dump($client->get_secret(3416815559)['rekey']);
   - STREAM <kbd>stream</kbd>
   - CALLBACK <kbd>callback</kbd>
   - BROWSER <kbd>browser</kbd>
+
+It tells [`download_media`](en/methods.md#download_media) what to do with the file
+
+| Case | What happens |
+|------------|------------|
+| `FILE` | The file is saved in the `destination` path and the path is returned , it is the default one |
+| `STREAM` | Nothing is saved , a generator is returned that gives you the file part by part |
+| `BROWSER` | The file is sent to the browser of the visitor with the support of the `Range` header , the `destination` is the name of the file |
+| `CALLBACK` | It is for the uploads , read [`upload_callback`](en/methods.md#upload_callback) |
 
 ```php
 use Tak\Liveproto\Enums\TransferKind;

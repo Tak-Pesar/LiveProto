@@ -40,7 +40,7 @@ trait Messages {
 		else:
 			$inputMedia = null;
 		endif;
-		$inputReplyMarkup = is_array($reply_markup) ? $this->create_reply_markup($reply_markup) : $reply_markup;
+		$inputReplyMarkup = is_array($reply_markup) ? $this->create_reply_markup(...$reply_markup) : $reply_markup;
 		$parser = match(strtolower(strval($parse_mode))){
 			'html' , 'htm' => $this->html(...),
 			'markdown' , 'markdownv2' , 'md' => $this->markdown(...),
@@ -79,7 +79,7 @@ trait Messages {
 		else:
 			$inputMedia = null;
 		endif;
-		$inputReplyMarkup = is_array($reply_markup) ? $this->create_reply_markup($reply_markup) : $reply_markup;
+		$inputReplyMarkup = is_array($reply_markup) ? $this->create_reply_markup(...$reply_markup) : $reply_markup;
 		$parser = match(strtolower(strval($parse_mode))){
 			'html' , 'htm' => $this->html(...),
 			'markdown' , 'markdownv2' , 'md' => $this->markdown(...),
@@ -162,7 +162,7 @@ trait Messages {
 				$fetchResults = fn(int $offset,int $limit,int $hash) : array => $this->messages->getScheduledHistory(...$args,peer : $inputPeer,hash : $hash)->messages;
 				$hashgen = array('id','edit_date','date');
 			else:
-				$fetchResults = fn(int $offset,int $limit) : array => ($slice = array_slice($id,$offset,$limit)) ? $this->messages->getScheduledMessages(...$args,peer : $inputPeer,id : $slice)->messages : null;
+				$fetchResults = fn(int $offset,int $limit) : array => ($slice = array_slice($id,$offset,$limit)) ? $this->messages->getScheduledMessages(...$args,peer : $inputPeer,id : $slice)->messages : array();
 			endif;
 		elseif(is_int($reply_to)):
 			$fetchResults = fn(int $offset,int $limit,int $hash) : array => $this->messages->getReplies(...$args,peer : $inputPeer,msg_id : $reply_to,offset_id : $offset_id,offset_date : $offset_date,add_offset : $offset,limit : $limit,max_id : $max_id,min_id : $min_id,hash : $hash)->messages;
@@ -172,10 +172,10 @@ trait Messages {
 		elseif(is_null($id) === false):
 			$id = array_map(fn(int $value) : object => $reply_to ? $this->inputMessageReplyTo(id : $value) : $this->inputMessageID(id : $value),$id);
 			if(is_null($peer)):
-				$fetchResults = fn(int $offset,int $limit) : array => ($slice = array_slice($id,$offset,$limit)) ? $this->messages->getMessages(...$args,id : $slice)->messages : null;
+				$fetchResults = fn(int $offset,int $limit) : array => ($slice = array_slice($id,$offset,$limit)) ? $this->messages->getMessages(...$args,id : $slice)->messages : array();
 			else:
 				$inputChannel = $this->get_input_channel($peer);
-				$fetchResults = fn(int $offset,int $limit) : array => ($slice = array_slice($id,$offset,$limit)) ? $this->channels->getMessages(...$args,channel : $inputChannel,id : $slice)->messages : null;
+				$fetchResults = fn(int $offset,int $limit) : array => ($slice = array_slice($id,$offset,$limit)) ? $this->channels->getMessages(...$args,channel : $inputChannel,id : $slice)->messages : array();
 			endif;
 		elseif(is_null($peer) === false):
 			if($saved):

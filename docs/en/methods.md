@@ -13,11 +13,11 @@ Usable by :
 - [ ] Bots
 
 > [!NOTE]
-> If the value of the parameter `$new` be null , `2FA` will be removed
+> If the value of the parameter `$new` is null , `2FA` will be removed
 
 ##### <pre>Arguments</pre>
 - password(<small>string</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
-  - Current password ( if required )
+  - Current password ( if required ) , when it is null the password saved in the session is used
 
 - new(<small>string</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
   - New password to be set
@@ -51,10 +51,10 @@ Usable by :
   - The email address to send the verification code
 
 - email_purpose(<small>EmailPurpose</small>) <kbd onclick = "alert('default : EmailPurpose::LOGINSETUP')">optional</kbd> :
-  - The purpose of the email verification request
+  - The purpose of the email verification request , one of the cases of [`EmailPurpose`](en/enums.md#EmailPurpose)
 
 ##### <pre>Returns</pre>
-An instance of [SentEmailCode](https://tl.liveproto.dev/#/type/account.SentEmailCode)
+An instance of [SentEmailCode](https://tl.liveproto.dev/type/account.SentEmailCode)
 
 ##### <pre>Example</pre>
 ```php
@@ -76,10 +76,10 @@ Usable by :
   - The verification code sent to the email
 
 - email_purpose(<small>EmailPurpose</small>) <kbd onclick = "alert('default : EmailPurpose::LOGINSETUP')">optional</kbd> :
-  - The purpose for which the email verification is being performed
+  - The purpose for which the email verification is being performed , one of the cases of [`EmailPurpose`](en/enums.md#EmailPurpose)
 
 ##### <pre>Returns</pre>
-An instance of [EmailVerified](https://tl.liveproto.dev/#/type/account.EmailVerified)
+An instance of [EmailVerified](https://tl.liveproto.dev/type/account.EmailVerified)
 
 ##### <pre>Example</pre>
 ```php
@@ -101,10 +101,10 @@ Usable by :
   - The phone to which the code will be sent
 
 - ...settings(<small>mixed</small>) <kbd onclick = "alert('default : empty')">optional</kbd> :
-  - Any additional parameters you give will be passed to the [codeSettings](https://tl.liveproto.dev/#/constructor/codeSettings) construct
+  - Any additional parameters you give will be passed to the [codeSettings](https://tl.liveproto.dev/constructor/codeSettings) construct
 
 ##### <pre>Returns</pre>
-An instance of [SentCode](https://tl.liveproto.dev/#/type/auth.SentCode)
+An instance of [SentCode](https://tl.liveproto.dev/type/auth.SentCode)
 
 ##### <pre>Example</pre>
 ```php
@@ -137,16 +137,16 @@ Usable by :
   - Used to sign in via telegram web
 
 - email(<small>string</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
-  - Set email verification
+  - The code that Telegram sent to the login email of the account , it is used when the code is delivered by email
 
 ##### <pre>Returns</pre>
-An instance of [Authorization](https://tl.liveproto.dev/#/constructor/authorization)
+An instance of [auth.Authorization](https://tl.liveproto.dev/type/auth.Authorization)
 
 ##### <pre>Example</pre>
 ```php
 $client->sign_in(code : 12345);
 
-$client->sign_in(code : 12345,email : 'tak@liveproto.dev');
+$client->sign_in(email : '123456');
 
 $client->sign_in(password : 'HelloWorld');
 
@@ -157,7 +157,7 @@ $client->sign_in(bot_token : '4839574812:AAFD39kkdpWt3ywyRZergyOLMaJhac60qc');
 
 ## sign_up()
 
-This method is used to create a new account and your client must be [official](configuration.md#Params)
+This method is used to create a new account and your client must be [official](en/configuration.md#Params)
 
 Usable by :
 - [x] Users
@@ -171,7 +171,7 @@ Usable by :
   - Set a last name for your account
 
 ##### <pre>Returns</pre>
-An instance of [Authorization](https://tl.liveproto.dev/#/constructor/authorization)
+An instance of [auth.Authorization](https://tl.liveproto.dev/type/auth.Authorization)
 
 ##### <pre>Example</pre>
 ```php
@@ -189,7 +189,7 @@ Usable by :
 - [ ] Bots
 
 ##### <pre>Returns</pre>
-An instance of [SentCode](https://tl.liveproto.dev/#/type/auth.SentCode)
+An instance of [SentCode](https://tl.liveproto.dev/type/auth.SentCode)
 
 ##### <pre>Example</pre>
 ```php
@@ -225,7 +225,7 @@ Usable by :
 - [ ] Bots
 
 ##### <pre>Returns</pre>
-An instance of [SentCode](https://tl.liveproto.dev/#/type/auth.SentCode)
+An instance of [SentCode](https://tl.liveproto.dev/type/auth.SentCode)
 
 ##### <pre>Example</pre>
 ```php
@@ -236,7 +236,7 @@ $client->reset_login_email();
 
 ## firebase_sms()
 
-This method is used to send a code via SMS, and your client must be [official](configuration.md#Params)
+This method is used to send a code via SMS, and your client must be [official](en/configuration.md#Params)
 
 Usable by :
 - [x] Users
@@ -244,7 +244,7 @@ Usable by :
 
 ##### <pre>Arguments</pre>
 - safety(<small>string</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
-  - Safety net token
+  - Android SafetyNet token , when both parameters are null a default token is sent
 
 - push(<small>string</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
   - iOS push secret
@@ -268,7 +268,7 @@ Usable by :
 - [x] Bots
 
 ##### <pre>Returns</pre>
-An instance of [LoggedOut](https://tl.liveproto.dev/#/constructor/auth.loggedOut)
+An instance of [auth.LoggedOut](https://tl.liveproto.dev/type/auth.LoggedOut)
 
 ##### <pre>Example</pre>
 ```php
@@ -279,7 +279,7 @@ $client->log_out();
 
 ## login_token()
 
-Generates a login token
+Generates a login token that is shown as a QR code and scanned by a logged-in client
 
 Usable by :
 - [x] Users
@@ -309,10 +309,10 @@ Usable by :
 
 ##### <pre>Arguments</pre>
 - token(<small>string</small>) <kbd style="color : red">required</kbd> :
-  - Login token embedded in QR code
+  - Login token embedded in QR code , as a `tg://login?token=...` link or the raw token
 
 ##### <pre>Returns</pre>
-An instance of [Authorization](https://tl.liveproto.dev/#/constructor/authorization)
+An instance of [Authorization](https://tl.liveproto.dev/type/Authorization)
 
 ##### <pre>Example</pre>
 ```php
@@ -323,7 +323,7 @@ $client->accept_token(token : 'tg://login?token=base64encodedtoken');
 
 ## wait_token()
 
-Waits for a login token to be accepted
+Waits for the login token to be accepted by another client , then completes the login
 
 Usable by :
 - [x] Users
@@ -334,13 +334,17 @@ Usable by :
   - List of already logged-in user IDs, to prevent logging in twice with the same user
 
 - timeout(<small>int</small>) <kbd onclick = "alert('default : 30')">optional</kbd> :
-  - Set a time out for waiting
+  - Maximum time to wait in seconds
 
 ##### <pre>Returns</pre>
-An instance of [Authorization](https://tl.liveproto.dev/#/constructor/authorization)
+Void
 
 ##### <pre>Example</pre>
 ```php
+$token = $client->login_token();
+
+echo 'Show this link as a QR code : ' , $token , PHP_EOL;
+
 $client->wait_token(timeout : 60);
 ```
 
@@ -355,7 +359,7 @@ Usable by :
 - [x] Bots
 
 > [!NOTE]
-> Array
+> Only one markup type can be created at a time. If multiple options are provided, priority is given to keyboard, then inline keyboard, then remove keyboard, then force reply
 
 ##### <pre>Arguments</pre>
 - keyboard(<small>array</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
@@ -371,23 +375,23 @@ Usable by :
   - If true, creates a force-reply markup that asks the Telegram client to display the reply interface to the user
 
 - ...args(<small>mixed</small>) <kbd onclick = "alert('default : empty')">optional</kbd> :
-  - Additional parameters passed directly to the generated Telegram reply markup constructor
+  - Additional parameters passed directly to the generated Telegram reply markup constructor ( e.g. `resize` , `single_use` , `placeholder` )
 
 ##### <pre>Returns</pre>
-An instance of [ReplyMarkup](https://tl.liveproto.dev/#/type/ReplyMarkup)
+An instance of [ReplyMarkup](https://tl.liveproto.dev/type/ReplyMarkup)
 
 ##### <pre>Example</pre>
 ```php
 $inputReplyMarkup = $client->create_reply_markup(
 	keyboard : [
-		[['text'=>'Hello','icon_custom_emoji_id'=>5820916017458583465],['text'=>'World','icon_custom_emoji_id'=>5820916017458583465]]
+		[['text'=>'Hello','icon_custom_emoji_id'=>'5820916017458583465'],['text'=>'World','icon_custom_emoji_id'=>'5820916017458583465']]
 	]
 );
 
 $inputReplyMarkup = $client->create_reply_markup(
 	inline_keyboard : [
-		[['text'=>'Website','url'=>'https://docs.liveproto.dev','icon_custom_emoji_id'=>5820916017458583465,'style'=>'danger']],
-		[['text'=>'Channel','url'=>'https://liveproto.t.me','icon_custom_emoji_id'=>5820916017458583465,'style'=>'success']]
+		[['text'=>'Website','url'=>'https://docs.liveproto.dev','icon_custom_emoji_id'=>'5820916017458583465','style'=>'danger']],
+		[['text'=>'Channel','url'=>'https://liveproto.t.me','icon_custom_emoji_id'=>'5820916017458583465','style'=>'success']]
 	]
 );
 
@@ -414,7 +418,7 @@ Usable by :
 - [x] Bots
 
 > [!NOTE]
-> Array
+> Supports all common Telegram button types including URL, callback, web app, login URL, request user, request chat, request contact, request location, inline query, payments, copy text and more
 
 ##### <pre>Arguments</pre>
 - buttons(<small>array</small>) <kbd style="color : red">required</kbd> :
@@ -424,7 +428,7 @@ Usable by :
   - Determines whether the buttons should be created as inline keyboard buttons. When false, regular reply keyboard buttons are generated
 
 ##### <pre>Returns</pre>
-An instance of [KeyboardButtonRow](https://tl.liveproto.dev/#/constructor/keyboardButtonRow) or [KeyboardInlineButtonRow](https://tl.liveproto.dev/#/constructor/keyboardInlineButtonRow)
+An instance of [KeyboardButtonRow](https://tl.liveproto.dev/constructor/keyboardButtonRow) or [KeyboardInlineButtonRow](https://tl.liveproto.dev/constructor/keyboardInlineButtonRow)
 
 ##### <pre>Example</pre>
 ```php
@@ -437,7 +441,7 @@ $buttonRowOne = $client->compose_row([
 	[
 		'text'=>'Callback Button',
 		'callback_data'=>'hello',
-		'icon_custom_emoji_id'=>5820916017458583465
+		'icon_custom_emoji_id'=>'5820916017458583465'
 	]
 ],inline : true);
 
@@ -475,7 +479,7 @@ $client->messages->sendMessage(peer : $peer,message : 'Testing ReplyMarkups',ran
 
 ## click_button()
 
-Clicks on an inline button within a message
+Clicks on a button of the reply markup of a message , the button is found by its position , text , callback data , query or a filter
 
 Usable by :
 - [x] Users
@@ -483,10 +487,10 @@ Usable by :
 
 ##### <pre>Arguments</pre>
 - message(<small>object</small>) <kbd style="color : red">required</kbd> :
-  - The message object containing the button
+  - The message object containing the button , an instance of [Message](https://tl.liveproto.dev/type/Message)
 
 - i(<small>int</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
-  - Row index of the button
+  - Row index of the button , when `j` is not given it is the index of the button counted through all the rows , both start from 0
 
 - j(<small>int</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
   - Column index of the button
@@ -498,19 +502,19 @@ Usable by :
   - Callback data of the button
 
 - query(<small>string</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
-  - Query of the button
+  - The query of a switch inline button
 
 - filter(<small>callable</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
-  - A function to filter buttons
+  - A function to filter buttons , it receives each button and the first one it returns true for is clicked
 
 - password(<small>string</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
-  - This is for those buttons that require 2FA
+  - This is for those buttons that require 2FA , when it is null the password saved in the session is used
 
 - contact(<small>array</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
-  -  To share contact
+  - To share contact , an array containing `phone` and `firstname` ( `lastname` and `vcard` are optional ) , when it is null your own contact is shared
 
 - geo(<small>array</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
-  - To share location
+  - To share location , an array containing `lat` and `long`
 
 - poll(<small>array</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
   - Poll information used for a request-poll button. The array must contain question and answers
@@ -518,7 +522,7 @@ Usable by :
 - platform(<small>string</small>) <kbd onclick = "alert('default : android')">optional</kbd> :
   - The client platform passed to Telegram when opening a WebView or Simple WebView button
 
-- chat(<small>string</small>,<small>int</small>,<small>object</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
+- chat(<small>string</small>,<small>int</small>,<small>null</small>,<small>object</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
   - The peer to use when a button requires selecting or switching to another chat, such as request-peer or switch-inline buttons
 
 ##### <pre>Returns</pre>
@@ -549,6 +553,51 @@ $client->click_button(message : $message,text : 'Share contact',contact : ['phon
 
 ---
 
+## get_button()
+
+Finds a button in a reply markup without clicking it , the button is found by its position , text , callback data , query or a filter
+
+Usable by :
+- [x] Users
+- [x] Bots
+
+> [!NOTE]
+> An exception is thrown when no button matches
+
+##### <pre>Arguments</pre>
+- reply_markup(<small>object</small>) <kbd style="color : red">required</kbd> :
+  - The reply markup of a message , an instance of [ReplyMarkup](https://tl.liveproto.dev/type/ReplyMarkup)
+
+- i(<small>int</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
+  - Row index of the button , when `j` is not given it is the index of the button counted through all the rows , both start from 0
+
+- j(<small>int</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
+  - Column index of the button
+
+- text(<small>string</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
+  - The text of the button
+
+- data(<small>string</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
+  - Callback data of the button
+
+- query(<small>string</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
+  - The query of a switch inline button
+
+- filter(<small>callable</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
+  - A function to filter buttons , it receives each button and the first one it returns true for is returned
+
+##### <pre>Returns</pre>
+An instance of [KeyboardButton](https://tl.liveproto.dev/type/KeyboardButton) or [KeyboardInlineButton](https://tl.liveproto.dev/type/KeyboardInlineButton)
+
+##### <pre>Example</pre>
+```php
+$button = $client->get_button(reply_markup : $message->reply_markup,text : 'Click me');
+
+echo 'Button type : ' , $button->type->getClass() , PHP_EOL;
+```
+
+---
+
 ## get_dialogs()
 
 Retrieves a list of dialogs ( chats , groups , channels , etc... )
@@ -562,7 +611,7 @@ Usable by :
   - Peer used as offset for pagination
 
 - offset(<small>int</small>) <kbd onclick = "alert('default : 0')">optional</kbd> :
-  - Numeric offset ( page index ) used for pagination
+  - Number of dialogs to skip , it is only applied to the pinned dialogs
 
 - offset_id(<small>int</small>) <kbd onclick = "alert('default : 0')">optional</kbd> :
   - Message ID offset used for fetching relative to a specific message
@@ -576,20 +625,25 @@ Usable by :
 - saved(<small>bool</small>) <kbd onclick = "alert('default : false')">optional</kbd> :
   - If true, the getSavedDialogs or getPinnedSavedDialogs ( pinned = true) method will be used
 
+- pinned(<small>bool</small>) <kbd onclick = "alert('default : false')">optional</kbd> :
+  - If true, only the pinned dialogs are fetched using the getPinnedDialogs or getPinnedSavedDialogs ( saved = true ) method
+
 - hashgen(<small>Closure</small>,<small>array</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
   - Optional hash generator ( Closure or array of indexes ) used for caching / validation of message sets
 
 - ...args(<small>mixed</small>) <kbd onclick = "alert('default : empty')">optional</kbd> :
-  - Any additional variadic parameters passed through to lower-level calls
+  - Any additional variadic parameters passed through to lower-level calls ( e.g. , folder_id )
 
 ##### <pre>Returns</pre>
-An iterator yielding instances of [Message](https://tl.liveproto.dev/#/type/Message) and one of [Dialog](https://tl.liveproto.dev/#/type/Dialog) , [SavedDialog](https://tl.liveproto.dev/#/type/SavedDialog)
+An iterator yielding objects with the properties `dialog` ( [Dialog](https://tl.liveproto.dev/type/Dialog) or [SavedDialog](https://tl.liveproto.dev/type/SavedDialog) ) , `message` ( [Message](https://tl.liveproto.dev/type/Message) ) and `peer` ( [User](https://tl.liveproto.dev/type/User) or [Chat](https://tl.liveproto.dev/type/Chat) )
 
 ##### <pre>Example</pre>
 ```php
 $dialogs = $client->get_dialogs(offset_peer : '@LiveProto',limit : 50);
 
-$dialogs = $client->get_dialogs(offset_date : strtotime('- 2 days'),pinned : true);
+$dialogs = $client->get_dialogs(offset_date : strtotime('- 2 days'));
+
+$dialogs = $client->get_dialogs(pinned : true);
 
 $dialogs = $client->get_dialogs(limit : 90,saved : true);
 
@@ -597,7 +651,7 @@ $dialogs = $client->get_dialogs(limit : 100,saved : true,pinned : true);
 
 /*
  * Now let's look at the results of each of the above models
- * The results of all of them are in the form of an object that has the properties `message` and `dialog`, It's very simple !
+ * The results of all of them are in the form of an object that has the properties `message` , `dialog` and `peer`, It's very simple !
  */
 foreach($dialogs as $item){
 	try {
@@ -607,6 +661,32 @@ foreach($dialogs as $item){
 	} catch(Throwable){
 		var_dump($item);
 	}
+}
+```
+
+---
+
+## parse_dialogs()
+
+Pairs each dialog of a raw dialogs result with its top message and its peer
+
+Usable by :
+- [x] Users
+- [ ] Bots
+
+##### <pre>Arguments</pre>
+- results(<small>object</small>) <kbd style="color : red">required</kbd> :
+  - The result of [messages.getDialogs](https://tl.liveproto.dev/method/messages.getDialogs) or [messages.getSavedDialogs](https://tl.liveproto.dev/method/messages.getSavedDialogs)
+
+##### <pre>Returns</pre>
+An array of objects with the properties `dialog` , `message` and `peer`
+
+##### <pre>Example</pre>
+```php
+$results = $client->messages->getDialogs(offset_date : 0,offset_id : 0,offset_peer : $client->inputPeerEmpty(),limit : 10,hash : 0);
+
+foreach($client->parse_dialogs($results) as $item){
+	echo 'Peer id : ' , $client->get_peer_id($item->dialog->peer) , PHP_EOL;
 }
 ```
 
@@ -637,16 +717,16 @@ Usable by :
   - Simply tells the server to not return the difference if it is bigger than `pts_total_limit`, If the remote pts is too big
 
 - pts_limit(<small>int</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
-  - Simply tells the server to not return the difference if it is bigger than `pts_total_limit`, If the remote pts is too big
+  - Maximum number of pts updates to return in one difference ( `pts_limit` )
 
 - qts_limit(<small>int</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
-  - Simply tells the server to not return the difference if it is bigger than `pts_total_limit`, If the remote pts is too big
+  - Maximum number of qts updates to return in one difference ( `qts_limit` )
 
 - deep(<small>bool</small>) <kbd onclick = "alert('default : false')">optional</kbd> :
-  - Whether to perform a deep fetch when differences are too long
+  - Whether to search for the oldest pts that is still available when the difference is too long , instead of jumping to the newest state
 
 ##### <pre>Returns</pre>
-An array containing the difference updates
+A [Generator](https://www.php.net/manual/en/class.generator) yielding instances of [updates.Difference](https://tl.liveproto.dev/type/updates.Difference) until no new difference is available
 
 ##### <pre>Example</pre>
 ```php
@@ -669,11 +749,11 @@ Usable by :
 > This method returns a generator , use foreach to iterate
 
 ##### <pre>Arguments</pre>
-- channel(<small>int</small>,<small>string</small>,<small>object</small>) <kbd style="color : red">required</kbd> :
-  - Identifier of the channel can be a channel ID , username string , or Channel object
+- channel(<small>mixed</small>) <kbd style="color : red">required</kbd> :
+  - Identifier of the channel can be a channel ID , username string , or Channel object , it is passed to [get_input_channel](en/methods.md#get_input_channel)
 
 - filter(<small>object</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
-  - The filter must be of type `ChannelMessagesFilter`
+  - The filter must be of type [ChannelMessagesFilter](https://tl.liveproto.dev/type/ChannelMessagesFilter)
 
 - pts(<small>int</small>) <kbd onclick = "alert('default : 1')">optional</kbd> :
   - Current pts state for this channel , use the last received pts to continue from where you left off
@@ -682,7 +762,7 @@ Usable by :
   - Maximum number of updates to fetch per request ( Telegram may enforce its own limits )
 
 ##### <pre>Returns</pre>
-A generator yielding `Updates` objects ( containing messages , other updates , users , chats ) until no new updates are available
+A [Generator](https://www.php.net/manual/en/class.generator) yielding instances of [updates.ChannelDifference](https://tl.liveproto.dev/type/updates.ChannelDifference) ( containing messages , other updates , users , chats ) until no new updates are available
 
 ##### <pre>Example</pre>
 ```php
@@ -695,7 +775,7 @@ foreach($client->get_channel_difference('@LiveProto') as $channelDifference){
 
 ## inputify_file_location()
 
-Used to get input of any file location from media
+Used to get the input file location of a media , which is needed to download it
 
 Usable by :
 - [x] Users
@@ -703,13 +783,13 @@ Usable by :
 
 ##### <pre>Arguments</pre>
 - media(<small>object</small>) <kbd style="color : red">required</kbd> :
-  - The media can be photos, documents, or even games, etc
+  - The media can be a photo , document , encryptedFile , stickerSet or a user , chat , channel ( for their profile photo )
 
 - thumb_size(<small>string</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
-  - Thumbnail size to download the thumbnail
+  - Thumbnail size to download the thumbnail ( only for photos and documents )
 
 ##### <pre>Returns</pre>
-An instance of [InputFileLocation](https://tl.liveproto.dev/#/type/InputFileLocation)
+An instance of [InputFileLocation](https://tl.liveproto.dev/type/InputFileLocation)
 
 ##### <pre>Example</pre>
 ```php
@@ -732,7 +812,7 @@ Usable by :
 
 ##### <pre>Arguments</pre>
 - destination(<small>mixed</small>) <kbd style="color : red">required</kbd> :
-  - Target for the download. For TransferKind::FILE and TransferKind::BROWSER this is treated as a path and HTTP status code, For TransferKind::STREAM this may be ignored and a generator is returned instead
+  - Target for the download. For TransferKind::FILE this is the path of the file ( or a directory ), For TransferKind::BROWSER this is the file name sent to the browser, For TransferKind::STREAM this is ignored and a generator is returned instead
 
 - size(<small>int</small>) <kbd style="color : red">required</kbd> :
   - Total size of the file in bytes ( or negative / zero when unknown / streaming )
@@ -741,7 +821,7 @@ Usable by :
   - Data center ID where the file is stored ( used to switch connections )
 
 - location(<small>InputFileLocation</small>) <kbd style="color : red">required</kbd> :
-  - An [InputFileLocation](https://tl.liveproto.dev/#/type/InputFileLocation) object pointing to the remote file on Telegram
+  - An [InputFileLocation](https://tl.liveproto.dev/type/InputFileLocation) object pointing to the remote file on Telegram
 
 - progresscallback(<small>callable</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
   - Optional callback invoked with progress percentage ( float ). Return false ( or callback that results in false ) to cancel in some implementations
@@ -753,7 +833,7 @@ Usable by :
   - Optional initialization vector used for decryption
 
 - transfer_kind(<small>TransferKind</small>) <kbd onclick = "alert('default : TransferKind::FILE')">optional</kbd> :
-  - Determines how the file is transferred: TransferKind::FILE ( save to local file ), TransferKind::STREAM ( yield chunks ) or TransferKind::BROWSER ( stream as HTTP download )
+  - Determines how the file is transferred: TransferKind::FILE ( save to local file ), TransferKind::STREAM ( yield chunks ) or TransferKind::BROWSER ( stream as HTTP download ) , see [`TransferKind`](en/enums.md#TransferKind)
 
 - mime_type(<small>string</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
   - Optional MIME type used to set/guess file extension or set Content-Type for browser downloads
@@ -828,7 +908,7 @@ Usable by :
   - Data center id where the media is stored
 
 - location(<small>InputFileLocation</small>) <kbd style="color : red">required</kbd> :
-  - An [InputFileLocation](https://tl.liveproto.dev/#/type/InputFileLocation) object pointing to the remote file on Telegram
+  - An [InputFileLocation](https://tl.liveproto.dev/type/InputFileLocation) object pointing to the remote file on Telegram
 
 - progresscallback(<small>callable</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
   - Optional callback to receive progress percentage ( float )
@@ -843,7 +923,7 @@ Usable by :
   - Byte offset to start downloading from
 
 - limit(<small>int</small>) <kbd onclick = "alert('default : 1024')">optional</kbd> :
-  - Maximum chunk size ( in KB ) to request per call before alignment
+  - Maximum chunk size ( in KB ) to request per call before alignment , it is only used when the size is unknown
 
 ##### <pre>Returns</pre>
 An instance of [Generator](https://www.php.net/manual/en/class.generator) yielding byte strings keyed by their offset ( int => string )
@@ -1008,7 +1088,7 @@ Usable by :
   - Alias of destination, defining where the transferred data should be written or delivered
 
 - file(<small>object</small>) <kbd style="color : red">required</kbd> :
-  - User, Chat, or Channel object containing a profile photo
+  - User, Chat, or Channel object containing a profile photo , or their full objects ( UserFull , ChatFull , ChannelFull )
 
 - big(<small>bool</small>) <kbd onclick = "alert('default : true')">optional</kbd> :
   - Whether to download the big size
@@ -1180,16 +1260,16 @@ Usable by :
   - Alias of destination, defining where the transferred data should be written or delivered
 
 - file(<small>object</small>) <kbd style="color : red">required</kbd> :
-  - Encrypted file object or decrypted message object
+  - Encrypted file object or decrypted message object or the `updateNewEncryptedMessage` update
 
 - progresscallback(<small>callable</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
   - Callback for download progress
 
 - key(<small>string</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
-  - Encryption key for decryption
+  - Encryption key for decryption ( taken from the media of the message when it is available )
 
 - iv(<small>string</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
-  - Encryption iv for decryption
+  - Encryption iv for decryption ( taken from the media of the message when it is available )
 
 - transfer_kind(<small>TransferKind</small>) <kbd onclick = "alert('default : TransferKind::FILE')">optional</kbd> :
   - Defines how the downloaded data should be delivered ( saved to a file, streamed, or sent directly to the browser )
@@ -1222,10 +1302,10 @@ Usable by :
 
 ##### <pre>Arguments</pre>
 - destination(<small>mixed</small>) <kbd style="color : red">required</kbd> :
-  - Target output for the transfer. Its meaning depends on the selected `TransferKind`
+  - Target output for the transfer. Its meaning depends on the selected [`TransferKind`](en/enums.md#TransferKind)
 
 - media(<small>object</small>) <kbd style="color : red">required</kbd> :
-  - Media object ( photo , document , contact , ... )
+  - Media object ( photo , document , contact , web document , secret file , profile photo of a user / chat / channel , ... )
 
 - thumb(<small>bool</small>) <kbd onclick = "alert('default : false')">optional</kbd> :
   - Whether to download the document thumbnail instead of full document
@@ -1271,7 +1351,7 @@ Usable by :
 - [x] Bots
 
 > [!NOTE]
-> Array
+> Useful when editing messages efficiently. The generated entities describe inserted, deleted and replaced text sections
 
 ##### <pre>Arguments</pre>
 - oldText(<small>string</small>) <kbd style="color : red">required</kbd> :
@@ -1281,7 +1361,7 @@ Usable by :
   - The updated text after modifications
 
 ##### <pre>Returns</pre>
-An array of [MessageEntity](https://tl.liveproto.dev/#/type/MessageEntity) diff objects
+An array of [MessageEntity](https://tl.liveproto.dev/type/MessageEntity) diff objects
 
 ##### <pre>Example</pre>
 ```php
@@ -1298,7 +1378,7 @@ $client->messages->sendMessage(peer : $peer,message : 'hello Telegram',random_id
 
 ## markdown()
 
-Parses a Markdown‑formatted string into a Telegram text + entities array
+Parses a Markdown-formatted string into a Telegram text + entities array
 
 Usable by :
 - [x] Users
@@ -1306,19 +1386,19 @@ Usable by :
 
 ##### <pre>Arguments</pre>
 - text(<small>string</small>) <kbd style="color : red">required</kbd> :
-  - Your Markdown‑formatted text
+  - Your Markdown-formatted text
 
 ##### <pre>Returns</pre>
-An array with `text` and `entities` parsed from Markdown
+An array of two items , the plain text and the array of [MessageEntity](https://tl.liveproto.dev/type/MessageEntity) parsed from Markdown
 
 ##### <pre>Example</pre>
-```php
+````php
 list($text,$entities) = $client->markdown('
 Thank you for using the [LiveProto 🌱](https://t.me/LiveProto) library
 
-\```php
+```php
 print \'I ❤️ LiveProto\';
-\```
+```
 
 ~~Strike~~
 
@@ -1343,13 +1423,13 @@ _Italic_
 
 $peer = $client->get_input_peer('@TakNone');
 $client->messages->sendMessage(peer : $peer,message : $text,random_id : random_int(PHP_INT_MIN,PHP_INT_MAX),entities : $entities);
-```
+````
 
 ---
 
 ## markdown_escape()
 
-Escape string for Markdown‑formatted
+Escapes the special characters of Markdown in a string
 
 Usable by :
 - [x] Users
@@ -1357,7 +1437,7 @@ Usable by :
 
 ##### <pre>Arguments</pre>
 - text(<small>string</small>) <kbd style="color : red">required</kbd> :
-  - Your Markdown‑formatted text
+  - The text to escape
 
 ##### <pre>Returns</pre>
 An escaped string
@@ -1376,7 +1456,7 @@ $client->messages->sendMessage(peer : $peer,message : $text,random_id : random_i
 
 ## html()
 
-Parses an HTML‑formatted string into a Telegram text + entities array
+Parses an HTML-formatted string into a Telegram text + entities array
 
 Usable by :
 - [x] Users
@@ -1384,10 +1464,10 @@ Usable by :
 
 ##### <pre>Arguments</pre>
 - text(<small>string</small>) <kbd style="color : red">required</kbd> :
-  - Your HTML‑formatted text
+  - Your HTML-formatted text
 
 ##### <pre>Returns</pre>
-An array with `text` and `entities` parsed from HTML
+An array of two items , the plain text and the array of [MessageEntity](https://tl.liveproto.dev/type/MessageEntity) parsed from HTML
 
 ##### <pre>Example</pre>
 ```php
@@ -1444,7 +1524,7 @@ $client->messages->sendMessage(peer : $peer,message : $text,random_id : random_i
 
 ## html_escape()
 
-Escape string for HTML‑formatted
+Escapes the special characters of HTML in a string
 
 Usable by :
 - [x] Users
@@ -1452,7 +1532,7 @@ Usable by :
 
 ##### <pre>Arguments</pre>
 - text(<small>string</small>) <kbd style="color : red">required</kbd> :
-  - Your HTML‑formatted text
+  - The text to escape
 
 ##### <pre>Returns</pre>
 An escaped string
@@ -1471,7 +1551,7 @@ $client->messages->sendMessage(peer : $peer,message : $text,random_id : random_i
 
 ## format_entities()
 
-Formats a plain string using a given set of message entities
+Adds the part of the text that each message entity covers to the entity
 
 Usable by :
 - [x] Users
@@ -1479,13 +1559,13 @@ Usable by :
 
 ##### <pre>Arguments</pre>
 - text(<small>string</small>) <kbd style="color : red">required</kbd> :
-  - The plain text to format
+  - The plain text that the entities belong to
 
 - entities(<small>array</small>) <kbd style="color : red">required</kbd> :
-  - An array of `MessageEntity` objects / descriptors
+  - An array of [MessageEntity](https://tl.liveproto.dev/type/MessageEntity) objects
 
 ##### <pre>Returns</pre>
-An array with the formatted `text` and adjusted `entities`
+An array of the copied entities , each one has a `text` property and the ones with a `url` also have an `open` closure that fetches it
 
 ##### <pre>Example</pre>
 ```php
@@ -1512,11 +1592,11 @@ Usable by :
 - [x] Bots
 
 ##### <pre>Arguments</pre>
-- message_media(<small>object</small>) <kbd style="color : red">required</kbd> :
-  - An object of type [MessageMedia](https://tl.liveproto.dev/#/type/MessageMedia) must be
+- messageMedia(<small>object</small>) <kbd style="color : red">required</kbd> :
+  - It must be an object of type [MessageMedia](https://tl.liveproto.dev/type/MessageMedia)
 
 ##### <pre>Returns</pre>
-An instance of [InputMedia](https://tl.liveproto.dev/#/type/InputMedia)
+An instance of [InputMedia](https://tl.liveproto.dev/type/InputMedia)
 
 ##### <pre>Example</pre>
 ```php
@@ -1543,10 +1623,10 @@ Usable by :
 
 ##### <pre>Arguments</pre>
 - media(<small>object</small>) <kbd style="color : red">required</kbd> :
-  - The media can be photos, documents, or even games, etc
+  - The media can be a photo , document , geoPoint , webDocument or game
 
 ##### <pre>Returns</pre>
-An instance of [InputPhoto](https://tl.liveproto.dev/#/type/InputPhoto), [inputDocument](https://tl.liveproto.dev/#/type/inputDocument), [inputGeoPoint](https://tl.liveproto.dev/#/type/inputGeoPoint) , etc
+An instance of [InputPhoto](https://tl.liveproto.dev/type/InputPhoto), [InputDocument](https://tl.liveproto.dev/type/InputDocument), [InputGeoPoint](https://tl.liveproto.dev/type/InputGeoPoint), [InputWebDocument](https://tl.liveproto.dev/type/InputWebDocument) or [InputGame](https://tl.liveproto.dev/type/InputGame)
 
 ##### <pre>Example</pre>
 ```php
@@ -1567,16 +1647,16 @@ Usable by :
 
 ##### <pre>Arguments</pre>
 - inputMedia(<small>object</small>) <kbd style="color : red">required</kbd> :
-  - The media can be photos, documents, or even games, etc
+  - It must be an object of type [InputMedia](https://tl.liveproto.dev/type/InputMedia)
 
-- peer(<small>string</small>,<small>int</small>,<small>object</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
-  - Username, user ID, or object representing the peer
+- peer(<small>string</small>,<small>int</small>,<small>null</small>,<small>object</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
+  - Username, user ID, or object representing the peer , when it is null your own peer is used ( an empty peer for bots )
 
 - ...args(<small>mixed</small>) <kbd onclick = "alert('default : empty')">optional</kbd> :
-  - Any additional parameters you give will be passed to the [uploadMedia](https://tl.liveproto.dev/#/method/messages.uploadMedia)
+  - Any additional parameters you give will be passed to the [uploadMedia](https://tl.liveproto.dev/method/messages.uploadMedia)
 
 ##### <pre>Returns</pre>
-An instance of [MessageMedia](https://tl.liveproto.dev/#/type/MessageMedia)
+An instance of [MessageMedia](https://tl.liveproto.dev/type/MessageMedia)
 
 ##### <pre>Example</pre>
 ```php
@@ -1585,6 +1665,101 @@ $inputFile = $client->upload_file(path : './file.png');
 $inputMedia = $client->inputMediaUploadedPhoto(file : $inputFile);
 
 $messageMedia = $client->get_message_media(inputMedia : $inputMedia);
+```
+
+---
+
+## get_input_media_uploaded()
+
+Uploads a local file and returns the input media of it , ready to be sent
+
+Usable by :
+- [x] Users
+- [x] Bots
+
+> [!NOTE]
+> For documents , the mime type is detected from the file and the file name is added as an attribute , unless you pass your own `attributes`
+
+##### <pre>Arguments</pre>
+- path(<small>string</small>) <kbd style="color : red">required</kbd> :
+  - Path to the file on the local disk
+
+- file_type(<small>FileType</small>) <kbd style="color : red">required</kbd> :
+  - Specifies how to treat the file , `FileType::PHOTO` creates an uploaded photo and any other case creates an uploaded document , uses the [`FileType`](en/enums.md#FileType) enum
+
+- ...arguments(<small>mixed</small>) <kbd onclick = "alert('default : empty')">optional</kbd> :
+  - Any additional parameters you give will be passed to the [inputMediaUploadedPhoto](https://tl.liveproto.dev/constructor/inputMediaUploadedPhoto) or [inputMediaUploadedDocument](https://tl.liveproto.dev/constructor/inputMediaUploadedDocument) ( e.g. , attributes , spoiler , ttl_seconds )
+
+##### <pre>Returns</pre>
+An instance of [InputMedia](https://tl.liveproto.dev/type/InputMedia)
+
+##### <pre>Example</pre>
+```php
+use Tak\Liveproto\Enums\FileType;
+
+$inputMedia = $client->get_input_media_uploaded(path : './photo.jpg',file_type : FileType::PHOTO,spoiler : true);
+
+$peer = $client->get_input_peer('@TakNone');
+$client->messages->sendMedia(peer : $peer,media : $inputMedia,message : 'The caption',random_id : random_int(PHP_INT_MIN,PHP_INT_MAX));
+```
+
+---
+
+## decode_vector_thumbnail()
+
+Converts the bytes of a vector thumbnail ( photoPathSize ) to an SVG image
+
+Usable by :
+- [x] Users
+- [x] Bots
+
+##### <pre>Arguments</pre>
+- bytes(<small>string</small>) <kbd style="color : red">required</kbd> :
+  - The `bytes` of a [photoPathSize](https://tl.liveproto.dev/constructor/photoPathSize)
+
+##### <pre>Returns</pre>
+A string containing the SVG image
+
+##### <pre>Example</pre>
+```php
+$stickerSet = $client->inputStickerSetShortName(short_name : 'LiveProto');
+$stickers = $client->messages->getStickerSet(stickerset : $stickerSet,hash : 0);
+$document = $stickers->documents[0];
+
+foreach($document->thumbs as $thumb){
+	if($thumb->getClass() === 'photoPathSize'){
+		file_put_contents('./outline.svg',$client->decode_vector_thumbnail($thumb->bytes));
+	}
+}
+```
+
+---
+
+## get_stripped_thumbnail()
+
+Converts the bytes of a stripped thumbnail ( photoStrippedSize ) to a JPEG image
+
+Usable by :
+- [x] Users
+- [x] Bots
+
+> [!NOTE]
+> If the bytes are not a stripped thumbnail , they are returned unchanged
+
+##### <pre>Arguments</pre>
+- stripped(<small>string</small>) <kbd style="color : red">required</kbd> :
+  - The `bytes` of a [photoStrippedSize](https://tl.liveproto.dev/constructor/photoStrippedSize)
+
+##### <pre>Returns</pre>
+A string containing the JPEG image
+
+##### <pre>Example</pre>
+```php
+foreach($message->media->photo->sizes as $size){
+	if($size->getClass() === 'photoStrippedSize'){
+		file_put_contents('./preview.jpg',$client->get_stripped_thumbnail($size->bytes));
+	}
+}
 ```
 
 ---
@@ -1605,11 +1780,11 @@ Usable by :
   - The file_id string received from the Bot API (e.g., in a message)
 
 ##### <pre>Returns</pre>
-An object representing the decoded internal file reference (e.g., location, ID, type)
+An object representing the decoded internal file reference , with the properties `file_type` , `dc_id` , `id` , `access_hash` , `file_reference` , `input_location` , `version` , `sub_version` and the closure `download`
 
 ##### <pre>Example</pre>
 ```php
-$fileObject = $client->fromBotAPI('AgACAgUAAxkBAA..');
+$fileObject = $client->from_file_id('AgACAgUAAxkBAA..');
 
 echo 'File type : ' , $fileObject->file_type , PHP_EOL;
 echo 'File data center id : ' , $fileObject->dc_id , PHP_EOL;
@@ -1623,7 +1798,7 @@ echo 'File downloaded in : ' , $realpath;
 
 ## to_file_id()
 
-Encodes an internal MTProto file reference into a Telegram Bot API‐style `file_id` string
+Encodes an internal MTProto file reference into a Telegram Bot API-style `file_id` string
 
 Usable by :
 - [x] Users
@@ -1640,10 +1815,10 @@ Usable by :
   - Internal location object ( e.g. `InputDocumentFileLocation` , `inputWebDocument` , ... ) containing identifiers like `volume_id` , `local_id` , `secret` , `url` parameters
 
 - version(<small>int</small>) <kbd onclick = "alert('default : 4')">optional</kbd> :
-  - MTProto file_id version , must match the protocol version expected by Bot API
+  - The file_id version , must match the version expected by Bot API
 
 - sub_version(<small>int</small>) <kbd onclick = "alert('default : 54')">optional</kbd> :
-  - MTProto file_id sub-version or class identifier , used internally by Telegram
+  - The file_id sub-version , used internally by Telegram
 
 ##### <pre>Returns</pre>
 A base64 URL-safe string representing the Bot API `file_id`
@@ -1652,9 +1827,9 @@ A base64 URL-safe string representing the Bot API `file_id`
 ```php
 $file_id = 'AgACAgUAAxkBAA..';
 
-$fileObject = $client->fromBotAPI($file_id);
+$fileObject = $client->from_file_id($file_id);
 
-$generated = $client->toBotAPI($fileObject->file_type,$fileObject->dc_id,$fileObject->input_location,$fileObject->version,$fileObject->sub_version);
+$generated = $client->to_file_id($fileObject->file_type,$fileObject->dc_id,$fileObject->input_location,$fileObject->version,$fileObject->sub_version);
 
 var_dump($file_id === $generated);
 ```
@@ -1670,7 +1845,7 @@ Usable by :
 - [x] Bots
 
 > [!NOTE]
-> Array
+> Supports editing text, media, entities and reply markup
 
 ##### <pre>Arguments</pre>
 - id(<small>InputBotInlineMessageID</small>) <kbd style="color : red">required</kbd> :
@@ -1683,19 +1858,19 @@ Usable by :
   - Parse mode for formatting, Supported values : HTML, Markdown
 
 - media(<small>string</small>,<small>object</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
-  - New media to attach. Can be a local file path or Telegram media object
+  - New media to attach. Can be a local file path or an object of type [MessageMedia](https://tl.liveproto.dev/type/MessageMedia)
 
 - reply_markup(<small>array</small>,<small>object</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
-  - Inline keyboard or reply markup attached to the message
+  - A [ReplyMarkup](https://tl.liveproto.dev/type/ReplyMarkup) object , or an array whose keys are the arguments of [create_reply_markup](en/methods.md#create_reply_markup) , like `['inline_keyboard'=>$rows]` or `['keyboard'=>$rows,'resize'=>true]`
 
 - file_type(<small>FileType</small>) <kbd onclick = "alert('default : FileType::DOCUMENT')">optional</kbd> :
-  - File type used when uploading a local media file
+  - File type used when uploading a local media file , uses the [`FileType`](en/enums.md#FileType) enum
 
 - uploaded(<small>array</small>) <kbd onclick = "alert('default : array()')">optional</kbd> :
-  - Additional upload parameters passed to media upload methods
+  - Additional upload parameters passed to [get_input_media_uploaded](en/methods.md#get_input_media_uploaded)
 
 - ...args(<small>mixed</small>) <kbd onclick = "alert('default : empty')">optional</kbd> :
-  - Additional variadic arguments forwarded to lower-level [`editInlineBotMessage`](https://tl.liveproto.dev/#/method/messages.editInlineBotMessage)
+  - Additional variadic arguments forwarded to lower-level [`editInlineBotMessage`](https://tl.liveproto.dev/method/messages.editInlineBotMessage)
 
 ##### <pre>Returns</pre>
 A boolean indicating whether the inline message was successfully edited
@@ -1739,14 +1914,14 @@ Usable by :
 - offset(<small>string</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
   - Offset for paginated results
 
-- peer(<small>string</small>,<small>int</small>,<small>object</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
+- peer(<small>string</small>,<small>int</small>,<small>null</small>,<small>object</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
   - Peer (chat) where results will be sent
 
 - geo_point(<small>object</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
   - Optional geo-location for the query
 
 ##### <pre>Returns</pre>
-An instance of [BotResults](https://tl.liveproto.dev/#/type/messages.BotResults) containing inline query results,with a `click` helper
+An instance of [BotResults](https://tl.liveproto.dev/type/messages.BotResults) containing inline query results,with a `click` helper
 
 ##### <pre>Example</pre>
 ```php
@@ -1779,14 +1954,14 @@ Usable by :
   - Bot username , ID or bot entity whose inline results you want
 
 - id(<small>string</small>) <kbd style="color : red">required</kbd> :
-  - The ID of the inline result has been prepared [PreparedInlineMessage](https://tl.liveproto.dev/#/bots/api#preparedinlinemessage)
+  - The ID of the inline result has been prepared [PreparedInlineMessage](https://core.telegram.org/bots/api#preparedinlinemessage)
 
 ##### <pre>Returns</pre>
-An instance of [PreparedInlineMessage](https://tl.liveproto.dev/#/constructor/messages.PreparedInlineMessage) with a `click` closure
+An instance of [PreparedInlineMessage](https://tl.liveproto.dev/type/messages.PreparedInlineMessage) with a `click` closure
 
 ##### <pre>Example</pre>
 ```php
-$result = $client->get_prepared_inline_message(bot : '@like',id : 'some-result‑id');
+$result = $client->get_prepared_inline_message(bot : '@like',id : 'some-result-id');
 
 $result->click(peer : '@LiveProtoChat');
 ```
@@ -1811,14 +1986,14 @@ Usable by :
 - id(<small>string</small>) <kbd style="color : red">required</kbd> :
   - ID of the result to send
 
-- peer(<small>string</small>,<small>int</small>,<small>object</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
+- peer(<small>string</small>,<small>int</small>,<small>null</small>,<small>object</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
   - Target peer ( chat ) where the result will be sent
 
 - ...args(<small>mixed</small>) <kbd onclick = "alert('default : empty')">optional</kbd> :
-  - Any additional parameters you give will be passed to the [sendInlineBotResult](https://tl.liveproto.dev/#/method/messages.sendInlineBotResult)
+  - Any additional parameters you give will be passed to the [sendInlineBotResult](https://tl.liveproto.dev/method/messages.sendInlineBotResult)
 
 ##### <pre>Returns</pre>
-A Update , potentially with a `click` closure for click on buttons
+An instance of [Updates](https://tl.liveproto.dev/type/Updates) , potentially with a `click` closure for click on buttons
 
 ##### <pre>Example</pre>
 ```php
@@ -1839,13 +2014,13 @@ Usable by :
 
 ##### <pre>Arguments</pre>
 - peer(<small>string</small>,<small>int</small>,<small>null</small>,<small>object</small>) <kbd style="color : red">required</kbd> :
-  - Username, user ID, or object representing the peer
+  - Username, user ID, phone number, private invite link, `me` or object representing the peer
 
 - hash(<small>int</small>) <kbd onclick = "alert('default : 0')">optional</kbd> :
-  - Hash value used to fetch specific peer state ( usually not needed )
+  - Access hash that is used when the peer is not saved in the session ( usually not needed )
 
 ##### <pre>Returns</pre>
-An instance of [InputPeer](https://tl.liveproto.dev/#/type/InputPeer)
+An instance of [InputPeer](https://tl.liveproto.dev/type/InputPeer)
 
 ##### <pre>Example</pre>
 ```php
@@ -1867,15 +2042,15 @@ $inputPeer = $client->get_input_peer(777000); // inputPeerUser //
 Defines a min peer that was seen in a certain message of a certain chat
 
 Usable by :
-- [ ] Users
+- [x] Users
 - [x] Bots
 
 ##### <pre>Arguments</pre>
 - message(<small>object</small>) <kbd style="color : red">required</kbd> :
-  - The message object an instance of [Message](https://core.telegram.org/constructor/message)
+  - The message object an instance of [Message](https://tl.liveproto.dev/type/Message)
 
 ##### <pre>Returns</pre>
-An instance of [InputPeer](https://tl.liveproto.dev/#/type/InputPeer)
+An instance of [InputPeer](https://tl.liveproto.dev/type/InputPeer)
 
 ##### <pre>Example</pre>
 ```php
@@ -1886,7 +2061,7 @@ $inputPeer = $client->get_input_peer_from_message(message : $message);
 
 ## get_peer()
 
-Returns the full resolved peer information (user, chat, or channel) for the given peer input
+Returns the resolved peer object (user, chat, or channel) for the given peer input
 
 Usable by :
 - [x] Users
@@ -1897,11 +2072,11 @@ Usable by :
   - Username,user ID,or peer object
 
 ##### <pre>Returns</pre>
-An instance of [User](https://tl.liveproto.dev/#/constructor/user), [Chat](https://tl.liveproto.dev/#/constructor/chat), or [Channel](https://tl.liveproto.dev/#/constructor/channel)
+An instance of [User](https://tl.liveproto.dev/constructor/user), [Chat](https://tl.liveproto.dev/constructor/chat), or [Channel](https://tl.liveproto.dev/constructor/channel)
 
 ##### <pre>Example</pre>
 ```php
-$inputPeer = $client->get_peer('@example_user');
+$peer = $client->get_peer('@example_user');
 ```
 
 ---
@@ -1919,7 +2094,7 @@ Usable by :
   - Peer to fetch full info for ( username, ID, or object )
 
 ##### <pre>Returns</pre>
-An instance of [UserFull](https://tl.liveproto.dev/#/constructor/userFull) or [ChatFull](https://tl.liveproto.dev/#/constructor/chatFull) or [ChannelFull](https://tl.liveproto.dev/#/constructor/channelFull)
+An instance of [UserFull](https://tl.liveproto.dev/constructor/userFull) or [ChatFull](https://tl.liveproto.dev/constructor/chatFull) or [ChannelFull](https://tl.liveproto.dev/constructor/channelFull)
 
 ##### <pre>Example</pre>
 ```php
@@ -1974,7 +2149,7 @@ var_dump($client->get_peer_type('@LiveProto')); // enum(Tak\Liveproto\Enums\Peer
 
 ## send_secret_message()
 
-Sends a text message in an end‐to‐end encrypted secret chat with a self‐destruct timer
+Sends a text message in an end-to-end encrypted secret chat with a self-destruct timer
 
 Usable by :
 - [x] Users
@@ -1988,13 +2163,13 @@ Usable by :
   - Text content to send in the secret chat
 
 - ttl(<small>int</small>) <kbd style="color : red">required</kbd> :
-  - Time‐to‐live (self‑destruct) for the message, in seconds
+  - Time-to-live (self-destruct) for the message, in seconds
 
 - ...arguments(<small>mixed</small>) <kbd onclick = "alert('default : empty')">optional</kbd> :
-  - Any additional parameters you give will be passed to the [decryptedMessage](https://tl.liveproto.dev/#/constructor/decryptedMessage)
+  - Any additional parameters you give will be passed to the [decryptedMessage](https://tl.liveproto.dev/constructor/secret.decryptedMessage)
 
 ##### <pre>Returns</pre>
-An instance of [SentEncryptedMessage](https://tl.liveproto.dev/#/type/messages.SentEncryptedMessage)
+An instance of [SentEncryptedMessage](https://tl.liveproto.dev/type/messages.SentEncryptedMessage)
 
 ##### <pre>Example</pre>
 ```php
@@ -2007,7 +2182,7 @@ $client->send_secret_message(peer : $peer,message : 'This will vanish soon!',ttl
 
 ## send_secret_file()
 
-Sends a file with a caption in a secret chat , encrypted end‑to‑end
+Sends a file with a caption in a secret chat , encrypted end-to-end
 
 Usable by :
 - [x] Users
@@ -2021,19 +2196,19 @@ Usable by :
   - The recipient of the file ( user ID, username, or user object )
 
 - file(<small>object</small>) <kbd style="color : red">required</kbd> :
-  - The file object to send (e.g., InputEncryptedFile)
+  - The file object to send , an instance of [InputEncryptedFile](https://tl.liveproto.dev/type/InputEncryptedFile)
 
 - message(<small>string</small>) <kbd style="color : red">required</kbd> :
   - Caption or description for the file
 
 - ttl(<small>int</small>) <kbd style="color : red">required</kbd> :
-  - Time in seconds before the message self‑destructs after viewing
+  - Time in seconds before the message self-destructs after viewing
 
 - ...arguments(<small>mixed</small>) <kbd onclick = "alert('default : empty')">optional</kbd> :
-  - Any additional parameters you give will be passed to the [decryptedMessage](https://tl.liveproto.dev/#/constructor/decryptedMessage)
+  - Any additional parameters you give will be passed to the [decryptedMessage](https://tl.liveproto.dev/constructor/secret.decryptedMessage)
 
 ##### <pre>Returns</pre>
-An instance of [SentEncryptedMessage](https://tl.liveproto.dev/#/type/messages.SentEncryptedMessage)
+An instance of [SentEncryptedMessage](https://tl.liveproto.dev/type/messages.SentEncryptedMessage)
 
 ##### <pre>Example</pre>
 ```php
@@ -2054,7 +2229,7 @@ $client->send_secret_file(peer : $peer,file : $file,message : 'The caption',ttl 
 
 ## send_secret_media()
 
-Sends a photo, video, audio or document in a secret chat with encryption and self‐destruct
+Sends a photo, video, audio or document in a secret chat with encryption and self-destruct
 
 Usable by :
 - [x] Users
@@ -2071,10 +2246,10 @@ Usable by :
   - Caption text for the media
 
 - ttl(<small>int</small>) <kbd style="color : red">required</kbd> :
-  - Self‑destruct timer in seconds
+  - Self-destruct timer in seconds
 
 ##### <pre>Returns</pre>
-An instance of [SentEncryptedMessage](https://tl.liveproto.dev/#/type/messages.SentEncryptedMessage)
+An instance of [SentEncryptedMessage](https://tl.liveproto.dev/type/messages.SentEncryptedMessage)
 
 ##### <pre>Example</pre>
 ```php
@@ -2087,18 +2262,21 @@ $client->send_secret_media(peer : $peer,path : './file.unknown',caption : 'The c
 
 ## start_secret_chat()
 
-Initiates a new secret chat session ( Diffie‑Hellman handshake )
+Initiates a new secret chat session ( Diffie-Hellman handshake )
 
 Usable by :
 - [x] Users
 - [ ] Bots
+
+> [!NOTE]
+> Secret chats that other users request are accepted automatically
 
 ##### <pre>Arguments</pre>
 - peer(<small>string</small>,<small>int</small>,<small>object</small>) <kbd style="color : red">required</kbd> :
   - User to start a secret chat with ( ID, username, or object )
 
 ##### <pre>Returns</pre>
-An instance of [EncryptedChat](https://tl.liveproto.dev/#/type/EncryptedChat)
+An instance of [EncryptedChat](https://tl.liveproto.dev/type/EncryptedChat)
 
 ##### <pre>Example</pre>
 ```php
@@ -2122,7 +2300,7 @@ Usable by :
   - Peer whose secret chat should be closed
 
 - ...arguments(<small>mixed</small>) <kbd onclick = "alert('default : empty')">optional</kbd> :
-  - Any additional parameters you give will be passed to the [discardEncryption](https://tl.liveproto.dev/#/method/messages.discardEncryption)
+  - Any additional parameters you give will be passed to the [discardEncryption](https://tl.liveproto.dev/method/messages.discardEncryption)
 
 ##### <pre>Returns</pre>
 Bool
@@ -2138,7 +2316,7 @@ $client->close_secret_chat(peer : $peer);
 
 ## getTTL()
 
-Gets the current default TTL for messages in the secret chat
+Gets the TTL for messages in the secret chat , when it is not set the default history TTL of the account is returned
 
 Usable by :
 - [x] Users
@@ -2160,9 +2338,38 @@ $ttl = $client->getTTL(peer : $peer);
 
 ---
 
+## send_action()
+
+Sends a service action in a secret chat ( typing , setting the TTL , deleting messages , ... )
+
+Usable by :
+- [x] Users
+- [ ] Bots
+
+##### <pre>Arguments</pre>
+- peer(<small>string</small>,<small>int</small>,<small>object</small>) <kbd style="color : red">required</kbd> :
+  - Peer of the secret chat ( user ID, username, or user object )
+
+- action(<small>object</small>) <kbd style="color : red">required</kbd> :
+  - It must be an object of type [DecryptedMessageAction](https://tl.liveproto.dev/type/secret.DecryptedMessageAction)
+
+##### <pre>Returns</pre>
+Void
+
+##### <pre>Example</pre>
+```php
+$peer = $client->get_input_peer('@TakNone');
+
+$action = $client->secret->decryptedMessageActionSetMessageTTL(ttl_seconds : 60);
+
+$client->send_action(peer : $peer,action : $action);
+```
+
+---
+
 ## get_secret_chat()
 
-Retrieves the secret chat object for a given peer
+Retrieves the saved state of the secret chat for a given peer
 
 Usable by :
 - [x] Users
@@ -2173,7 +2380,7 @@ Usable by :
   - Peer whose secret chat you want to get
 
 ##### <pre>Returns</pre>
-Array representing the secret chat state
+Array representing the secret chat state , the same as [get_secret](en/methods.md#get_secret)
 
 ##### <pre>Example</pre>
 ```php
@@ -2182,6 +2389,31 @@ $peer = $client->get_input_peer('@TakNone');
 $chat = $client->get_secret_chat(peer : $peer);
 
 var_dump($chat);
+```
+
+---
+
+## get_secret()
+
+Retrieves the saved state of a secret chat by its ID
+
+Usable by :
+- [x] Users
+- [ ] Bots
+
+> [!NOTE]
+> An exception is thrown when the secret chat is not found
+
+##### <pre>Arguments</pre>
+- chat_id(<small>int</small>) <kbd style="color : red">required</kbd> :
+  - The ID of the secret chat or the ID of the user it belongs to
+
+##### <pre>Returns</pre>
+Array representing the secret chat state ( `id` , `access_hash` , `peer` , `auth_key` , `layer` , `ttl` , ... ) , its `rekey` key is a case of [`RekeyState`](en/enums.md#RekeyState)
+
+##### <pre>Example</pre>
+```php
+var_dump($client->get_secret(3416815559)['rekey']);
 ```
 
 ---
@@ -2199,13 +2431,13 @@ Usable by :
   - Peer whose secrets should be removed
 
 ##### <pre>Returns</pre>
-void
+Void
 
 ##### <pre>Example</pre>
 ```php
 $peer = $client->get_input_peer('@TakNone');
 
-$client->remove_secret(peer : $peer);
+$client->remove_secret_chat(peer : $peer);
 ```
 
 ---
@@ -2238,10 +2470,10 @@ Usable by :
   - Optional initialization vector ( IV ) for encryption
 
 - transfer_kind(<small>TransferKind</small>) <kbd onclick = "alert('default : TransferKind::FILE')">optional</kbd> :
-  - How to transfer data : file ( read ), stream ( generator ), or callback ( The output that is obtained from calling it )
+  - How to transfer data : file ( read ), stream ( generator ), or callback ( The output that is obtained from calling it ) , see [`TransferKind`](en/enums.md#TransferKind)
 
 ##### <pre>Returns</pre>
-An instance of [inputFile](https://tl.liveproto.dev/#/type/InputFile) or [InputEncryptedFile](https://tl.liveproto.dev/#/type/InputEncryptedFile), a [Generator](https://www.php.net/manual/en/class.generator) when streaming depending on `transfer_kind`
+An instance of [inputFile](https://tl.liveproto.dev/type/InputFile) or [InputEncryptedFile](https://tl.liveproto.dev/type/InputEncryptedFile), a [Generator](https://www.php.net/manual/en/class.generator) when streaming depending on `transfer_kind`
 
 ##### <pre>Example</pre>
 ```php
@@ -2259,7 +2491,7 @@ Usable by :
 - [x] Bots
 
 > [!NOTE]
-> Array
+> This method is a generator : callers should send chunk bytes to it `$generator->send($buffer)`. It handles chunking, optional AES encryption, md5 checksums for small files, and creates the proper server-side file descriptor on completion
 
 ##### <pre>Arguments</pre>
 - size(<small>int</small>) <kbd onclick = "alert('default : -1')">optional</kbd> :
@@ -2284,15 +2516,20 @@ Usable by :
   - Maximum request chunk size ( KB ) used to compute the bytes requested / sent, internally aligned and multiplied by 1024
 
 ##### <pre>Returns</pre>
-A [Generator](https://www.php.net/manual/en/class.generator) that yields chunk control pairs ( send chunk bytes to it ). On completion it returns an instance of [inputFile](https://tl.liveproto.dev/#/type/InputFile) or [InputEncryptedFile](https://tl.liveproto.dev/#/type/InputEncryptedFile)
+A [Generator](https://www.php.net/manual/en/class.generator) that yields the current offset , keyed by the number of bytes it expects ( send chunk bytes to it ). On completion it returns an instance of [inputFile](https://tl.liveproto.dev/type/InputFile) or [InputEncryptedFile](https://tl.liveproto.dev/type/InputEncryptedFile)
 
 ##### <pre>Example</pre>
 ```php
-$generator = $client->upload_chunks();
+$path = './video.mp4';
 
-foreach($chunks as $chunk){
-	$generator->send($chunk);
+$stream = fopen($path,'r');
+
+$generator = $client->upload_chunks(size : filesize($path));
+
+while($generator->valid()){
+	$generator->send(fread($stream,$generator->key()));
 }
+
 $result = $generator->getReturn();
 
 var_dump($result);
@@ -2328,7 +2565,7 @@ Usable by :
   - Optional IV used for encryption
 
 ##### <pre>Returns</pre>
-Returns whatever the underlying `upload_chunks` generator returns - typically an instance of [inputFile](https://tl.liveproto.dev/#/type/InputFile) or [InputEncryptedFile](https://tl.liveproto.dev/#/type/InputEncryptedFile)
+Returns whatever the underlying `upload_chunks` generator returns - typically an instance of [inputFile](https://tl.liveproto.dev/type/InputFile) or [InputEncryptedFile](https://tl.liveproto.dev/type/InputEncryptedFile)
 
 ##### <pre>Example</pre>
 ```php
@@ -2370,7 +2607,7 @@ Usable by :
   - Optional initialization vector (IV) for encryption
 
 ##### <pre>Returns</pre>
-An instance of [inputFile](https://tl.liveproto.dev/#/type/InputFile) or [InputEncryptedFile](https://tl.liveproto.dev/#/type/InputEncryptedFile)
+An instance of [inputFile](https://tl.liveproto.dev/type/InputFile) or [InputEncryptedFile](https://tl.liveproto.dev/type/InputEncryptedFile)
 
 ##### <pre>Example</pre>
 ```php
@@ -2404,7 +2641,7 @@ Usable by :
   - Any additional parameters you give will be passed to the [upload_file](en/methods.md#upload_file)
 
 ##### <pre>Returns</pre>
-An array containing An instance of [InputEncryptedFile](https://tl.liveproto.dev/#/type/InputEncryptedFile) and encryption details
+An array containing an instance of [InputEncryptedFile](https://tl.liveproto.dev/type/InputEncryptedFile) , the key and the iv
 
 ##### <pre>Example</pre>
 ```php
@@ -2425,7 +2662,7 @@ $client->send_secret_file(peer : $peer,file : $file,message : 'The caption',ttl 
 
 ## send_content()
 
-Sends text or media to a peer, Long text is split into chunks and sent as multiple messages. Supports parse modes ( HTML / Markdown ), uploaded media or existing media objects, and returns either a single Message or an array of Messages when multiple were sent
+Sends text or media to a peer, Long text is split into chunks and sent as multiple messages. Supports parse modes ( HTML / Markdown ), uploaded media or existing media objects, and returns either a single Updates or an array of Updates when multiple were sent
 
 Usable by :
 - [x] Users
@@ -2445,29 +2682,31 @@ Usable by :
   - Optional parse mode for formatting ( e.g. , "HTML" , "Markdown" , "MarkdownV2" ) The method will convert to entities when supported
 
 - media(<small>string</small>,<small>object</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
-  - Either a path / string referencing an uploaded file, an existing media object, or null for no media
+  - Either a local file path to upload, an existing object of type [MessageMedia](https://tl.liveproto.dev/type/MessageMedia), or null for no media
 
 - send_as(<small>string</small>,<small>int</small>,<small>null</small>,<small>object</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
   - Send this message as the specified peer
 
 - reply_markup(<small>array</small>,<small>object</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
-  - Reply Keyboard Markup or Reply Inline Markup attached to the message
+  - A [ReplyMarkup](https://tl.liveproto.dev/type/ReplyMarkup) object , or an array whose keys are the arguments of [create_reply_markup](en/methods.md#create_reply_markup) , like `['inline_keyboard'=>$rows]` or `['keyboard'=>$rows,'resize'=>true]`
 
 - file_type(<small>FileType</small>) <kbd onclick = "alert('default : FileType::DOCUMENT')">optional</kbd> :
   - Specifies how to treat a string media ( document , photo , etc.) Uses the [`FileType`](en/enums.md#FileType) enum
 
 - uploaded(<small>array</small>) <kbd onclick = "alert('default : array()')">optional</kbd> :
-  - Optional array of upload-related metadata / options passed to get_input_media_uploaded ( e.g. , attributes )
+  - Optional array of upload-related metadata / options passed to [get_input_media_uploaded](en/methods.md#get_input_media_uploaded) ( e.g. , attributes )
 
 - ...args(<small>mixed</small>) <kbd onclick = "alert('default : empty')">optional</kbd> :
-  - Additional variadic arguments forwarded to lower-level [`sendMessage`](https://tl.liveproto.dev/#/method/messages.sendMessage) / [`sendMedia`](https://tl.liveproto.dev/#/method/messages.sendMedia) calls ( e.g. , schedule_date )
+  - Additional variadic arguments forwarded to lower-level [`sendMessage`](https://tl.liveproto.dev/method/messages.sendMessage) / [`sendMedia`](https://tl.liveproto.dev/method/messages.sendMedia) calls ( e.g. , schedule_date )
 
 ##### <pre>Returns</pre>
-An instance of [Message](https://core.telegram.org/constructor/message) or an array of [Message](https://core.telegram.org/constructor/message) instances when multiple messages were sent
+An instance of [Updates](https://tl.liveproto.dev/type/Updates) or an array of [Updates](https://tl.liveproto.dev/type/Updates) instances when multiple messages were sent
 
 ##### <pre>Example</pre>
 ```php
 $client->send_content(peer : '@TakNone',message : 'Hello <b>world</b> !',parse_mode : 'HTML'); // send text only
+
+$client->send_content(peer : '@TakNone',message : 'Choose one',reply_markup : ['inline_keyboard'=>[[['text'=>'Docs','url'=>'https://docs.liveproto.dev'],['text'=>'Click me','callback_data'=>'clicked']]]]); // send an inline keyboard ( bots )
 
 $attributes = array($client->documentAttributeVideo(duration : 60,w : 512,h : 512)); // this is optional
 
@@ -2485,7 +2724,7 @@ Usable by :
 - [x] Bots
 
 > [!NOTE]
-> Array
+> Supports editing text, media, formatting entities and reply markup
 
 ##### <pre>Arguments</pre>
 - peer(<small>string</small>,<small>int</small>,<small>object</small>) <kbd style="color : red">required</kbd> :
@@ -2501,22 +2740,22 @@ Usable by :
   - Parse mode for formatting, Supported values: HTML, Markdown
 
 - media(<small>string</small>,<small>object</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
-  - New media to attach. Can be a file path or Telegram media object
+  - New media to attach. Can be a local file path or an object of type [MessageMedia](https://tl.liveproto.dev/type/MessageMedia)
 
 - reply_markup(<small>array</small>,<small>object</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
-  - Reply Keyboard Markup or Reply Inline Markup attached to the message
+  - A [ReplyMarkup](https://tl.liveproto.dev/type/ReplyMarkup) object , or an array whose keys are the arguments of [create_reply_markup](en/methods.md#create_reply_markup) , like `['inline_keyboard'=>$rows]` or `['keyboard'=>$rows,'resize'=>true]`
 
 - file_type(<small>FileType</small>) <kbd onclick = "alert('default : FileType::DOCUMENT')">optional</kbd> :
-  - File type used when uploading media
+  - File type used when uploading a local media file , uses the [`FileType`](en/enums.md#FileType) enum
 
 - uploaded(<small>array</small>) <kbd onclick = "alert('default : array()')">optional</kbd> :
-  - Additional upload settings passed to upload handlers
+  - Additional upload parameters passed to [get_input_media_uploaded](en/methods.md#get_input_media_uploaded)
 
 - ...args(<small>mixed</small>) <kbd onclick = "alert('default : empty')">optional</kbd> :
-  - Additional variadic arguments forwarded to lower-level [`editMessage`](https://tl.liveproto.dev/#/method/messages.editMessage)
+  - Additional variadic arguments forwarded to lower-level [`editMessage`](https://tl.liveproto.dev/method/messages.editMessage)
 
 ##### <pre>Returns</pre>
-An instance of [Updates](https://core.telegram.org/type/Updates)
+An instance of [Updates](https://tl.liveproto.dev/type/Updates)
 
 ##### <pre>Example</pre>
 ```php
@@ -2535,18 +2774,18 @@ $client->edit_content(
 Sends a draft typing action that displays a message draft to the user without actually sending the message
 
 Usable by :
-- [x] Users
-- [ ] Bots
+- [ ] Users
+- [x] Bots
 
 > [!NOTE]
-> Array
+> Uses sendMessageTextDraftAction and messages.setTyping. Useful for AI assistants, typing previews and collaborative editing experiences
 
 ##### <pre>Arguments</pre>
 - peer(<small>string</small>,<small>int</small>,<small>object</small>) <kbd style="color : red">required</kbd> :
   - Target chat where the draft should appear
 
 - draft_id(<small>int</small>) <kbd style="color : red">required</kbd> :
-  - Unique draft identifier used by Telegram to track the draft
+  - Unique draft identifier used by Telegram to track the draft , use the same one to update the same draft
 
 - message(<small>string</small>) <kbd style="color : red">required</kbd> :
   - Draft text to display
@@ -2555,7 +2794,7 @@ Usable by :
   - Parse mode for formatting, Supported values : HTML, Markdown
 
 - ...args(<small>mixed</small>) <kbd onclick = "alert('default : empty')">optional</kbd> :
-  - Additional variadic arguments forwarded to lower-level [`setTyping`](https://tl.liveproto.dev/#/method/messages.setTyping)
+  - Additional variadic arguments forwarded to lower-level [`setTyping`](https://tl.liveproto.dev/method/messages.setTyping)
 
 ##### <pre>Returns</pre>
 A boolean or an array of booleans indicating whether the draft action was successfully delivered
@@ -2582,13 +2821,13 @@ Usable by :
 
 ##### <pre>Arguments</pre>
 - peer(<small>string</small>,<small>int</small>,<small>null</small>,<small>object</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
-  - Target peer ( username , ID , or peer object ) If omitted , the current dialog / context is used
+  - Target peer ( username , ID , or peer object ) If omitted , the request is not limited to one chat ( global search , messages by ID , sent media )
 
 - offset_peer(<small>string</small>,<small>int</small>,<small>null</small>,<small>object</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
   - Peer used as offset for pagination
 
 - offset(<small>int</small>) <kbd onclick = "alert('default : 0')">optional</kbd> :
-  - Numeric offset ( page index ) used for pagination
+  - Number of messages to skip , used for pagination
 
 - offset_id(<small>int</small>) <kbd onclick = "alert('default : 0')">optional</kbd> :
   - Message ID offset used for fetching relative to a specific message
@@ -2621,31 +2860,31 @@ Usable by :
   - If true , include recent location messages ( used for live location listing )
 
 - posts(<small>bool</small>) <kbd onclick = "alert('default : false')">optional</kbd> :
-  - If true , fetch channel / saved post messages ( post-type entries )
+  - If true , search the posts of public channels using `query` or the `hashtag` parameter
 
 - search(<small>bool</small>) <kbd onclick = "alert('default : false')">optional</kbd> :
   - If true , the call performs a search ( affects how query / filter are interpreted )
 
 - saved(<small>bool</small>) <kbd onclick = "alert('default : false')">optional</kbd> :
-  - If true , include saved messages ( your Saved Messages )
+  - If true , fetch the messages of the saved dialog of `peer` ( your Saved Messages )
 
 - scheduled(<small>bool</small>) <kbd onclick = "alert('default : false')">optional</kbd> :
-  - If true , include scheduled messages ( for channels or scheduled dialogs )
+  - If true , fetch the scheduled messages of `peer`
 
 - id(<small>array&lt;int&gt;</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
   - Optional list of message IDs to fetch exactly, When provided the call returns those messages ( Vector of ints )
 
 - filter(<small>object&lt;MessagesFilter&gt;</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
-  - Optional filter object ( [`MessagesFilter`](https://tl.liveproto.dev/#/type/MessagesFilter) ) to restrict message types ( photos , video , gifs , etc )
+  - Optional filter object ( [`MessagesFilter`](https://tl.liveproto.dev/type/MessagesFilter) ) to restrict message types ( photos , video , gifs , etc )
 
 - query(<small>string</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
   - Text query used when performing a text search ( only used if `search` / `posts` is true or special occasions )
 
 - reply_to(<small>int</small>,<small>bool</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
-  - If set to a message id , fetches replies to that message, if true / false used by some code-paths to indicate reply-only behavior
+  - If set to a message id , fetches replies to that message, if true together with `id` , fetches the messages that those IDs reply to
 
 - shortcut_id(<small>int</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
-  - Optional shortcut identifier used by client-side UI to fetch messages for a quick action
+  - Optional quick reply shortcut identifier to fetch the messages of that shortcut
 
 - hashgen(<small>Closure</small>,<small>array</small>,<small>null</small>) <kbd onclick = "alert('default : null')">optional</kbd> :
   - Optional hash generator ( Closure or array of indexes ) used for caching / validation of message sets
@@ -2654,7 +2893,7 @@ Usable by :
   - Any additional variadic parameters passed through to lower-level calls
 
 ##### <pre>Returns</pre>
-An iterator yielding instances of [Message](https://tl.liveproto.dev/#/type/Message)
+An iterator yielding instances of [Message](https://tl.liveproto.dev/type/Message)
 
 ##### <pre>Example</pre>
 ```php
@@ -2687,7 +2926,7 @@ foreach($messages as $message){
 
 ## get_input_channel()
 
-Resolves and returns an input-channel representation for a channel ( InputChannel ) which is used in API calls that require an InputPeer-like channel reference
+Resolves and returns an input channel object to be used in API methods
 
 Usable by :
 - [x] Users
@@ -2698,7 +2937,7 @@ Usable by :
   - Channel identifier ( username , ID , or channel entity )
 
 ##### <pre>Returns</pre>
-An instance of [InputChannel](https://tl.liveproto.dev/#/type/InputChannel)
+An instance of [InputChannel](https://tl.liveproto.dev/type/InputChannel)
 
 ##### <pre>Example</pre>
 ```php
@@ -2717,10 +2956,10 @@ Usable by :
 
 ##### <pre>Arguments</pre>
 - message(<small>object</small>) <kbd style="color : red">required</kbd> :
-  - The message object an instance of [Message](https://core.telegram.org/constructor/message)
+  - The message object an instance of [Message](https://tl.liveproto.dev/type/Message)
 
 ##### <pre>Returns</pre>
-An instance of [InputChannel](https://tl.liveproto.dev/#/type/InputChannel)
+An instance of [InputChannel](https://tl.liveproto.dev/type/InputChannel)
 
 ##### <pre>Example</pre>
 ```php
@@ -2738,11 +2977,11 @@ Usable by :
 - [x] Bots
 
 ##### <pre>Arguments</pre>
-- user(<small>string</small>,<small>int</small>,<small>object</small>,<small>null</small>) <kbd style="color : red">required</kbd> :
+- user(<small>string</small>,<small>int</small>,<small>null</small>,<small>object</small>) <kbd style="color : red">required</kbd> :
   - User identifier (username, ID, or full user object)
 
 ##### <pre>Returns</pre>
-An instance of [InputUser](https://tl.liveproto.dev/#/type/InputUser)
+An instance of [InputUser](https://tl.liveproto.dev/type/InputUser)
 
 ##### <pre>Example</pre>
 ```php
@@ -2765,10 +3004,10 @@ Usable by :
 
 ##### <pre>Arguments</pre>
 - message(<small>object</small>) <kbd style="color : red">required</kbd> :
-  - The message object an instance of [Message](https://core.telegram.org/constructor/message)
+  - The message object an instance of [Message](https://tl.liveproto.dev/type/Message)
 
 ##### <pre>Returns</pre>
-An instance of [InputUser](https://tl.liveproto.dev/#/type/InputUser)
+An instance of [InputUser](https://tl.liveproto.dev/type/InputUser)
 
 ##### <pre>Example</pre>
 ```php
@@ -2786,7 +3025,7 @@ Usable by :
 - [x] Bots
 
 ##### <pre>Returns</pre>
-An instance of [User](https://tl.liveproto.dev/#/constructor/user)
+An instance of [User](https://tl.liveproto.dev/constructor/user)
 
 ##### <pre>Example</pre>
 ```php

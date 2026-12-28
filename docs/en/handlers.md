@@ -7,6 +7,41 @@ To start , let me tell you how to add a function or method from a class to the l
 
 ---
 
+## How it works
+
+A handler is a function , a closure or a public method of a class , and three things decide whether it is called for an update
+
+- The **event** , like `new NewMessage()` , it chooses the kind of the update and gives the [bound methods](en/bound.md) to it
+- The **attribute filters** that you put inside the event , like `new Command('start')` or `new Chats(777000)`
+- The **interface filters** that you write as the type of the parameter , like `Incoming & IsPrivate`
+
+```php
+use Tak\Liveproto\Filters\Filter;
+
+use Tak\Liveproto\Filters\Events\NewMessage;
+
+use Tak\Liveproto\Filters\Filter\Command;
+
+use Tak\Liveproto\Filters\Interfaces\Incoming;
+
+use Tak\Liveproto\Filters\Interfaces\IsPrivate;
+
+#[Filter(new NewMessage(new Command('start')))]
+function start(Incoming & IsPrivate $update) : void {
+	$update->reply('Hello !');
+}
+
+$client->start();
+```
+
+- All the filters inside one event must match
+- When a handler has several `#[Filter]` attributes , one of them is enough , the first one that matches is used
+- With the types , `&` means all of them and `|` means one of them
+- Every handler runs in its own coroutine , so a slow handler does not stop the others , an error inside a handler is written to the error log of PHP and the client keeps running
+- The functions that have a `#[Filter]` attribute are found and added by `$client->start()` by itself , the same happens for a class when the class itself has a `#[Filter]` attribute , everything else is added with `$client->addHandler`
+
+---
+
 ## Custom Event Types
 
 The namespace for these is `Tak\Liveproto\Filters\Events\__X__`
@@ -78,6 +113,10 @@ You have several ways here that I will introduce to you
 ```php
 use Tak\Liveproto\Filters\Filter;
 use Tak\Liveproto\Filters\Events\NewMessage;
+use Tak\Liveproto\Filters\Events\CallbackQuery;
+
+use Tak\Liveproto\Filters\Interfaces\Incoming;
+use Tak\Liveproto\Filters\Interfaces\IsPrivate;
 
 #[Filter(new NewMessage())]
 function newMessage(Incoming & IsPrivate $update) : void {
@@ -129,6 +168,10 @@ $client->start(); // You must start the client to receive updates
 ```php
 use Tak\Liveproto\Filters\Filter;
 use Tak\Liveproto\Filters\Events\NewMessage;
+use Tak\Liveproto\Filters\Events\CallbackQuery;
+
+use Tak\Liveproto\Filters\Interfaces\Incoming;
+use Tak\Liveproto\Filters\Interfaces\IsPrivate;
 
 final class UpdateHandler {
 	#[Filter(new NewMessage())]
@@ -146,9 +189,13 @@ $client->addHandler(new UpdateHandler);
 $client->start(); // You must start the client to receive updates
 ```
 
+?> Note, Only the public methods that have a `#[Filter]` attribute become handlers , and if you put a `#[Filter]` attribute on the class itself , you do not need `addHandler` because `start` creates the object and adds it
+
 ---
 
 !> Note that handlers without type event have <mark>no bound method</mark> and are completely raw !
+
+?> Note, A handler for one or more raw updates is written with the `Update` filter , like `#[Filter(new Update('updateUserStatus','updateUserTyping'))]` , the names are the [constructors](https://tl.liveproto.dev/type/Update) of the `Update` type
 
 ---
 
@@ -233,10 +280,10 @@ The namespace for these is `Tak\Liveproto\Filters\Interfaces\__X__`
 | **IsNotSuperGroup** | Updates **not** in supergroups |
 | **IsChannel** | Updates in a **channel** ( broadcast ) |
 | **IsNotChannel** | Updates **not** in channels |
-| **IsBot** | Messages sent by **bots** |
-| **IsNotBot** | Messages sent by **users** |
-| **IsSelf** | Messages sent by **this bot/self** |
-| **IsNotSelf** | Messages sent by **others** |
+| **IsBot** | Updates in a private chat with a **bot** |
+| **IsNotBot** | Updates **not** in a private chat with a bot |
+| **IsSelf** | Updates in your own chat ( **Saved Messages** ) |
+| **IsNotSelf** | Updates **not** in your own chat |
 | **HasEntity** | Messages that contain any **text entity** ( `message.entities` ) |
 | **HasNotEntity** | Messages **without** text entities |
 | **HasReaction** | Messages with **reactions** ( `message.reactions` ) |
@@ -273,6 +320,10 @@ The namespace for these is `Tak\Liveproto\Filters\Interfaces\__X__`
 | **NotCallback** | Updates **excluding** callback queries |
 | **Inline** | Any **inline query** ( `UpdateBotInlineQuery` ) |
 | **NotInline** | Updates **excluding** inline queries |
+
+?> Note, The chat filters ( `IsPrivate` , `IsGroup` , `IsSuperGroup` , `IsChannel` , `IsBot` , `IsSelf` ) look at the chat of the update and not at its sender , a chat with a bot and Saved Messages are private chats too
+
+- The type of the chat is also available as a text ( `private` , `group` , `supergroup` , `channel` ) , in `$update->message->type` for the messages and in `$update->type` for the callback queries and the inline queries
 
 ---
 
@@ -363,9 +414,22 @@ The namespace for these is `Tak\Liveproto\Filters\Filter\__X__`
 | **Filter Class** | **Purpose** | **Constructor Parameters** | **Behavior / Return Value** |
 | :---: | :---: | :---: | :---: |
 | **Update** | Matches on the specific TL‑type of incoming update. Use this when you only want to process, say, `UpdateNewMessage`, `UpdateBotCallbackQuery`, etc. | `string ...$updates` one or more class basenames (e.g. `"UpdateNewMessage"`, `"UpdateBotCallbackQuery"`) | Returns the `$update` object if its class name (case‑insensitive) is one of the supplied names, otherwise returns `false` |
-| **Command** | Filters messages for bot commands (e.g. `/start`, `/help`) and captures their arguments | `string ...$commands` keys are command names ( without slash ), values ( optional ) are argument‐labels ( It can be an array or even a singleton, and it can be a string or an enum [`CommandType`](en/enums.md#CommandType) ) | Internally builds regexes like `^\/(?<cmd>NAME)(?:\s+(?<args>.*))?$` , then delegates to **Regex** Returns the captured matches array on success , `false` if no command matched |
-| **Chats** | Limits processing to updates from specific chat or user IDs. Useful for whitelisting / blacklisting chats. | `int ...$ids` one or more Telegram peer IDs ( user / chat / channel IDs ) | Checks `$update->message->peer_id` ( or callback sender, etc. ) against the list, returns `true` if there’s a match, else `false` |
+| **Command** | Filters messages for bot commands (e.g. `/start`, `/help`) and captures their arguments | `object \| array \| string ...$commands` a command name ( without slash ) alone uses the `/` prefix , or the command name as the key and its prefix as the value ( It can be an array or even a singleton, and it can be a string or an enum [`CommandType`](en/enums.md#CommandType) ) | Internally builds regexes like `^(?<prefix>\/)(?<command>NAME)(?<space>\s*)(?<parameter>.*)` , then delegates to **Regex** Returns the captured matches array on success , `false` if no command matched |
+| **Chats** | Limits processing to updates from specific chat or user IDs. Useful for whitelisting / blacklisting chats. | `int ...$ids` one or more Telegram peer IDs ( the bare user / chat / channel IDs , without `-` or `-100` ) | Checks the chat **and** the sender of the update ( `$update->message->peer_id` and `$update->message->from_id` , or callback sender, etc. ) against the list, returns `true` if there’s a match, else `false` |
 | **Regex** | Applies arbitrary PHP regex patterns to the textual content of various update types ( message text, inline query, callback data, draft, story caption ) | `string ...$patterns` one or more PCRE patterns (e.g. `'/foo/i'`) | Stores all patterns in `$update->regex->patterns`, runs them against the appropriate property, and if any match returns the merged captures array, otherwise returns `false` |
+
+> The result of the `Command` and `Regex` filters is kept in the update
+
+```php
+#[Filter(new NewMessage(new Command('ban')))]
+function ban(Incoming $update) : void {
+	/* For the message "/ban 123456 spam" */
+	var_dump($update->regex->matched['command']); // ban
+	var_dump($update->regex->matched['parameter']); // 123456 spam
+}
+```
+
+?> Note, The command matches at the start of the text and it is case sensitive , it also matches a longer word that starts with it ( `/starting` for `start` ) , use a `Regex` filter when you need an exact rule
 
 ---
 
@@ -450,7 +514,7 @@ function inlineQuery(IsSelf | IsPrivate $update) : void {
 			send_message : $update->inputBotInlineMessageText(message : $message,entities : $entities)
 		)
 	);
-	$update->answer(results : $results,cache : 0,switch_text : 'Start Bot');
+	$update->answerInline(results : $results,cache : 0,switch_text : 'Start Bot');
 }
 
 /*
@@ -464,11 +528,11 @@ function inlineQuery(IsSelf | IsPrivate $update) : void {
 #[Filter(new CallbackQuery(new Command('Hello')))]
 #[Filter(new CallbackQuery(new Regex('~(.+)\scallback$~')))]
 function callbackQuery(IsPrivate | Inline $update) : void {
-	if($update->regex->matched['command'] === 'Hello' and $update->regex->matched['parameter'] === 'World'){
-		$update->answer(cache : 10,message : 'Hello buddy 🙃',alert : true);
+	if(isset($update->regex->matched['command']) and $update->regex->matched['parameter'] === 'World'){
+		$update->answerCallback(cache : 10,message : 'Hello buddy 🙃',alert : true);
 	} else {
 		$me = $update->get_me();
-		$update->answer(cache : 0,url : 'https://t.me/'.$me->username.'?start=xxx');
+		$update->answerCallback(cache : 0,url : 'https://t.me/'.$me->username.'?start=xxx');
 	}
 }
 
@@ -504,6 +568,40 @@ function deleteMessages(object $update) : void {
 Middleware allows you to intercept, inspect, and filter incoming updates before they reach your final handler. This is perfect for cross-cutting logic like authentication, rate-limiting, and role checks
 
 Here are the two ways to implement middleware in LiveProto : **Stacked Attributes** ( Declarative ) and the **Inline Fluent Builder** ( Functional )
+
+- A middleware receives the same arguments that the handler is going to receive
+- It must return them as an `array` , changed or not , and they are passed to the next middleware and at the end to the handler
+- If it returns anything else or throws an exception , the handler is not called for that update
+
+---
+
+### Writing a Middleware
+
+A middleware class extends `Tak\Liveproto\Filters\Middleware` , is an attribute and has a `process` method
+
+```php
+namespace App\Middleware;
+
+use Tak\Liveproto\Filters\Middleware;
+
+use Attribute;
+
+#[Attribute(Attribute::TARGET_CLASS | Attribute::TARGET_METHOD | Attribute::TARGET_FUNCTION | Attribute::IS_REPEATABLE)]
+final class RoleMiddleware extends Middleware {
+	public function __construct(private readonly string $role){
+	}
+	public function process(mixed ...$args) : array {
+		$update = current($args);
+		$admins = array(7605884183);
+		if($this->role === 'admin' and in_array($update->getPeerId(),$admins) === false){
+			throw new \Exception('Only the admins can use it');
+		}
+		return $args;
+	}
+}
+```
+
+?> Note, A middleware on a class is applied to all of its handlers , before the middlewares of the method itself
 
 ---
 
@@ -543,11 +641,11 @@ $client->start(); // You must start the client to receive updates
 ```php
 $client->addHandler(function(object $update) : void {
 	var_dump($update->props);
-})->middleware(function(object $update) : object {
+})->middleware(function(object $update) : array {
 	$update->checked = true;
 	$update->props = ['You can make any changes you want to the update'];
 	if(time() % 2 === 0){
-		return $update;
+		return array($update);
 	} else {
 		throw new Exception('Condition not met, skipping handler');
 	}
@@ -579,7 +677,7 @@ function acceptor(object $update) : bool {
 		$now = time();
 		return boolval(($update->date < $now + 10) and ($update->date > $now - 10));
 	} else {
-		rerun false;
+		return false;
 	}
 }
  /*
@@ -589,6 +687,10 @@ $async = $client->fetchUpdate(updates : array('updateEncryption'),callback : acc
 
 var_dump($async->await());
 ```
+
+- The update you get here is raw and has no bound method
+- When the time is over `await()` throws an exception , and `$async->cancel()` stops waiting
+- It is useful inside a handler , for example to wait for the next message of the same user , read the parameters in [Client](en/client.md)
 
 ---
 

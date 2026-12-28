@@ -32,6 +32,8 @@
 
 This library lets you connect to Telegram servers using the MTProto protocol. It makes transferring information easier and can be used to create your own bots and apps. It's basically an MTProto client for Telegram
 
+With it you can log in as a **user** with a phone number or as a **bot** with a bot token , call every method of the Telegram API and receive the updates of the account
+
 See the [Quick start](en/quickstart.md) guide for more details
 
 ## Features
@@ -41,6 +43,21 @@ See the [Quick start](en/quickstart.md) guide for more details
 - Uses minimal RAM and CPU — super lightweight
 - Works on any operating system, including Windows, Linux, and more
 - Fully asynchronous for smooth performance
+- Always on a recent layer of the Telegram API , with all of its methods and types
+- Sessions in a file , SQLite , MySQL , PostgreSQL , MongoDB or Redis
+- Proxy support , `socks5` , `socks4` , `http` , `https` and `mtproxy`
+- Secret chats , file transfers with parallel connections and [voice and video calls](en/phptgcalls.md)
+
+## Where to start
+
+| I want to | Read |
+|------------|------------|
+| Install the library | [Installation](en/installation.md) or [Docker](en/docker.md) |
+| Create a client and log in | [Quick start](en/quickstart.md) and [Authorization](en/authorization.md) |
+| Receive messages and answer them | [Handling Updates](en/handlers.md) and [Bound Methods](en/bound.md) |
+| Send messages , keyboards and files | [Methods](en/methods.md) |
+| Call a method of the Telegram API | [Invoking](en/invoking.md) |
+| Run it on a server | [Running](en/running.md) |
 
 ## Examples
 
@@ -48,4 +65,4 @@ Check out the [Examples](en/examples.md) to see examples
 
 ## Community
 
-Users and the development team are usually in the [Telegram](en/https://t.me/LiveProtoChat)
+Users and the development team are usually in the [Telegram](https://t.me/LiveProtoChat)

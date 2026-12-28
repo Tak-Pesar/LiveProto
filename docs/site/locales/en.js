@@ -8,6 +8,7 @@ export default {
 	nav: {
 		docs: 'Docs',
 		start: 'Getting Started',
+		guides: 'Guides',
 		api: 'API Reference',
 		changelog: 'Changelog',
 		home: 'Home',

@@ -37,13 +37,14 @@ final class NewJoinRequest extends Filter {
 				throw new \Exception('The update does not contain a valid peer id');
 			}
 		};
-		$event->respond = function(mixed ...$args) use($event) : object {
+		$event->respond = function(mixed ...$args) use($event) : object | array {
 			$peer = $event->getPeer();
 			return $event->send_content($peer,...$args);
 		};
 		$event->hideRequest = function(? true $approved = null,bool $all = false,...$args) use($event) : object {
 			$peer = $event->getPeer();
 			if($all === true):
+				$args += ['approved'=>$approved];
 				return $event->getClient()->messages->hideAllChatJoinRequests($peer,...$args);
 			else:
 				$user = $event->get_input_user($event->class === 'updateBotChatInviteRequester' ? $event->user_id : current($event->recent_requesters));

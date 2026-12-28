@@ -16,6 +16,14 @@
 
 ---
 
+## 🧩 Requirements
+
+* **PHP 8.4** or higher , 64-bit
+* Extensions : `openssl` , `gmp` , `json` , `xml` , `dom` , `filter` , `hash` , `zlib` , `fileinfo` and `sockets`
+* Optional : `pcntl` and `posix` for signals and hot reload , `swoole` for the coroutine driver , [`tgcrypto`](https://docs.LiveProto.dev/en/tgcrypto/) for faster encryption
+
+---
+
 ## 📦 Installation
 
 Install via Composer :
@@ -114,6 +122,13 @@ Join the project community :
 ## 🎓 Documentation
 
 Visit [Docs LiveProto](https://docs.LiveProto.dev) and [TL LiveProto](https://tl.LiveProto.dev)
+
+| Topic | Page |
+|------------|------------|
+| First steps | [Quick start](https://docs.LiveProto.dev/en/quickstart/) , [Installation](https://docs.LiveProto.dev/en/installation/) , [Configuration](https://docs.LiveProto.dev/en/configuration/) , [Authorization](https://docs.LiveProto.dev/en/authorization/) |
+| Updates | [Update Handlers](https://docs.LiveProto.dev/en/handlers/) , [Bound Methods](https://docs.LiveProto.dev/en/bound/) |
+| Telegram API | [Invoking Methods](https://docs.LiveProto.dev/en/invoking/) , [Methods](https://docs.LiveProto.dev/en/methods/) , [TL Objects](https://docs.LiveProto.dev/en/objects/) , [RPC Errors](https://docs.LiveProto.dev/en/errors/) |
+| Running | [Running](https://docs.LiveProto.dev/en/running/) , [Concurrency](https://docs.LiveProto.dev/en/concurrency/) , [Connection](https://docs.LiveProto.dev/en/connection/) , [Docker](https://docs.LiveProto.dev/en/docker/) |
 
 ## 📜 License
 

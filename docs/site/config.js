@@ -41,7 +41,8 @@ export default {
 	tocLevels: 2,
 	tabs: [
 		{ key: 'docs',page: 'overview',match: ['overview','examples','vs','testservers','tgcrypto','phptgcalls'] },
-		{ key: 'start',page: 'quickstart',match: ['quickstart','installation','docker','configuration','connection','database','authorization','invoking'] },
+		{ key: 'start',page: 'quickstart',match: ['quickstart','installation','docker','configuration','connection','database','authorization','invoking','running'] },
+		{ key: 'guides',page: 'objects',match: ['objects','concurrency'] },
 		{ key: 'api',page: 'methods',match: ['methods','bound','enums','handlers','errors','client'] },
 		{ key: 'changelog',page: 'changelog',match: ['changelog'] }
 	],
@@ -58,6 +59,9 @@ export default {
 		database: 'database',
 		authorization: 'key-round',
 		invoking: 'send',
+		running: 'square-terminal',
+		objects: 'boxes',
+		concurrency: 'workflow',
 		methods: 'braces',
 		bound: 'link',
 		enums: 'list-tree',
