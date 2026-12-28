@@ -147,9 +147,9 @@ trait Download {
 				endif;
 				return $destination;
 			case TransferKind::STREAM:
-				return (function() use($bytes) : Generator {
+				return call_user_func(function() use($bytes) : Generator {
 					yield $bytes;
-				})();
+				});
 			case TransferKind::BROWSER:
 				$extension = $this->getFileExtension($mime_type);
 				$filename = md5($bytes).(empty($extension) ? null : chr(46).$extension);
