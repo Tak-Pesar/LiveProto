@@ -776,6 +776,17 @@ function chrome(){
 	}
 }
 
+function art(){
+	const cube = document.querySelector('.cube');
+	if(cube === null || ('IntersectionObserver' in window) === false){
+		return;
+	}
+	const observer = new IntersectionObserver((entries) => {
+		cube.classList.toggle('is-paused',entries[entries.length - 1].isIntersecting === false);
+	});
+	observer.observe(cube);
+}
+
 function ripples(){
 	const hosts = '.button,.code-copy,.to-top,a.pill,.icon-button,.lang-button,.heading-anchor,.code-source,.search-esc,.group-toggle,.search-heading button,a.item,.tabs a,.sidebar-tabs a,.lang-menu a,.toc-list a,.toc-mobile a,.toc-mobile summary,.prose summary,.search-trigger,.search-item,.steps a,.install-tabs button,.window-tabs button,.card,.pager,.community-links a';
 	const events = ['pointerup','pointercancel','pointerleave'];
@@ -880,6 +891,7 @@ anchors();
 hits();
 finder();
 chrome();
+art();
 modality();
 ripples();
 prefetch();

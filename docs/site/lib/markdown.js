@@ -331,6 +331,7 @@ export function createRenderer(){
 		env.title = null;
 		env.titleHtml = null;
 		const remove = [];
+		let depth = 1;
 		indexes.forEach((index,position) => {
 			const open = tokens[index];
 			const inline = tokens[index + 1];
@@ -356,7 +357,11 @@ export function createRenderer(){
 				shift = 1;
 			}
 			level = Math.min(6,level + shift);
-			open.tag = close.tag = 'h' + level;
+			depth = Math.min(level,depth + 1);
+			open.tag = close.tag = 'h' + depth;
+			if(depth !== level){
+				open.attrJoin('class','as-h' + level);
+			}
 			if(level > 4){
 				return;
 			}
@@ -497,7 +502,7 @@ export function createRenderer(){
 	};
 	md.renderer.rules.table_close = (tokens,index,options,env,self) => self.renderToken(tokens,index,options) + '</div>';
 
-	md.renderer.rules.code_inline = (tokens,index) => '<code dir="ltr">' + escape(tokens[index].content) + '</code>';
+	md.renderer.rules.code_inline = (tokens,index) => '<code dir="ltr" translate="no">' + escape(tokens[index].content) + '</code>';
 
 	md.renderer.rules.code_block = (tokens,index,options,env) => block(tokens[index].content,'',null,env);
 
@@ -521,7 +526,7 @@ export function createRenderer(){
 		const copy = '<button class="code-copy" type="button" data-copy aria-label="' + escape(labels.copy || 'Copy') + '">' + icon('copy') + icon('check') + '<span>' + escape(labels.copy || 'Copy') + '</span></button>';
 		const head = single ? '' : '<div class="code-head"><span class="code-title">' + (meta && meta.title ? icon('file-code-2') : '') + '<span>' + escape(title) + '</span></span><span class="code-actions">' + source + copy + '</span></div>';
 		const classes = ['code',single ? 'code-single' : '',rendered.total > 1 ? 'code-numbered' : '',name === 'bash' ? 'code-shell' : ''].filter(Boolean).join(' ');
-		return '<div class="' + classes + '" dir="ltr" data-lang="' + escape(lang) + '">' + head + '<pre tabindex="0"><code class="hljs' + (name ? ' language-' + escape(name) : '') + '">' + rendered.html + '</code></pre>' + (single ? copy : '') + '</div>\n';
+		return '<div class="' + classes + '" dir="ltr" data-lang="' + escape(lang) + '">' + head + '<pre tabindex="0" translate="no"><code class="hljs' + (name ? ' language-' + escape(name) : '') + '">' + rendered.html + '</code></pre>' + (single ? copy : '') + '</div>\n';
 	}
 
 	function sections(tokens,title){

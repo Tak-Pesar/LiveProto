@@ -33,7 +33,6 @@
 
 .brand-mark {
 	display: block;
-	filter: drop-shadow(0 4px 12px var(--accent-glow));
 }
 
 .brand-name {
@@ -83,7 +82,6 @@
 	height: 2px;
 	border-radius: 2px 2px 0 0;
 	background: var(--indicator);
-	box-shadow: 0 0 14px var(--accent-shadow);
 }
 
 .search-trigger {
@@ -423,18 +421,6 @@
 	background: var(--accent-soft);
 	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--indicator) 20%, transparent);
 	font-weight: 600;
-}
-
-.item.is-active::before {
-	content: '';
-	position: absolute;
-	inset-block: 8px;
-	inset-inline-start: 0;
-	width: 3px;
-	background: var(--indicator);
-	box-shadow: 0 0 12px var(--accent-shadow);
-	border-start-end-radius: 3px;
-	border-end-end-radius: 3px;
 }
 
 .item.is-active .item-icon {
@@ -816,7 +802,6 @@
 .footer-slogan {
 	font-weight: 600;
 	color: var(--text);
-	letter-spacing: .01em;
 }
 
 .footer-made {
@@ -858,11 +843,8 @@
 	font-size: clamp(4.5rem, 14vw, 7.5rem);
 	font-weight: 800;
 	line-height: 1;
-	letter-spacing: -.05em;
-	background: linear-gradient(180deg, var(--link), var(--indicator));
-	-webkit-background-clip: text;
-	background-clip: text;
-	color: transparent;
+	letter-spacing: -.04em;
+	color: var(--indicator);
 }
 
 .error-title {

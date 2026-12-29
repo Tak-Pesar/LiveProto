@@ -27,14 +27,14 @@ export default {
 		tl: 'TL Reference'
 	},
 	search: {
-		placeholder: 'Search documentation...',
+		placeholder: 'Search documentation…',
 		label: 'Search documentation',
 		suggestions: 'Suggested pages',
 		results: 'Top Results',
 		recent: 'Recent searches',
 		empty: 'No results for',
 		hint: 'Try a method name , an error code or a setting',
-		loading: 'Loading the search index...',
+		loading: 'Loading the search index…',
 		failed: 'The search index could not be loaded',
 		navigate: 'to navigate',
 		open: 'to open',
@@ -109,7 +109,6 @@ export default {
 			{ icon: 'shield-check',title: 'Reliable networking',text: 'Reconnect & resend' }
 		],
 		features: {
-			eyebrow: 'Capabilities',
 			heading: 'Everything you need to speak MTProto',
 			text: 'LiveProto takes care of the protocol , the sessions and the network , so your code stays about what your bot or client actually does.',
 			items: [
@@ -125,7 +124,6 @@ export default {
 			]
 		},
 		code: {
-			eyebrow: 'Quick start',
 			heading: 'From zero to your first message',
 			text: 'Install the library , create a client and call Telegram. The same client works for a bot token and for a user account.',
 			tabs: { message: 'Send a message',handlers: 'Handle updates',raw: 'Raw API',errors: 'Handle errors' },
@@ -137,7 +135,6 @@ export default {
 			more: 'Read the quick start'
 		},
 		compare: {
-			eyebrow: 'Why MTProto',
 			heading: 'More than the HTTP Bot API',
 			text: 'MTProto is the protocol the official Telegram apps speak. LiveProto gives PHP the same direct line to Telegram\'s servers.',
 			rows: [
@@ -156,7 +153,6 @@ export default {
 			items: ['PHP {php} or newer , 64 bit','The openssl , gmp , json , xml , dom , filter , hash , zlib and fileinfo extensions','Composer 2 , unless you use the Phar file','Optional : swoole , tgcrypto and pcntl for extra speed and signal handling']
 		},
 		ecosystem: {
-			eyebrow: 'Ecosystem',
 			heading: 'One family of libraries',
 			items: [
 				{ key: 'asyncio',icon: 'workflow',title: 'Asyncio',text: 'Modern async foundations for PHP. The event loop , streams , HTTP client and database drivers behind LiveProto.' },
@@ -166,7 +162,6 @@ export default {
 			]
 		},
 		community: {
-			eyebrow: 'Community',
 			heading: 'Join our community',
 			text: 'Users and the development team are usually on Telegram. Ask questions , share snippets and follow the news.',
 			chat: 'Chat',
