@@ -31,21 +31,13 @@
 	border-radius: var(--radius-lg);
 	border: 1px solid var(--line-strong);
 	background: var(--overlay);
-	box-shadow: var(--shadow-pop), 0 0 80px -30px var(--accent-glow);
+	box-shadow: var(--shadow-pop);
 	overflow: hidden;
-	animation: rise .2s var(--ease);
 }
 
 @keyframes fade {
 	from {
 		opacity: 0;
-	}
-}
-
-@keyframes rise {
-	from {
-		opacity: 0;
-		transform: translateY(10px) scale(.985);
 	}
 }
 

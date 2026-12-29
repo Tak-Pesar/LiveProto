@@ -2,6 +2,10 @@
 	navigation: auto;
 }
 
+::view-transition-group(root) {
+	animation-duration: .15s;
+}
+
 *,
 *::before,
 *::after {
@@ -189,7 +193,7 @@ samp {
 .button-primary {
 	color: var(--accent-ink);
 	background: var(--accent-fill);
-	box-shadow: var(--accent-edge), 0 10px 30px -12px var(--accent-shadow);
+	box-shadow: var(--accent-edge), var(--shadow-bar);
 }
 
 .button-ghost {
@@ -280,26 +284,6 @@ samp {
 	height: var(--icon-lg);
 }
 
-.eyebrow {
-	display: inline-flex;
-	align-items: center;
-	gap: 8px;
-	color: var(--link);
-	font-size: var(--text-sm);
-	font-weight: 650;
-	letter-spacing: .08em;
-	text-transform: uppercase;
-}
-
-.eyebrow::before {
-	content: '';
-	width: 18px;
-	height: 2px;
-	border-radius: 2px;
-	background: currentColor;
-}
-
-:root[dir='rtl'] .eyebrow,
 :root[dir='rtl'] .group-label {
 	letter-spacing: 0;
 	font-size: var(--text-md);

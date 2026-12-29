@@ -10,6 +10,10 @@
 	letter-spacing: 0;
 }
 
+.prose > :is(p, ul, ol, blockquote, h2, h3, h4, h5, h6) {
+	max-width: 36em;
+}
+
 .prose > :first-child {
 	margin-block-start: 0;
 }
@@ -61,28 +65,34 @@
 	font-size: 1.5rem;
 }
 
-.prose h3 {
+.prose h3,
+.prose .as-h3 {
 	margin-block: 1.8em .6em;
 	font-size: 1.2rem;
 }
 
-.prose h4 {
+.prose h4,
+.prose .as-h4 {
 	margin-block: 1.6em .5em;
 	font-size: 1.04rem;
 }
 
 .prose h5,
-.prose h6 {
+.prose h6,
+.prose .as-h5,
+.prose .as-h6 {
 	margin-block: 1.5em .5em;
 	font-size: .86rem;
 }
 
-.prose hr + :is(h1, h2, h3, h4) {
+.prose hr + :is(h1, h2, h3, h4):not(.as-h5, .as-h6) {
 	margin-block-start: 0;
 }
 
 .prose h5 > pre,
-.prose h6 > pre {
+.prose h6 > pre,
+.prose .as-h5 > pre,
+.prose .as-h6 > pre {
 	display: inline-flex;
 	align-items: center;
 	margin: 0;
@@ -838,8 +848,13 @@ mark.hit {
 		font-size: 1.34rem;
 	}
 
-	.prose h3 {
+	.prose h3,
+	.prose .as-h3 {
 		font-size: 1.12rem;
+	}
+
+	.prose kbd {
+		white-space: normal;
 	}
 
 	.code {

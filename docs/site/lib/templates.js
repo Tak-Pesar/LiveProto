@@ -10,7 +10,7 @@ export function logo(ctx,size = 30){
 }
 
 function wordmark(){
-	return '<span class="brand-name" dir="ltr">Live<b>Proto</b></span>';
+	return '<span class="brand-name" dir="ltr" translate="no">Live<b>Proto</b></span>';
 }
 
 function absolute(ctx){
@@ -242,7 +242,7 @@ export function doc(ctx){
 		'<p class="community-text">' + e(t.doc.communityText) + '</p>',
 		'<div class="community-actions">',
 		'<a class="button button-small button-primary" href="' + config.community.chat + '" target="_blank" rel="noopener">' + brand('telegram') + '<span>' + e(t.doc.communityButton) + '</span></a>',
-		'<a class="button button-small button-ghost" href="' + config.repo + '" target="_blank" rel="noopener">' + brand('github') + '<span>GitHub</span>' + icon('arrow-right','flip') + '</a>',
+		'<a class="button button-small button-ghost" href="' + config.repo + '" target="_blank" rel="noopener">' + brand('github') + '<span>GitHub</span></a>',
 		'</div>',
 		'</div>'
 	].join('');

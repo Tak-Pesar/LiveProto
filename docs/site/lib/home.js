@@ -65,13 +65,13 @@ function backdrop(){
 
 function command(ctx,name,active){
 	const t = ctx.t;
-	return '<div class="install-panel" id="install-' + name + '" role="tabpanel" aria-labelledby="install-tab-' + name + '"' + (active ? '' : ' hidden') + '><span class="install-prompt" aria-hidden="true">' + icon('chevron-right') + '</span><pre tabindex="0" dir="ltr"><code>' + e(commands[name]) + '</code></pre><button class="code-copy" type="button" data-copy aria-label="' + e(t.labels.copy) + '">' + icon('copy') + icon('check') + '<span>' + e(t.labels.copy) + '</span></button></div>';
+	return '<div class="install-panel" id="install-' + name + '" role="tabpanel" aria-labelledby="install-tab-' + name + '"' + (active ? '' : ' hidden') + '><span class="install-prompt" aria-hidden="true">' + icon('chevron-right') + '</span><pre tabindex="0" dir="ltr" translate="no"><code>' + e(commands[name]) + '</code></pre><button class="code-copy" type="button" data-copy aria-label="' + e(t.labels.copy) + '">' + icon('copy') + icon('check') + '<span>' + e(t.labels.copy) + '</span></button></div>';
 }
 
 function sample(ctx,name,active){
 	const source = fs.readFileSync(path.join(samples,name + '.php'),'utf8').replace(/\n*$/,'\n');
 	const rendered = ctx.markdown.lines(ctx.markdown.highlight(source,'php'));
-	return '<div class="window-panel" id="sample-' + name + '" role="tabpanel" aria-labelledby="sample-tab-' + name + '"' + (active ? '' : ' hidden') + '><div class="code code-numbered code-flat" dir="ltr"><pre tabindex="0"><code class="hljs language-php">' + rendered.html + '</code></pre></div></div>';
+	return '<div class="window-panel" id="sample-' + name + '" role="tabpanel" aria-labelledby="sample-tab-' + name + '"' + (active ? '' : ' hidden') + '><div class="code code-numbered code-flat" dir="ltr"><pre tabindex="0" translate="no"><code class="hljs language-php">' + rendered.html + '</code></pre></div></div>';
 }
 
 export function landing(ctx){
@@ -81,7 +81,6 @@ export function landing(ctx){
 		const [page,anchor] = slug.split('#');
 		return route(ctx.base,ctx.locale,page) + (anchor ? '#' + anchor : '');
 	};
-	const arrow = icon('arrow-right','flip');
 	const names = Object.keys(commands);
 	const sampleNames = Object.keys(t.code.tabs);
 	const links = { asyncio: config.ecosystem.asyncio,tl: config.tl,tgcrypto: config.ecosystem.tgcrypto,phptgcalls: config.ecosystem.phptgcalls };
@@ -95,7 +94,7 @@ export function landing(ctx){
 		'<h1>' + t.heading + '</h1>',
 		'<p class="hero-text">' + e(t.text) + '</p>',
 		'<div class="hero-actions">',
-		'<a class="button button-primary button-large" href="' + go('quickstart') + '">' + icon('rocket') + '<span>' + e(t.start) + '</span>' + arrow + '</a>',
+		'<a class="button button-primary button-large" href="' + go('quickstart') + '">' + icon('rocket') + '<span>' + e(t.start) + '</span></a>',
 		'<a class="button button-ghost button-large" href="' + config.repo + '" target="_blank" rel="noopener">' + brand('github') + '<span>' + e(t.github) + '</span></a>',
 		'</div>',
 		'<div class="install" data-tabs>',
@@ -109,15 +108,15 @@ export function landing(ctx){
 		'</section>',
 
 		'<section class="section" id="features">',
-		'<header class="section-head"><p class="eyebrow">' + e(t.features.eyebrow) + '</p><h2>' + e(t.features.heading) + '</h2><p>' + e(t.features.text) + '</p></header>',
-		'<ul class="cards">' + t.features.items.map((item) => '<li class="card"><span class="tile">' + icon(item.icon) + '</span><h3>' + e(item.title) + '</h3><p>' + item.text + '</p><a class="card-link" href="' + go(item.link) + '"><span>' + e(item.action) + '</span>' + arrow + '</a></li>').join('') + '</ul>',
+		'<header class="section-head"><h2>' + e(t.features.heading) + '</h2><p>' + e(t.features.text) + '</p></header>',
+		'<ul class="features">' + t.features.items.map((item) => '<li><h3>' + icon(item.icon) + '<span>' + e(item.title) + '</span></h3><p>' + item.text + '</p><a class="feature-link" href="' + go(item.link) + '">' + e(item.action) + '</a></li>').join('') + '</ul>',
 		'</section>',
 
 		'<section class="section section-split" id="quickstart">',
 		'<div class="split-copy">',
-		'<header class="section-head section-head-start"><p class="eyebrow">' + e(t.code.eyebrow) + '</p><h2>' + e(t.code.heading) + '</h2><p>' + e(t.code.text) + '</p></header>',
+		'<header class="section-head section-head-start"><h2>' + e(t.code.heading) + '</h2><p>' + e(t.code.text) + '</p></header>',
 		'<ol class="steps">' + t.code.steps.map((step) => '<li><a href="' + go(step.link) + '"><strong>' + e(step.title) + '</strong><span>' + e(step.text) + '</span></a></li>').join('') + '</ol>',
-		'<a class="button button-ghost" href="' + go('quickstart') + '"><span>' + e(t.code.more) + '</span>' + arrow + '</a>',
+		'<a class="button button-ghost" href="' + go('quickstart') + '">' + e(t.code.more) + '</a>',
 		'</div>',
 		'<div class="window" data-tabs dir="ltr">',
 		'<div class="window-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><div class="window-tabs" role="tablist" dir="' + ctx.dir + '">' + sampleNames.map((name,index) => '<button type="button" role="tab" id="sample-tab-' + name + '" aria-controls="sample-' + name + '" aria-selected="' + (index === 0) + '"' + (index === 0 ? '' : ' tabindex="-1"') + '>' + e(t.code.tabs[name]) + '</button>').join('') + '</div><button class="code-copy" type="button" data-copy="window" aria-label="' + e(labels.copy) + '">' + icon('copy') + icon('check') + '<span>' + e(labels.copy) + '</span></button></div>',
@@ -126,16 +125,16 @@ export function landing(ctx){
 		'</section>',
 
 		'<section class="section" id="compare">',
-		'<header class="section-head"><p class="eyebrow">' + e(t.compare.eyebrow) + '</p><h2>' + e(t.compare.heading) + '</h2><p>' + e(t.compare.text) + '</p></header>',
+		'<header class="section-head"><h2>' + e(t.compare.heading) + '</h2><p>' + e(t.compare.text) + '</p></header>',
 		'<div class="compare" role="table" aria-label="' + e(t.compare.heading) + '">',
 		'<div class="compare-row compare-head" role="row"><span role="columnheader"><span class="sr-only">' + e(t.compare.topic) + '</span></span><span class="compare-best" role="columnheader">' + icon('zap') + e(t.compare.mtproto) + '</span><span role="columnheader">' + e(t.compare.http) + '</span></div>',
 		t.compare.rows.map((row) => '<div class="compare-row" role="row"><span class="compare-title" role="rowheader">' + e(row.title) + '</span><span class="compare-best" role="cell">' + icon('check') + '<span>' + e(row.mtproto) + '</span></span><span role="cell">' + e(row.http) + '</span></div>').join(''),
 		'</div>',
-		'<p class="section-more"><a class="button button-ghost" href="' + go('vs') + '"><span>' + e(t.compare.more) + '</span>' + arrow + '</a></p>',
+		'<p class="section-more"><a class="button button-ghost" href="' + go('vs') + '">' + e(t.compare.more) + '</a></p>',
 		'</section>',
 
 		'<section class="section" id="ecosystem">',
-		'<header class="section-head"><p class="eyebrow">' + e(t.ecosystem.eyebrow) + '</p><h2>' + e(t.ecosystem.heading) + '</h2></header>',
+		'<header class="section-head"><h2>' + e(t.ecosystem.heading) + '</h2></header>',
 		'<div class="ecosystem">',
 		'<ul class="cards cards-wide">' + t.ecosystem.items.map((item) => '<li class="card card-row"><span class="tile">' + icon(item.icon) + '</span><div><h3><a href="' + links[item.key] + '" target="_blank" rel="noopener"><span dir="auto">' + e(item.title) + '</span>' + icon('external-link') + '</a></h3><p>' + e(item.text) + '</p></div></li>').join('') + '</ul>',
 		'<div class="requirements"><h3>' + icon('list-checks') + '<span>' + e(t.requirements.heading) + '</span></h3><ul>' + t.requirements.items.map((item) => '<li>' + icon('check') + '<span>' + e(item.replace('{php}',config.php)) + '</span></li>').join('') + '</ul><p class="requirements-meta" dir="ltr">' + brand('php') + '<span>PHP ' + e(config.php) + '+</span>' + brand('composer') + '<span>' + e(config.package) + '</span>' + icon('scale') + '<span>' + e(config.license) + '</span></p></div>',
@@ -144,13 +143,13 @@ export function landing(ctx){
 
 		'<section class="section" id="community">',
 		'<div class="community">',
-		'<div class="community-copy"><img src="' + ctx.base + '_images/brand/logo-2-leaf-bubble.svg" width="84" height="84" alt="" loading="lazy"><p class="eyebrow">' + e(t.community.eyebrow) + '</p><h2>' + e(t.community.heading) + '</h2><p>' + e(t.community.text) + '</p></div>',
-		'<ul class="community-links">' + ['chat','news','snippets'].map((key) => '<li><a href="' + config.community[key] + '" target="_blank" rel="noopener"><span class="tile">' + (key === 'chat' ? icon('message-circle') : (key === 'news' ? icon('megaphone') : icon('scissors'))) + '</span><span class="community-link-copy"><strong>' + e(t.community[key]) + '</strong><span>' + e(t.community[key + 'Text']) + '</span></span>' + arrow + '</a></li>').join('') + '</ul>',
+		'<div class="community-copy"><img src="' + ctx.base + '_images/brand/logo-2-leaf-bubble.svg" width="84" height="84" alt="" loading="lazy"><h2>' + e(t.community.heading) + '</h2><p>' + e(t.community.text) + '</p></div>',
+		'<ul class="community-links">' + ['chat','news','snippets'].map((key) => '<li><a href="' + config.community[key] + '" target="_blank" rel="noopener"><span class="tile">' + (key === 'chat' ? icon('message-circle') : (key === 'news' ? icon('megaphone') : icon('scissors'))) + '</span><span class="community-link-copy"><strong>' + e(t.community[key]) + '</strong><span>' + e(t.community[key + 'Text']) + '</span></span>' + icon('external-link') + '</a></li>').join('') + '</ul>',
 		'</div>',
 		'</section>',
 
 		'<section class="section section-cta">',
-		'<div class="cta"><h2>' + e(t.cta.heading) + '</h2><p>' + e(t.cta.text) + '</p><div class="hero-actions"><a class="button button-primary button-large" href="' + go('quickstart') + '">' + icon('rocket') + '<span>' + e(t.start) + '</span>' + arrow + '</a><a class="button button-ghost button-large" href="' + go(config.index) + '">' + icon('book-open') + '<span>' + e(t.cta.docs) + '</span></a></div></div>',
+		'<div class="cta"><h2>' + e(t.cta.heading) + '</h2><p>' + e(t.cta.text) + '</p><div class="hero-actions"><a class="button button-primary button-large" href="' + go('quickstart') + '">' + icon('rocket') + '<span>' + e(t.start) + '</span></a><a class="button button-ghost button-large" href="' + go(config.index) + '">' + icon('book-open') + '<span>' + e(t.cta.docs) + '</span></a></div></div>',
 		'</section>',
 		'</main>'
 	].join('\n');

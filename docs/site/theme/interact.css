@@ -6,7 +6,7 @@
 	touch-action: manipulation;
 }
 
-:where(button, summary, nav a, [role='tab'], .button, .pill, .brand, .card-link, .lang-menu a, .steps a, .community-links a, .edit, .sidebar-link, .footer-repo) {
+:where(button, summary, nav a, [role='tab'], .button, .pill, .brand, .feature-link, .lang-menu a, .steps a, .community-links a, .edit, .sidebar-link, .footer-repo) {
 	-webkit-user-select: none;
 	user-select: none;
 	-webkit-touch-callout: none;
@@ -34,7 +34,7 @@
 
 	:where(.button-primary, a.pill-version):hover {
 		filter: brightness(1.07);
-		box-shadow: var(--accent-edge), 0 14px 34px -10px var(--accent-shadow);
+		box-shadow: var(--accent-edge), var(--shadow);
 	}
 
 	:where(.button-ghost, .code-copy, .to-top):hover {
@@ -45,6 +45,10 @@
 
 	:where(.breadcrumbs a, .edit, .sidebar-link, .footer-columns nav a, .footer-made a, .footer-repo):hover {
 		color: var(--link);
+	}
+
+	.feature-link:hover {
+		text-decoration-color: currentColor;
 	}
 }
 
@@ -67,7 +71,7 @@
 	transform: scale(.985);
 }
 
-:where(.breadcrumbs a, .edit, .sidebar-link, .footer-columns nav a, .footer-made a, .footer-repo, .brand, .prose a):active {
+:where(.breadcrumbs a, .edit, .sidebar-link, .footer-columns nav a, .footer-made a, .footer-repo, .brand, .feature-link, .prose a):active {
 	opacity: .64;
 }
 
@@ -75,11 +79,11 @@
 	outline-offset: -2px;
 }
 
-:where(.card-link, .card-row h3 a):focus-visible {
+:where(.card-row h3 a):focus-visible {
 	outline: none;
 }
 
-:where(.card-link, .card-row h3 a):focus-visible::after {
+:where(.card-row h3 a):focus-visible::after {
 	border-radius: var(--radius-lg);
 	outline: 2px solid var(--ring);
 	outline-offset: -2px;
@@ -133,6 +137,10 @@
 
 	.footer-columns li + li {
 		margin-block-start: 14px;
+	}
+
+	.feature-link {
+		padding-block: 10px;
 	}
 }
 
