@@ -109,7 +109,7 @@ function newMessage(Incoming & IsPrivate $update) : void {
 $client->start();
 ```
 
-- `$client->start()` 会建立连接，在会话是新建的情况下登录，注册带有 `#[Filter]` 属性的函数，并持续运行以接收更新
+- `$client->start()` 会建立连接，在会话是新建的情况下登录，注册带有 `#[Filter]` attribute 的函数，并持续运行以接收更新
 - 下次运行时不会再询问任何内容，因为会话已经保存
 - 按 `Ctrl+C` 可以停止它
 

@@ -6,7 +6,7 @@
 
 ## گرفتن سورس
 
-> به همه‌ی [نیازمندی‌ها](fa/installation.md#پیشنیازها) نیاز دارید، به‌علاوه‌ی `git` و [Composer](https://getcomposer.org)
+> به همه‌ی [پیش‌نیازها](fa/installation.md#پیشنیازها) نیاز دارید، به‌علاوه‌ی `git` و [Composer](https://getcomposer.org)
 
 ```bash
 git clone https://github.com/TakNone/LiveProto.git
@@ -43,8 +43,8 @@ composer install
 |------------|------------|------------|
 | یک متود کتابخانه اضافه کنید یا تغییر دهید | [src/Tl/Methods](https://github.com/TakNone/LiveProto/tree/main/src/Tl/Methods) | [متودها](fa/methods.md) |
 | یک رویداد اضافه کنید | [src/Filters/Events](https://github.com/TakNone/LiveProto/tree/main/src/Filters/Events) | [مدیریت آپدیت‌ها](fa/handlers.md#انواع-رویداد-اختصاصی) و [باند متودها](fa/bound.md) |
-| یک فیلتر اتریبیوتی اضافه کنید | [src/Filters/Filter](https://github.com/TakNone/LiveProto/tree/main/src/Filters/Filter) | [مدیریت آپدیت‌ها](fa/handlers.md#attribute-های-فیلتر-آپدیت) |
-| یک فیلتر اینترفیسی اضافه کنید | [src/Filters/Interfaces](https://github.com/TakNone/LiveProto/tree/main/src/Filters/Interfaces) | [مدیریت آپدیت‌ها](fa/handlers.md#interface-های-فیلتر-آپدیت) |
+| یک فیلتر attribute اضافه کنید | [src/Filters/Filter](https://github.com/TakNone/LiveProto/tree/main/src/Filters/Filter) | [مدیریت آپدیت‌ها](fa/handlers.md#attribute-های-فیلتر-آپدیت) |
+| یک فیلتر interface اضافه کنید | [src/Filters/Interfaces](https://github.com/TakNone/LiveProto/tree/main/src/Filters/Interfaces) | [مدیریت آپدیت‌ها](fa/handlers.md#interface-های-فیلتر-آپدیت) |
 | یک تنظیم اضافه کنید | [src/Utils](https://github.com/TakNone/LiveProto/tree/main/src/Utils) | [پیکربندی](fa/configuration.md) |
 | یک دیتابیس نشست اضافه کنید | [src/Database](https://github.com/TakNone/LiveProto/tree/main/src/Database) | [دیتابیس](fa/database.md) |
 | یک پروتکل ترنسپورت اضافه کنید | [src/Network/Protocols](https://github.com/TakNone/LiveProto/tree/main/src/Network/Protocols) | [پیکربندی](fa/configuration.md#protocol) |
@@ -56,22 +56,22 @@ composer install
 
 > هر فایل این پوشه یک trait از کلاینت است، پس یک متود public از یک trait به متودی از کلاینت تبدیل می‌شود
 
-- داخل یک trait، `$this` همان کلاینت است، پس متودهای خام و بقیه‌ی متودهای کتابخانه روی آن صدا زده می‌شوند
+- داخل یک trait، `$this` همان کلاینت است، پس متودهای خام و بقیه‌ی متودهای کتابخانه روی آن فراخوانی می‌شوند
 - نام متودهای کتابخانه به شکل `snake_case` نوشته می‌شود
-- یک trait جدید باید به کلاسی که بقیه‌ی trait ها را استفاده می‌کند هم اضافه شود
-- آرگومانی که باید یک آبجکت TL از نوع مشخصی باشد یک اتریبیوت اعتبارسنج می‌گیرد، متودی که چنین اتریبیوت‌هایی دارد `protected` تعریف می‌شود تا هنگام فراخوانی از بیرون بررسی شوند
+- یک trait جدید باید به کلاسی که از بقیه‌ی trait ها استفاده می‌کند هم اضافه شود
+- آرگومانی که باید یک آبجکت TL از نوع مشخصی باشد یک attribute اعتبارسنج می‌گیرد، متودی که چنین attribute هایی دارد `protected` تعریف می‌شود تا هنگام فراخوانی از بیرون بررسی شوند
 
 ### رویدادها و فیلترها
 
-> رویداد و فیلتر اتریبیوتی کلاس‌هایی هستند که هر آپدیت را دریافت می‌کنند و وقتی آپدیت برای آن‌ها نباشد `false` برمی‌گردانند، فیلتر اینترفیسی یک اینترفیس خالی است و بررسی آن جای دیگری نوشته می‌شود
+> رویداد و فیلتر attribute کلاس‌هایی هستند که هر آپدیت را دریافت می‌کنند و وقتی آپدیت برای آن‌ها نباشد `false` برمی‌گردانند، فیلتر interface یک interface خالی است و بررسی آن جای دیگری نوشته می‌شود
 
 - رویداد آبجکتی را برمی‌گرداند که هندلر دریافت می‌کند
-- فیلتر اتریبیوتی وقتی آپدیت قبول شود خود آپدیت را برمی‌گرداند
-- فیلتر اینترفیسی سه تغییر لازم دارد: اینترفیس خالی جدید، بررسی آن و نام آن در فهرست `implements` آبجکتی که هندلر دریافت می‌کند، چون PHP نوع آن آبجکت را بررسی می‌کند
+- فیلتر attribute وقتی آپدیت قبول شود خود آپدیت را برمی‌گرداند
+- فیلتر interface سه تغییر لازم دارد: interface خالی جدید، بررسی آن و نام آن در فهرست `implements` آبجکتی که هندلر دریافت می‌کند، چون PHP نوع آن آبجکت را بررسی می‌کند
 
 ### دیتابیس‌های نشست
 
-> درایور کلاسی است که این دو اینترفیس را پیاده‌سازی می‌کند
+> درایور کلاسی است که این دو interface را پیاده‌سازی می‌کند
 
 [gist: AbstractDB.php](https://raw.githubusercontent.com/TakNone/LiveProto/refs/heads/main/src/Database/AbstractDB.php ':include :type=code')
 

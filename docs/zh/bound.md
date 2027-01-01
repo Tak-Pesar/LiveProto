@@ -32,7 +32,7 @@ function newMessage(Incoming $update) : void {
 
 | 参数 | 类型 | 默认值 | 说明 |
 | :---: | :---: | :---: | :--- |
-| `peer` | `mixed` | `null` | 如果值保持为 `null`，将返回该更新所属的 peer。如果传入其他任何值，它会被传给 [`get_input_peer`](zh/methods.md#get_input_peer) |
+| `peer` | `mixed` | `null` | 如果值保持为 `null`，将返回该更新所属的 Peer。如果传入其他任何值，它会被传给 [`get_input_peer`](zh/methods.md#get_input_peer) |
 
 <details>
 <summary style="color : slateblue">属于哪些处理器？</summary>
@@ -60,7 +60,7 @@ function newMessage(Incoming $update) : void {
 
 ### getPeerId
 
-> 用于获取 peer ID
+> 用于获取 Peer ID
 
 > [!NOTE]
 > 此方法没有参数
@@ -91,7 +91,7 @@ function newMessage(Incoming $update) : void {
 
 ### respond
 
-> 用于向同一个 peer 发送消息
+> 用于向同一个 Peer 发送消息
 
 > [!TIP]
 > `send_content` 方法的 `peer` 参数已经自动填好
@@ -126,7 +126,7 @@ function newMessage(Incoming $update) : void {
 
 ### reply
 
-> 用于回复来自同一个 peer 的消息
+> 用于回复来自同一个 Peer 的消息
 
 > [!TIP]
 > `send_content` 方法的 `peer` 参数已经自动填好
@@ -154,11 +154,11 @@ function newMessage(Incoming $update) : void {
 
 ### forward
 
-> 用于转发当前 peer 中的消息
+> 用于转发当前 Peer 中的消息
 
 | 参数 | 类型 | 默认值 | 说明 |
 | :---: | :---: | :---: | :--- |
-| `peer` | `mixed` | <kbd style="color : red">必填</kbd> | 指定要把消息转发给哪个 peer |
+| `peer` | `mixed` | <kbd style="color : red">必填</kbd> | 指定要把消息转发给哪个 Peer |
 | `...args` | `mixed` | <kbd style="color : dodgerblue">可选</kbd> | 你传入的其他参数都会被传给 [forwardMessages](https://tl.liveproto.dev/method/messages.forwardMessages)，对于动态（story）则会被传给 [sendMedia](https://tl.liveproto.dev/method/messages.sendMedia) |
 | `input_reply_to` | `array` | 空的 `array()` | 这个变量的值会被传给 [InputReplyTo](https://tl.liveproto.dev/type/InputReplyTo)，**包括** `reply_to_msg_id` 或 `peer` 和 `story_id` 的值 |
 
@@ -180,7 +180,7 @@ function newMessage(Incoming $update) : void {
 
 ### edit
 
-> 用于编辑当前 peer 中的一条消息
+> 用于编辑当前 Peer 中的一条消息
 
 > [!TIP]
 > `edit_content` 方法的 `peer` 和 `id` 参数已经自动填好
@@ -363,7 +363,7 @@ function newMessage(Incoming $update) : void {
 
 ### getLink
 
-> 用于获取当前 peer 的动态链接
+> 用于获取当前 Peer 的动态链接
 
 | 参数 | 类型 | 默认值 | 说明 |
 | :---: | :---: | :---: | :--- |
@@ -380,7 +380,7 @@ function newMessage(Incoming $update) : void {
 
 ### getStories
 
-> 用于获取当前 peer 的所有动态
+> 用于获取当前 Peer 的所有动态
 
 | 参数 | 类型 | 默认值 | 说明 |
 | :---: | :---: | :---: | :--- |

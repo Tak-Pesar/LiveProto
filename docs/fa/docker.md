@@ -14,7 +14,7 @@
 | مثال‌ها | `/opt/liveproto/examples` | همان فایل‌های پوشه‌ی `examples` مخزن |
 | اسکریپت‌های شما | `/app` | پوشه‌ی کاری، خالی است و منتظر پوشه‌ی شماست |
 
-?> `/opt/liveproto` در `include_path` پی‌اچ‌پی قرار دارد، پس `require_once 'vendor/autoload.php';` از هر پوشه‌ای در کانتینر autoloader مربوط به Composer را پیدا می‌کند
+?> `/opt/liveproto` در `include_path` مربوط به PHP قرار دارد، پس `require_once 'vendor/autoload.php';` از هر پوشه‌ای در کانتینر autoloader مربوط به Composer را پیدا می‌کند
 
 ?> مقدار `memory_limit` مثل یک PHP CLI معمولی `-1` است، ایمیج ساده‌ی `php:8.4-cli` روی `128M` متوقف می‌شود
 

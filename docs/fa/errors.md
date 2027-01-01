@@ -6,7 +6,7 @@
 
 ## مدیریت خطاها
 
-وقتی تلگرام به یک درخواست با خطا پاسخ می‌دهد، یک `Tak\Liveproto\Errors\RpcError` پرتاب می‌شود و می‌توانید آن را catch کنید
+وقتی تلگرام به یک درخواست با خطا پاسخ می‌دهد، یک `Tak\Liveproto\Errors\RpcError` رخ می‌دهد و می‌توانید آن را catch کنید
 
 ```php
 use Tak\Liveproto\Errors\RpcError;
@@ -43,7 +43,7 @@ try {
 }
 ```
 
-- flood wait ای که کوتاه‌تر از [Flood Sleep Threshold](fa/configuration.md#flood-sleep-threshold) باشد هیچ‌وقت پرتاب نمی‌شود، کتابخانه صبر می‌کند و درخواست را دوباره می‌فرستد
+- flood wait ای که کوتاه‌تر از [Flood Sleep Threshold](fa/configuration.md#flood-sleep-threshold) باشد هیچ‌وقت به شکل خطا به شما نمی‌رسد، کتابخانه صبر می‌کند و درخواست را دوباره می‌فرستد
 - خطاهای migrate (`303`) هنگام ورود را هم خود کتابخانه مدیریت می‌کند
 - `Tak\Liveproto\Errors` نام کوتاه‌تر همین کلاس است
 - خطاهای شبکه `RpcError` نیستند، بلکه `NetworkError` یا `TransportError` هستند، صفحه‌ی [اتصال](fa/connection.md#خطاها) را بخوانید

@@ -21,13 +21,13 @@ $client = new Client('session','sqlite',$settings);
 - `__construct` => <kbd>void</kbd> : Инициализирует клиент Telegram
 
   - <kbd>string | null $resourceName</kbd> , идентификатор сохранённой сессии (или `null` для новой сессии, которая не будет сохранена)
-  - <kbd>string | null $storageDriver</kbd> , режим хранения (e.g. `"mysql"`, `"postgresql"`, `"mongodb"`, `"redis"`, `"sqlite"`, `"string"`, `"text"`) или `null`
+  - <kbd>string | null $storageDriver</kbd> , режим работы (например, `"mysql"`, `"postgresql"`, `"mongodb"`, `"redis"`, `"sqlite"`, `"string"`, `"text"`) или `null`
   - <kbd>Settings $settings</kbd> , экземпляр настроек конфигурации
 
-- `connect` => <kbd>void</kbd> : Устанавливает TCP-соединение с текущим дата-центром, создаёт auth key, если у сессии его ещё нет, и инициализирует соединение
+- `connect` => <kbd>void</kbd> : Устанавливает TCP-соединение с текущим дата-центром, создаёт ключ авторизации, если у сессии его ещё нет, и инициализирует соединение
 
   - <kbd>bool $reconnect = false</kbd> , принудительно переподключаться, если соединение уже установлено
-  - <kbd>bool $reset = false</kbd> , создавать ли новый auth key при переподключении
+  - <kbd>bool $reset = false</kbd> , создавать ли новый ключ авторизации при переподключении
   - <kbd>bool $origin = true</kbd> , является ли соединение основным, оно инициализируется и поддерживается пингами
 
 - `init` => <kbd>void</kbd> : Отправляет `initConnection` с вашими настройками и сохраняет конфигурацию Telegram в `$client->config`, `connect` вызывает его сам
@@ -52,7 +52,7 @@ $client = new Client('session','sqlite',$settings);
   - <kbd>bool $renew = false</kbd> , создавать ли новое сокет-соединение
   - <kbd>int $expires_in = 0</kbd> , время (в секундах) для временной авторизации
 
-- `getTemp` => <kbd>self</kbd> : Возвращает клиент с временным auth key, привязанным к постоянному
+- `getTemp` => <kbd>self</kbd> : Возвращает клиент с временным ключом авторизации, привязанным к постоянному
 
   - <kbd>int $dc_id</kbd> , ID целевого дата-центра
   - <kbd>int $expires_in</kbd> , TTL (в секундах) настроек временной авторизации

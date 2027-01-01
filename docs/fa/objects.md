@@ -143,4 +143,4 @@ var_dump($client->layer(secret : true));
 ```
 
 - اسکیما با نسخه‌های جدید کتابخانه به‌روز می‌شود، پس برای داشتن متودهای جدید تلگرام کتابخانه را به‌روز کنید
-- اسکیما یک بار هنگام نصب کتابخانه توسط [Bootstrapper](https://github.com/TakNone/Bootstrapper) کامپایل می‌شود و در حین اجرای اسکریپت شما چیزی parse نمی‌شود
+- اسکیما را [Bootstrapper](https://github.com/TakNone/Bootstrapper) یک بار هنگام نصب کتابخانه کامپایل می‌کند و در حین اجرای اسکریپت شما چیزی parse نمی‌شود

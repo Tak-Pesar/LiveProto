@@ -22,7 +22,7 @@ function newMessage(Incoming $update) : void {
 - علاوه بر آن‌ها، هر [متود کتابخانه](fa/methods.md) را هم می‌توان روی آپدیت فراخوانی کرد، مثل `$update->get_me()`، و `$update->getClient()` کلاینت را به شما می‌دهد
 - `$update->class` نام آپدیت خام است، مثل `updateNewChannelMessage`
 - نوع چت به شکل متن (`private`, `group`, `supergroup`, `channel`) برای پیام‌ها در `$update->message->type` و برای callback query ها و inline query ها در `$update->type` قرار دارد
-- `$update->message->format()` انتیتی‌های پیام را برمی‌گرداند و هر کدام بخشی از متن را که پوشش می‌دهد در `text` دارد
+- `$update->message->format()` entity های پیام را برمی‌گرداند و هر کدام بخشی از متن را که پوشش می‌دهد در `text` دارد
 
 ---
 
@@ -32,7 +32,7 @@ function newMessage(Incoming $update) : void {
 
 | پارامتر | نوع | پیش‌فرض | توضیح |
 | :---: | :---: | :---: | :--- |
-| `peer` | `mixed` | `null` | اگر مقدار `null` بماند، همان peer ای را برمی‌گرداند که آپدیت به آن تعلق دارد. اگر هر مقدار دیگری بدهید به [`get_input_peer`](fa/methods.md#get_input_peer) داده می‌شود |
+| `peer` | `mixed` | `null` | اگر مقدار `null` بماند، همان Peer ای را برمی‌گرداند که آپدیت به آن تعلق دارد. اگر هر مقدار دیگری بدهید به [`get_input_peer`](fa/methods.md#get_input_peer) داده می‌شود |
 
 <details>
 <summary style="color : slateblue">متعلق به کدام هندلرهاست ؟!</summary>
@@ -60,7 +60,7 @@ function newMessage(Incoming $update) : void {
 
 ### getPeerId
 
-> برای گرفتن شناسه‌ی peer استفاده می‌شود
+> برای گرفتن شناسه‌ی Peer استفاده می‌شود
 
 > [!NOTE]
 > این متود هیچ پارامتری ندارد
@@ -91,7 +91,7 @@ function newMessage(Incoming $update) : void {
 
 ### respond
 
-> برای ارسال پیام به همان peer استفاده می‌شود
+> برای ارسال پیام به همان Peer استفاده می‌شود
 
 > [!TIP]
 > پارامتر `peer` برای متود `send_content` از قبل پر شده است
@@ -126,7 +126,7 @@ function newMessage(Incoming $update) : void {
 
 ### reply
 
-> برای ریپلای کردن به یک پیام از همان peer استفاده می‌شود
+> برای ریپلای کردن به یک پیام از همان Peer استفاده می‌شود
 
 > [!TIP]
 > پارامتر `peer` برای متود `send_content` از قبل پر شده است
@@ -154,11 +154,11 @@ function newMessage(Incoming $update) : void {
 
 ### forward
 
-> برای فوروارد کردن پیام از peer فعلی استفاده می‌شود
+> برای فوروارد کردن پیام از Peer فعلی استفاده می‌شود
 
 | پارامتر | نوع | پیش‌فرض | توضیح |
 | :---: | :---: | :---: | :--- |
-| `peer` | `mixed` | <kbd style="color : red">الزامی</kbd> | مشخص می‌کند پیام به کدام peer فوروارد شود |
+| `peer` | `mixed` | <kbd style="color : red">الزامی</kbd> | مشخص می‌کند پیام به کدام Peer فوروارد شود |
 | `...args` | `mixed` | <kbd style="color : dodgerblue">اختیاری</kbd> | هر پارامتر اضافه‌ای که بدهید به [forwardMessages](https://tl.liveproto.dev/method/messages.forwardMessages) داده می‌شود، برای استوری‌ها به [sendMedia](https://tl.liveproto.dev/method/messages.sendMedia) داده می‌شوند |
 | `input_reply_to` | `array` | `array()` خالی | مقادیر این متغیر به [InputReplyTo](https://tl.liveproto.dev/type/InputReplyTo) داده می‌شوند، **از جمله** مقادیر `reply_to_msg_id` یا `peer` و `story_id` |
 
@@ -180,7 +180,7 @@ function newMessage(Incoming $update) : void {
 
 ### edit
 
-> برای ویرایش یک پیام در peer فعلی استفاده می‌شود
+> برای ویرایش یک پیام در Peer فعلی استفاده می‌شود
 
 > [!TIP]
 > پارامترهای `peer` و `id` برای متود `edit_content` از قبل پر شده‌اند
@@ -323,7 +323,7 @@ function newMessage(Incoming $update) : void {
 
 ### answerCallback
 
-> برای تنظیم پاسخ callback به فشرده شدن دکمه توسط کاربر استفاده می‌شود (فقط ربات‌ها)
+> برای تنظیم پاسخ callback وقتی کاربر دکمه‌ای را می‌زند استفاده می‌شود (فقط ربات‌ها)
 
 | پارامتر | نوع | پیش‌فرض | توضیح |
 | :---: | :---: | :---: | :--- |
@@ -363,7 +363,7 @@ function newMessage(Incoming $update) : void {
 
 ### getLink
 
-> برای گرفتن لینک استوری peer فعلی استفاده می‌شود
+> برای گرفتن لینک استوری Peer فعلی استفاده می‌شود
 
 | پارامتر | نوع | پیش‌فرض | توضیح |
 | :---: | :---: | :---: | :--- |
@@ -380,7 +380,7 @@ function newMessage(Incoming $update) : void {
 
 ### getStories
 
-> برای گرفتن همه‌ی استوری‌های peer فعلی استفاده می‌شود
+> برای گرفتن همه‌ی استوری‌های Peer فعلی استفاده می‌شود
 
 | پارامتر | نوع | پیش‌فرض | توضیح |
 | :---: | :---: | :---: | :--- |
@@ -538,7 +538,7 @@ function newMessage(Incoming $update) : void {
 
 ### format
 
-> یک رشته‌ی ساده را با مجموعه‌ای از انتیتی‌های پیام قالب‌بندی می‌کند
+> یک رشته‌ی ساده را با مجموعه‌ای از entity های پیام قالب‌بندی می‌کند
 
 > [!NOTE]
 > این متود هیچ پارامتری ندارد
