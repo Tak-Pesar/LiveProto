@@ -4,52 +4,6 @@
 
 ---
 
-## مدیریت خطاها
-
-وقتی تلگرام به یک درخواست با خطا پاسخ می‌دهد، یک `Tak\Liveproto\Errors\RpcError` رخ می‌دهد و می‌توانید آن را catch کنید
-
-```php
-use Tak\Liveproto\Errors\RpcError;
-
-try {
-	$client->account->updateUsername(username : 'LiveProto');
-} catch(RpcError $error){
-	var_dump($error->getMessage()); // USERNAME_OCCUPIED
-	var_dump($error->getCode()); // 400
-	var_dump($error->getType()); // BAD_REQUEST
-	var_dump($error->getDescription()); // The provided username is already occupied.
-}
-```
-
-| متود | مقدار برگشتی |
-|------------|------------|
-| `getMessage` | نام خطا، مثل `FLOOD_WAIT_25` |
-| `getCode` | کد خطا، مثل `420` |
-| `getType` | نام کد، مثل `FLOOD`، یکی از عنوان‌های همین صفحه |
-| `getDescription` | توضیح خطا به زبان انگلیسی |
-| `getValue` | عددی که داخل نام خطا است، `25` برای `FLOOD_WAIT_25`، یا `0` |
-
-> برای خطاهایی که عدد دارند، یعنی ثانیه‌های یک flood wait یا شماره‌ی یک دیتاسنتر، از `getValue` استفاده کنید
-
-```php
-try {
-	$client->contacts->resolveUsername(username : 'LiveProto');
-} catch(RpcError $error){
-	if($error->getCode() === 420){
-		echo 'I have to wait for '.$error->getValue().' seconds';
-	} else {
-		throw $error;
-	}
-}
-```
-
-- flood wait ای که کوتاه‌تر از [Flood Sleep Threshold](fa/configuration.md#flood-sleep-threshold) باشد هیچ‌وقت به شکل خطا به شما نمی‌رسد، کتابخانه صبر می‌کند و درخواست را دوباره می‌فرستد
-- خطاهای migrate (`303`) هنگام ورود را هم خود کتابخانه مدیریت می‌کند
-- `Tak\Liveproto\Errors` نام کوتاه‌تر همین کلاس است
-- خطاهای شبکه `RpcError` نیستند، بلکه `NetworkError` یا `TransportError` هستند، صفحه‌ی [اتصال](fa/connection.md#خطاها) را بخوانید
-
----
-
 ## SEE_OTHER 303
 
 - NETWORK_MIGRATE_%d : Your IP address is associated to DC %d, please re-send the query to that DC.
@@ -4248,12 +4202,26 @@ try {
 
   - [messages.translateText](https://core.telegram.org/method/messages.translateText)
 
-# خطاهای rpc را چطور مدیریت کنیم ؟
+# مدیریت خطاها
 
-?> نکته، فقط کافی است از کلاس `\Tak\Liveproto\Errors\RpcError` استفاده کنید که از Exception ارث‌بری می‌کند
+وقتی تلگرام به یک درخواست با خطا پاسخ می‌دهد، یک `Tak\Liveproto\Errors\RpcError` رخ می‌دهد و می‌توانید آن را catch کنید
 
 ```php
+use Tak\Liveproto\Errors\RpcError;
 
+try {
+	$client->account->updateUsername(username : 'LiveProto');
+} catch(RpcError $error){
+	var_dump($error->getMessage()); // USERNAME_OCCUPIED
+	var_dump($error->getCode()); // 400
+	var_dump($error->getType()); // BAD_REQUEST
+	var_dump($error->getDescription()); // The provided username is already occupied.
+}
+```
+
+?> نکته، فقط کافی است از کلاس `Tak\Liveproto\Errors\RpcError` استفاده کنید که از Exception ارث‌بری می‌کند
+
+```php
 use Tak\Liveproto\Errors\RpcError;
 
 use function Tak\Asyncio\delay;
@@ -4280,5 +4248,20 @@ try {
 		goto sendmessage;
 	}
 }
-
 ```
+
+| متود | مقدار برگشتی |
+|------------|------------|
+| `getMessage` | نام خطا، مثل `FLOOD_WAIT_25` |
+| `getCode` | کد خطا، مثل `420` |
+| `getType` | نام کد، مثل `FLOOD`، یکی از عنوان‌های همین صفحه |
+| `getDescription` | توضیح خطا به زبان انگلیسی |
+| `getValue` | عددی که داخل نام خطا است، `25` برای `FLOOD_WAIT_25`، یا `0` |
+
+> برای خطاهایی که عدد دارند، یعنی ثانیه‌های یک flood wait یا شماره‌ی یک دیتاسنتر، از `getValue` استفاده کنید
+
+- flood wait ای که کوتاه‌تر از [Flood Sleep Threshold](fa/configuration.md#flood-sleep-threshold) باشد هیچ‌وقت به شکل خطا به شما نمی‌رسد، کتابخانه صبر می‌کند و درخواست را دوباره می‌فرستد
+- خطاهای migrate (`303`) هنگام ورود را هم خود کتابخانه مدیریت می‌کند
+- `Tak\Liveproto\Errors` نام کوتاه‌تر همین کلاس است
+- خطاهای شبکه `RpcError` نیستند، بلکه `NetworkError` یا `TransportError` هستند، صفحه‌ی [اتصال](fa/connection.md#خطاها) را بخوانید
+

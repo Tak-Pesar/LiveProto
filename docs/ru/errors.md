@@ -4,52 +4,6 @@
 
 ---
 
-## Обработка ошибок
-
-Когда Telegram отвечает на запрос ошибкой, выбрасывается `Tak\Liveproto\Errors\RpcError`, и вы можете его перехватить
-
-```php
-use Tak\Liveproto\Errors\RpcError;
-
-try {
-	$client->account->updateUsername(username : 'LiveProto');
-} catch(RpcError $error){
-	var_dump($error->getMessage()); // USERNAME_OCCUPIED
-	var_dump($error->getCode()); // 400
-	var_dump($error->getType()); // BAD_REQUEST
-	var_dump($error->getDescription()); // The provided username is already occupied.
-}
-```
-
-| Метод | Возвращает |
-|------------|------------|
-| `getMessage` | Имя ошибки, например `FLOOD_WAIT_25` |
-| `getCode` | Код ошибки, например `420` |
-| `getType` | Имя кода, например `FLOOD`, один из заголовков этой страницы |
-| `getDescription` | Описание ошибки на английском языке |
-| `getValue` | Число внутри имени ошибки, `25` для `FLOOD_WAIT_25`, или `0` |
-
-> Для ошибок с числом, то есть с секундами flood wait или номером дата-центра, используйте `getValue`
-
-```php
-try {
-	$client->contacts->resolveUsername(username : 'LiveProto');
-} catch(RpcError $error){
-	if($error->getCode() === 420){
-		echo 'I have to wait for '.$error->getValue().' seconds';
-	} else {
-		throw $error;
-	}
-}
-```
-
-- Flood wait короче [Flood Sleep Threshold](ru/configuration.md#flood-sleep-threshold) никогда не выбрасывается, библиотека ждёт и отправляет запрос заново
-- Ошибки migrate (`303`) при входе библиотека тоже обрабатывает сама
-- `Tak\Liveproto\Errors` это более короткое имя того же класса
-- Сетевые ошибки не являются `RpcError`, это `NetworkError` или `TransportError`, читайте [Соединение](ru/connection.md#ошибки)
-
----
-
 ## SEE_OTHER 303
 
 - NETWORK_MIGRATE_%d : Your IP address is associated to DC %d, please re-send the query to that DC.
@@ -4248,12 +4202,26 @@ try {
 
   - [messages.translateText](https://core.telegram.org/method/messages.translateText)
 
-# Как мы обрабатываем ошибки rpc ?
+# Обработка ошибок
 
-?> Примечание: достаточно использовать класс `\Tak\Liveproto\Errors\RpcError`, который наследуется от Exception
+Когда Telegram отвечает на запрос ошибкой, выбрасывается `Tak\Liveproto\Errors\RpcError`, и вы можете его перехватить
 
 ```php
+use Tak\Liveproto\Errors\RpcError;
 
+try {
+	$client->account->updateUsername(username : 'LiveProto');
+} catch(RpcError $error){
+	var_dump($error->getMessage()); // USERNAME_OCCUPIED
+	var_dump($error->getCode()); // 400
+	var_dump($error->getType()); // BAD_REQUEST
+	var_dump($error->getDescription()); // The provided username is already occupied.
+}
+```
+
+?> Примечание: достаточно использовать класс `Tak\Liveproto\Errors\RpcError`, который наследуется от Exception
+
+```php
 use Tak\Liveproto\Errors\RpcError;
 
 use function Tak\Asyncio\delay;
@@ -4280,5 +4248,20 @@ try {
 		goto sendmessage;
 	}
 }
-
 ```
+
+| Метод | Возвращает |
+|------------|------------|
+| `getMessage` | Имя ошибки, например `FLOOD_WAIT_25` |
+| `getCode` | Код ошибки, например `420` |
+| `getType` | Имя кода, например `FLOOD`, один из заголовков этой страницы |
+| `getDescription` | Описание ошибки на английском языке |
+| `getValue` | Число внутри имени ошибки, `25` для `FLOOD_WAIT_25`, или `0` |
+
+> Для ошибок с числом, то есть с секундами flood wait или номером дата-центра, используйте `getValue`
+
+- Flood wait короче [Flood Sleep Threshold](ru/configuration.md#flood-sleep-threshold) никогда не выбрасывается, библиотека ждёт и отправляет запрос заново
+- Ошибки migrate (`303`) при входе библиотека тоже обрабатывает сама
+- `Tak\Liveproto\Errors` — более короткое имя того же класса
+- Сетевые ошибки не являются `RpcError`, это `NetworkError` или `TransportError`, читайте [Соединение](ru/connection.md#ошибки)
+

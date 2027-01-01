@@ -4,52 +4,6 @@
 
 ---
 
-## Handling errors
-
-When Telegram answers a request with an error , a `Tak\Liveproto\Errors\RpcError` is thrown and you can catch it
-
-```php
-use Tak\Liveproto\Errors\RpcError;
-
-try {
-	$client->account->updateUsername(username : 'LiveProto');
-} catch(RpcError $error){
-	var_dump($error->getMessage()); // USERNAME_OCCUPIED
-	var_dump($error->getCode()); // 400
-	var_dump($error->getType()); // BAD_REQUEST
-	var_dump($error->getDescription()); // The provided username is already occupied.
-}
-```
-
-| Method | Returns |
-|------------|------------|
-| `getMessage` | The name of the error , like `FLOOD_WAIT_25` |
-| `getCode` | The code of the error , like `420` |
-| `getType` | The name of the code , like `FLOOD` , one of the titles of this page |
-| `getDescription` | The description of the error in English |
-| `getValue` | The number inside the name of the error , `25` for `FLOOD_WAIT_25` , or `0` |
-
-> For the errors that have a number , the seconds of a flood wait or the number of a data center , use `getValue`
-
-```php
-try {
-	$client->contacts->resolveUsername(username : 'LiveProto');
-} catch(RpcError $error){
-	if($error->getCode() === 420){
-		echo 'I have to wait for '.$error->getValue().' seconds';
-	} else {
-		throw $error;
-	}
-}
-```
-
-- A flood wait that is shorter than the [Flood Sleep Threshold](en/configuration.md#flood-sleep-threshold) is never thrown , the library waits and sends the request again
-- The migrate errors ( `303` ) of the login are handled by the library too
-- `Tak\Liveproto\Errors` is a shorter name of the same class
-- The errors of the network are not an `RpcError` , they are a `NetworkError` or a `TransportError` , read [Connection](en/connection.md#errors)
-
----
-
 ## SEE_OTHER 303
 
 - NETWORK_MIGRATE_%d : Your IP address is associated to DC %d, please re-send the query to that DC.
@@ -4248,12 +4202,26 @@ try {
 
   - [messages.translateText](https://core.telegram.org/method/messages.translateText)
 
-# How do we handle rpc errors ?
+# Handling errors
 
-?> Note, You just need to use class `\Tak\Liveproto\Errors\RpcError` which inherits from Exception
+When Telegram answers a request with an error , a `Tak\Liveproto\Errors\RpcError` is thrown and you can catch it
 
 ```php
+use Tak\Liveproto\Errors\RpcError;
 
+try {
+	$client->account->updateUsername(username : 'LiveProto');
+} catch(RpcError $error){
+	var_dump($error->getMessage()); // USERNAME_OCCUPIED
+	var_dump($error->getCode()); // 400
+	var_dump($error->getType()); // BAD_REQUEST
+	var_dump($error->getDescription()); // The provided username is already occupied.
+}
+```
+
+?> Note, You just need to use class `Tak\Liveproto\Errors\RpcError` which inherits from Exception
+
+```php
 use Tak\Liveproto\Errors\RpcError;
 
 use function Tak\Asyncio\delay;
@@ -4280,5 +4248,20 @@ try {
 		goto sendmessage;
 	}
 }
-
 ```
+
+| Method | Returns |
+|------------|------------|
+| `getMessage` | The name of the error , like `FLOOD_WAIT_25` |
+| `getCode` | The code of the error , like `420` |
+| `getType` | The name of the code , like `FLOOD` , one of the titles of this page |
+| `getDescription` | The description of the error in English |
+| `getValue` | The number inside the name of the error , `25` for `FLOOD_WAIT_25` , or `0` |
+
+> For the errors that have a number , the seconds of a flood wait or the number of a data center , use `getValue`
+
+- A flood wait that is shorter than the [Flood Sleep Threshold](en/configuration.md#flood-sleep-threshold) is never thrown , the library waits and sends the request again
+- The migrate errors ( `303` ) of the login are handled by the library too
+- `Tak\Liveproto\Errors` is a shorter name of the same class
+- The errors of the network are not an `RpcError` , they are a `NetworkError` or a `TransportError` , read [Connection](en/connection.md#errors)
+
