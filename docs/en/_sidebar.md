@@ -23,6 +23,8 @@
 
   - [TL Objects](en/objects.md)
   - [Concurrency](en/concurrency.md)
+  - [Troubleshooting](en/troubleshooting.md)
+  - [Glossary](en/glossary.md)
 
 - API Reference
 
@@ -46,5 +48,10 @@
 
   - [TgCrypto](en/tgcrypto.md)
   - [PhpTgCalls](en/phptgcalls.md)
+
+- Contributing
+
+  - [Architecture](en/architecture.md)
+  - [Development](en/development.md)
 
 - [Changelog](changelog)

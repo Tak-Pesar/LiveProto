@@ -5,7 +5,7 @@ import { icon } from './icons.js';
 
 const punctuation = /[\u2000-\u206F\u2E00-\u2E7F\u060C\u061B\u061F\\'!"#$%&()*+,./:;<=>?@[\]^`{|}~]/g;
 const arabic = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/g;
-const latin = /[A-Za-z\u00C0-\u024F]/g;
+const latin = /[A-Za-z\u00C0-\u024F\u0400-\u052F\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF]/g;
 
 const alerts = {
 	NOTE: 'note',
@@ -71,9 +71,9 @@ export function count(text){
 	return { arabic: (clean.match(arabic) || []).length,latin: (clean.match(latin) || []).length };
 }
 
-export function direction(text){
+export function direction(text,base = 'rtl'){
 	const total = count(text);
-	if(total.arabic > 0){
+	if(total.arabic > 0 && (base === 'rtl' || total.arabic > total.latin)){
 		return 'rtl';
 	}
 	return total.latin > 0 ? 'ltr' : null;
@@ -387,7 +387,7 @@ export function createRenderer(){
 		const base = state.env.dir || 'ltr';
 		let depth = 0;
 		const mark = (token,text) => {
-			const found = direction(text);
+			const found = direction(text,base);
 			if(found !== null && found !== base){
 				token.attrSet('dir',found);
 			}

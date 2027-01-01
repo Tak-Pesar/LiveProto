@@ -8,6 +8,8 @@ function normalize(term){
 	return term.toLowerCase().replace(/\u064A/g,'\u06CC').replace(/\u0643/g,'\u06A9').replace(/[\u200C\u200D\u064B-\u065F\u0640]/g,'');
 }
 
+const han = /[\u3400-\u4DBF\u4E00-\u9FFF]+/g;
+
 function tokenize(text){
 	const terms = [];
 	for(const word of String(text).split(/[^\p{L}\p{N}_]+/u)){
@@ -15,6 +17,11 @@ function tokenize(text){
 			continue;
 		}
 		terms.push(word);
+		for(const run of word.match(han) || []){
+			for(let i = 0;i < run.length - 1;i++){
+				terms.push(run.slice(i,i + 2));
+			}
+		}
 		const parts = word.split(/_+|(?<=[a-z0-9])(?=[A-Z])/).filter((part) => part !== '');
 		if(parts.length > 1){
 			terms.push(...parts);

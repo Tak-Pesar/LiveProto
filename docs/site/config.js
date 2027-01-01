@@ -16,7 +16,9 @@ export default {
 	defaultLanguage: 'en',
 	languages: {
 		en: { label: 'English',short: 'EN',dir: 'ltr' },
-		fa: { label: 'فارسی',short: 'FA',dir: 'rtl' }
+		fa: { label: 'فارسی',short: 'FA',dir: 'rtl' },
+		zh: { label: '简体中文',short: 'ZH',dir: 'ltr' },
+		ru: { label: 'Русский',short: 'RU',dir: 'ltr' }
 	},
 	community: {
 		chat: 'https://t.me/LiveProtoChat',
@@ -42,7 +44,7 @@ export default {
 	tabs: [
 		{ key: 'docs',page: 'overview',match: ['overview','examples','vs','testservers','tgcrypto','phptgcalls'] },
 		{ key: 'start',page: 'quickstart',match: ['quickstart','installation','docker','configuration','connection','database','authorization','invoking','running'] },
-		{ key: 'guides',page: 'objects',match: ['objects','concurrency'] },
+		{ key: 'guides',page: 'objects',match: ['objects','concurrency','troubleshooting','glossary','architecture','development'] },
 		{ key: 'api',page: 'methods',match: ['methods','bound','enums','handlers','errors','client'] },
 		{ key: 'changelog',page: 'changelog',match: ['changelog'] }
 	],
@@ -62,6 +64,10 @@ export default {
 		running: 'square-terminal',
 		objects: 'boxes',
 		concurrency: 'workflow',
+		troubleshooting: 'life-buoy',
+		glossary: 'book-a',
+		architecture: 'blocks',
+		development: 'git-branch',
 		methods: 'braces',
 		bound: 'link',
 		enums: 'list-tree',

@@ -20,10 +20,10 @@ const base = (process.env.BASE_PATH || '/').replace(/\/?$/,'/');
 const languages = Object.keys(config.languages);
 const styles = ['tokens.css','base.css','layout.css','prose.css','search.css','home.css','interact.css'];
 const fonts = [
-	{ module: '@fontsource-variable/inter',sheet: 'wght.css',files: ['inter-latin-wght-normal.woff2','inter-latin-ext-wght-normal.woff2'] },
-	{ module: '@fontsource-variable/inter',sheet: 'wght-italic.css',files: ['inter-latin-wght-italic.woff2'] },
+	{ module: '@fontsource-variable/inter',sheet: 'wght.css',files: ['inter-latin-wght-normal.woff2','inter-latin-ext-wght-normal.woff2','inter-cyrillic-wght-normal.woff2','inter-cyrillic-ext-wght-normal.woff2'] },
+	{ module: '@fontsource-variable/inter',sheet: 'wght-italic.css',files: ['inter-latin-wght-italic.woff2','inter-cyrillic-wght-italic.woff2'] },
 	{ module: '@fontsource-variable/vazirmatn',sheet: 'wght.css',files: ['vazirmatn-arabic-wght-normal.woff2'] },
-	{ module: '@fontsource-variable/jetbrains-mono',sheet: 'wght.css',files: ['jetbrains-mono-latin-wght-normal.woff2','jetbrains-mono-latin-ext-wght-normal.woff2'] }
+	{ module: '@fontsource-variable/jetbrains-mono',sheet: 'wght.css',files: ['jetbrains-mono-latin-wght-normal.woff2','jetbrains-mono-latin-ext-wght-normal.woff2','jetbrains-mono-cyrillic-wght-normal.woff2'] }
 ];
 
 let version = null;

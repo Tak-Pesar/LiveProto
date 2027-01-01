@@ -23,6 +23,8 @@
 
   - [آبجکت های TL](en/objects.md)
   - [همزمانی](en/concurrency.md)
+  - [عیب یابی](en/troubleshooting.md)
+  - [واژه نامه](en/glossary.md)
 
 - مرجع API
 
@@ -46,5 +48,10 @@
 
   - [تگ کریپتو](en/tgcrypto.md)
   - [پی اچ پی تگ کالز](en/phptgcalls.md)
+
+- مشارکت
+
+  - [معماری](en/architecture.md)
+  - [توسعه](en/development.md)
 
 - [تغییرات](changelog)
