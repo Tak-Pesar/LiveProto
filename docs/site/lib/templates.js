@@ -5,6 +5,11 @@ import { route,home } from './content.js';
 
 const e = escape;
 
+function isolate(ctx,text){
+	const found = direction(text,ctx.dir);
+	return found === null || found === ctx.dir ? e(text) : '<span dir="' + found + '">' + e(text) + '</span>';
+}
+
 export function logo(ctx,size = 30){
 	return '<img class="brand-mark" src="' + ctx.base + '_images/brand/logo-1-sprout-plane.svg" width="' + size + '" height="' + size + '" alt="">';
 }
@@ -105,20 +110,21 @@ function tree(ctx,nodes,depth){
 		const label = node.label || (node.slug === config.index ? ctx.t.doc.overview : ctx.titles.get(node.slug)) || node.slug;
 		const active = ctx.kind === 'doc' && node.slug !== null && node.slug === ctx.page.slug;
 		const glyph = node.external ? 'external-link' : (config.icons[node.slug] || 'file-text');
-		const text = '<span class="item-label" dir="auto">' + e(label) + '</span>';
+		const text = '<span class="item-label">' + isolate(ctx,label) + '</span>';
+		const heading = '<span class="group-label">' + isolate(ctx,label) + '</span>';
 		if(node.children.length === 0){
 			if(node.href === null){
 				return '';
 			}
 			return '<li><a class="item' + (active ? ' is-active' : '') + (node.external ? ' is-external' : '') + '" href="' + e(node.href) + '"' + (active ? ' aria-current="page"' : '') + (node.external ? ' target="_blank" rel="noopener"' : '') + '>' + icon(node.external ? 'file-text' : glyph,'item-icon') + text + (node.external ? icon('external-link','item-external') : '') + '</a></li>';
 		}
-		const open = '<button class="group-toggle" type="button" aria-expanded="true" aria-controls="' + node.id + '" data-group="' + e(node.slug || label) + '">' + (node.href !== null ? '' : '<span class="group-label" dir="auto">' + e(label) + '</span>') + icon('chevron-down','chevron') + '</button>';
+		const open = '<button class="group-toggle" type="button" aria-expanded="true" aria-controls="' + node.id + '" data-group="' + e(node.slug || label) + '">' + (node.href !== null ? '' : heading) + icon('chevron-down','chevron') + '</button>';
 		const link = node.href !== null ? '<a class="item' + (active ? ' is-active' : '') + '" href="' + e(node.href) + '"' + (active ? ' aria-current="page"' : '') + '>' + icon(glyph,'item-icon') + text + '</a>' : '';
 		const body = '<div class="group-body" id="' + node.id + '"><ul>' + tree(ctx,node.children,depth + 1) + '</ul></div>';
 		if(depth === 0){
 			return '<li class="group">' + (link === '' ? open : '<div class="group-head">' + link + open + '</div>') + body + '</li>';
 		}
-		return '<li class="branch"><div class="group-head">' + (link === '' ? '<span class="item item-static">' + icon('list-tree','item-icon') + text + '</span>' : link) + open.replace('<span class="group-label" dir="auto">' + e(label) + '</span>','') + '</div>' + body + '</li>';
+		return '<li class="branch"><div class="group-head">' + (link === '' ? '<span class="item item-static">' + icon('list-tree','item-icon') + text + '</span>' : link) + open.replace(heading,'') + '</div>' + body + '</li>';
 	}).join('');
 }
 
@@ -220,7 +226,7 @@ function contents(ctx){
 	if(visible.length < 2){
 		return '';
 	}
-	return '<ul>' + visible.map((heading) => '<li class="toc-level-' + (levels.indexOf(heading.level) + 1) + '"><a href="#' + e(heading.id) + '" dir="auto">' + e(heading.text) + '</a></li>').join('') + '</ul>';
+	return '<ul>' + visible.map((heading) => '<li class="toc-level-' + (levels.indexOf(heading.level) + 1) + '"><a href="#' + e(heading.id) + '">' + isolate(ctx,heading.text) + '</a></li>').join('') + '</ul>';
 }
 
 export function doc(ctx){
@@ -232,9 +238,9 @@ export function doc(ctx){
 		crumbs.push({ label: page.group.label,href: null });
 	}
 	crumbs.push({ label: page.label,href: null,current: true });
-	const breadcrumbs = '<nav class="breadcrumbs" aria-label="' + e(t.nav.breadcrumbs) + '"><ol>' + crumbs.map((crumb,index) => '<li>' + (index > 0 ? icon('chevron-right','flip') : '') + (crumb.href !== null ? '<a href="' + crumb.href + '">' + e(crumb.label) + '</a>' : '<span' + (crumb.current ? ' aria-current="page"' : '') + ' dir="auto">' + e(crumb.label) + '</span>') + '</li>').join('') + '</ol></nav>';
+	const breadcrumbs = '<nav class="breadcrumbs" aria-label="' + e(t.nav.breadcrumbs) + '"><ol>' + crumbs.map((crumb,index) => '<li>' + (index > 0 ? icon('chevron-right','flip') : '') + (crumb.href !== null ? '<a href="' + crumb.href + '">' + e(crumb.label) + '</a>' : '<span' + (crumb.current ? ' aria-current="page"' : '') + '>' + isolate(ctx,crumb.label) + '</span>') + '</li>').join('') + '</ol></nav>';
 	const titleDirection = direction(page.title) || ctx.dir;
-	const pager = (entry,kind) => entry === null ? '<span></span>' : '<a class="pager pager-' + kind + '" href="' + entry.href + '" rel="' + (kind === 'previous' ? 'prev' : 'next') + '"><span class="pager-kind">' + (kind === 'previous' ? icon('arrow-left','flip') : '') + e(t.doc[kind]) + (kind === 'next' ? icon('arrow-right','flip') : '') + '</span><span class="pager-title" dir="auto">' + e(entry.label) + '</span></a>';
+	const pager = (entry,kind) => entry === null ? '<span></span>' : '<a class="pager pager-' + kind + '" href="' + entry.href + '" rel="' + (kind === 'previous' ? 'prev' : 'next') + '"><span class="pager-kind">' + (kind === 'previous' ? icon('arrow-left','flip') : '') + e(t.doc[kind]) + (kind === 'next' ? icon('arrow-right','flip') : '') + '</span><span class="pager-title">' + isolate(ctx,entry.label) + '</span></a>';
 	const community = [
 		'<div class="community-card">',
 		'<img src="' + ctx.base + '_images/brand/logo-2-leaf-bubble.svg" width="44" height="44" alt="" loading="lazy">',

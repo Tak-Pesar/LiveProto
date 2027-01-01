@@ -314,7 +314,6 @@
 	color: color-mix(in srgb, var(--blue) 55%, var(--text));
 	font-family: var(--font-mono);
 	font-size: .8em;
-	unicode-bidi: isolate;
 }
 
 .prose mark,
@@ -456,8 +455,13 @@ mark.hit {
 }
 
 [dir='rtl'] .prose summary::before,
-.prose[dir='rtl'] summary::before {
+.prose[dir='rtl'] summary::before,
+.prose summary[dir='rtl']::before {
 	transform: rotate(135deg);
+}
+
+.prose summary[dir='ltr']::before {
+	transform: rotate(-45deg);
 }
 
 .prose details[open] > summary::before {

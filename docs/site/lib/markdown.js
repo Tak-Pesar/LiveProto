@@ -79,10 +79,10 @@ export function direction(text,base = 'rtl'){
 	return total.latin > 0 ? 'ltr' : null;
 }
 
-export function detect(source){
+export function detect(source,share = 0.5){
 	const clean = String(source).replace(/```[\s\S]*?```/g,' ').replace(/`[^`\n]*`/g,' ').replace(/<[^>]+>/g,' ').replace(/\]\([^)]*\)/g,']');
 	const total = count(clean);
-	return total.arabic > 0 && total.arabic / (total.arabic + total.latin) > 0.5;
+	return total.arabic > 0 && total.arabic / (total.arabic + total.latin) > share;
 }
 
 export function frontmatter(source){
@@ -410,6 +410,11 @@ export function createRenderer(){
 				depth--;
 			} else if(depth === 0 && (token.type === 'paragraph_open' || token.type === 'heading_open') && tokens[i + 1] && tokens[i + 1].type === 'inline'){
 				mark(token,prose(tokens[i + 1]));
+			} else if(token.type === 'html_block'){
+				token.content = token.content.replace(/<summary(\s[^>]*)?>([\s\S]*?)<\/summary>/g,(all,attributes = '',text) => {
+					const found = direction(text.replace(/<[^>]+>/g,' '),base);
+					return found === null || found === base || /\sdir\s*=/.test(attributes) ? all : '<summary' + attributes + ' dir="' + found + '">' + text + '</summary>';
+				});
 			}
 		}
 	});
