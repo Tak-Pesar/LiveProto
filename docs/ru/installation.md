@@ -4,7 +4,7 @@
 
 ---
 
-## Требования :id=requirements
+## Требования
 
 | Требование | Примечание |
 |------------|------------|
@@ -22,7 +22,7 @@ php -v
 php -m
 ```
 
-?> Примечание: образ [Docker](ru/docker.md) и [установщик на Bash](ru/installation.md#bash-installer) уже включают всё перечисленное; ни для одной из [баз данных сессий](ru/database.md) не нужны расширения вроде `PDO`
+?> Примечание: образ [Docker](ru/docker.md) и [установщик на Bash](ru/installation.md#установщик-на-bash) уже включают всё перечисленное; ни для одной из [баз данных сессий](ru/database.md) не нужны расширения вроде `PDO`
 
 ---
 
@@ -92,7 +92,7 @@ require_once 'vendor/autoload.php';
 
 ---
 
-### Composer с нуля :id=composer-from-scratch
+### Composer с нуля
 
 `taknone/bootstrapper` — это плагин Composer, который при установке библиотеки компилирует TL-схему Telegram; в первый раз Composer спрашивает разрешение, а с приведённым ниже `allow-plugins` больше не спрашивает
 
@@ -120,7 +120,7 @@ composer update
 
 ---
 
-## На основе Docker :id=docker-based
+## На основе Docker
 
 Установите Docker и проверьте его командой `docker --version`
 
@@ -156,7 +156,7 @@ php examples/bot-example.php
 
 ---
 
-## Установщик на Bash :id=bash-installer
+## Установщик на Bash
 
 Он находит пакетный менеджер вашей системы (`apt`, `dnf`, `yum`, `pacman`, `apk` или `brew`), устанавливает PHP с необходимыми расширениями и Composer, а затем устанавливает библиотеку через Composer в папку `library` вашего домашнего каталога (`~/library`)
 
@@ -176,7 +176,7 @@ require_once getenv('HOME').'/library/vendor/autoload.php';
 
 ---
 
-## Плагины / Расширения :id=plugins-extensions
+## Плагины / Расширения
 
 Они необязательны, и каждый устанавливается отдельно
 

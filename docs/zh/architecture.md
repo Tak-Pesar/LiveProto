@@ -4,7 +4,7 @@
 
 ---
 
-## 包 :id=packages
+## 包
 
 > LiveProto 不是孤立的，你运行的代码由四个包组成，每个包都有自己的仓库
 
@@ -21,7 +21,7 @@
 
 ---
 
-## 目录 :id=folders
+## 目录
 
 > 库的全部内容都在 `src` 目录中，每个目录的命名空间是 `Tak\Liveproto\<Folder>`
 
@@ -42,11 +42,11 @@
 | `src/Attributes` | `Type` 验证器 |
 
 - `src/loader.php` 由 Composer 加载，它检查 PHP 版本和扩展，并定义别名 `Tak\Liveproto\API`（`Network\Client`）、`Tak\Liveproto\Handler`（`Filters\Filter`）和 `Tak\Liveproto\Errors`（`Errors\RpcError`）
-- `src/login.php` 是[浏览器](zh/running.md#in-the-browser)中的登录页面，只有被 `$client->start()` include 时才能工作
+- `src/login.php` 是[浏览器](zh/running.md#在浏览器中)中的登录页面，只有被 `$client->start()` include 时才能工作
 
 ---
 
-## 客户端 :id=client
+## 客户端
 
 > `Tak\Liveproto\Network\Client` 是你唯一需要创建的类，它继承自 `Tak\Liveproto\Tl\Caller`，下面是它在构造函数中创建的对象
 
@@ -72,7 +72,7 @@
 
 ---
 
-## 请求 :id=request
+## 请求
 
 > 这是 `$client->messages->sendMessage(...)` 这样的调用从你的代码到 Telegram 再返回的路径
 
@@ -87,7 +87,7 @@ flowchart LR
 | 步骤 | 位置 | 发生了什么 |
 |------------|------------|------------|
 | 1 | `Tl\Caller` | `messages` 不是真实的属性，`__get` 返回一个记住了命名空间的 `Properties` 对象 |
-| 2 | `Properties::__call` | 用 `Schema::method` 在 schema 中查找这个名称，并从参数中取出库的[附加参数](zh/invoking.md#additional-parameters) |
+| 2 | `Properties::__call` | 用 `Schema::method` 在 schema 中查找这个名称，并从参数中取出库的[附加参数](zh/invoking.md#附加参数) |
 | 3 | `Properties::__call` | 如果你要求了，请求会被包装进 `invokeWithTakeout`、`invokeWithoutUpdates`、`invokeAfterMsg` 或 `invokeWithBusinessConnection` |
 | 4 | `Tl\MTRequest` | 请求得到它的二进制形式，以及一个用于接收应答的 future |
 | 5 | `Network\Sender` | 请求得到 message id 和 sequence number，用授权密钥加密后进入队列，然后写入传输层 |
@@ -103,7 +103,7 @@ flowchart LR
 
 ---
 
-## 更新 :id=update
+## 更新
 
 > Telegram 在同一个连接上发送更新，下面是其中一个更新到达你的处理器的过程
 
@@ -120,18 +120,18 @@ flowchart LR
 | 1 | `Network\Sender` | 不是某个请求应答的消息会交给 `Updates::processUpdate` |
 | 2 | `Handlers\Updates` | 打开更新容器（`updates`、`updatesCombined`、`updateShort` ...），并保存用户和聊天的 access hash |
 | 3 | `Updates::applyUpdate` | 把 `seq`、`qts` 和 `pts` 与已保存的状态比较，重复的更新被跳过，缺失的更新会触发用 `updates.getDifference` 或 `updates.getChannelDifference` 进行的恢复 |
-| 4 | `Updates::broadcastUpdate` | 对每个处理器，先检查其参数的[接口](zh/handlers.md#update-filter-interfaces)，再检查它的[注解](zh/handlers.md#update-filter-attributes) |
+| 4 | `Updates::broadcastUpdate` | 对每个处理器，先检查其参数的[接口](zh/handlers.md#更新过滤器接口)，再检查它的[注解](zh/handlers.md#更新过滤器-attribute) |
 | 5 | `Filters\Events` | `NewMessage` 这样的事件把更新复制到一个 `Handlers\Events` 对象中，并为它添加[绑定方法](zh/bound.md) |
-| 6 | `Filters\Middleware` | 处理器的[中间件](zh/handlers.md#middlewares)可以修改参数或阻止调用 |
+| 6 | `Filters\Middleware` | 处理器的[中间件](zh/handlers.md#中间件)可以修改参数或阻止调用 |
 | 7 | 你的处理器 | 通过 `async` 调用，所以慢的处理器不会阻塞下一个更新 |
 
 - 每个处理器都会得到自己的一份更新副本
 - 处理器内部的异常会被捕获并用 `error_log` 写出，客户端继续运行
-- [日志](zh/running.md#logs)中的 `Update Accepted`、`Update Skipped` 和 `Update Missed` 这几行来自第 `3` 步
+- [日志](zh/running.md#日志)中的 `Update Accepted`、`Update Skipped` 和 `Update Missed` 这几行来自第 `3` 步
 
 ---
 
-## 会话 :id=session
+## 会话
 
 > `Database\Session` 拥有所有必须在重启后保留的内容：授权密钥、数据中心、更新的状态和缓存的 Peer
 

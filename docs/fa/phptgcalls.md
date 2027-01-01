@@ -4,7 +4,7 @@
 
 ---
 
-## چطور کار می‌کند :id=how-it-works
+## چطور کار می‌کند
 
 هر تماس تلگرام دو بخش دارد، signaling که از طریق MTProto انجام می‌شود و مدیا که از طریق WebRTC می‌رود، هر کتابخانه یکی از آن‌ها را انجام می‌دهد
 
@@ -44,7 +44,7 @@ sequenceDiagram
 
 ---
 
-## پیش‌نیازها :id=requirements
+## پیش‌نیازها
 
 - `Linux` (`x86_64` یا `arm64`) یا `macOS` (`arm64` یا `x86_64`)
 - PHP نسخه‌ی `8.4` یا جدیدتر همراه با فایل‌های توسعه‌ی آن، دستور `php-config` باید کار کند
@@ -57,7 +57,7 @@ sequenceDiagram
 
 ---
 
-## نصب :id=installation
+## نصب
 
 ### Composer
 
@@ -90,7 +90,7 @@ sudo bash install.sh
 
 !> کتابخانه‌ی PHP و اکستنشن native با هم منتشر می‌شوند، هر بار که پکیج را به‌روز می‌کنید نصب‌کننده را دوباره اجرا کنید، در غیر این صورت `Driver` خطای `The phptgcalls extension is outdated , rebuild it with the installer` را پرتاب می‌کند
 
-### نسخه‌ی دیگری از NTgCalls :id=another-version-of-ntgcalls
+### نسخه‌ی دیگری از NTgCalls
 
 > برای ساخت با یک release دیگر `NTGCALLS_VERSION` را تنظیم کنید
 
@@ -102,7 +102,7 @@ sudo NTGCALLS_VERSION=v3.0.7 bash install.sh
 
 ?> نکته، کتابخانه فقط وقتی دانلود می‌شود که پوشه‌ی `ext/ntgcalls` آن را نداشته باشد، برای همین ابتدا پوشه حذف می‌شود
 
-### از روی سورس :id=from-source
+### از روی سورس
 
 > مخزن را clone کنید و وابستگی‌ها را نصب کنید، اینجا پکیج همان root package است پس Composer بعد از نصب، نصب‌کننده را اجرا می‌کند
 
@@ -113,7 +113,7 @@ cd phptgcalls
 composer install
 ```
 
-### فقط اکستنشن :id=extension-only
+### فقط اکستنشن
 
 > وقتی فقط به اکستنشن native نیاز دارید
 
@@ -124,7 +124,7 @@ cd phptgcalls/ext
 sudo bash install.sh
 ```
 
-### بررسی :id=checking
+### بررسی
 
 ```bash
 php -m | grep phptgcalls
@@ -152,7 +152,7 @@ string(4) "pong"
 
 ---
 
-## شروع سریع :id=quick-start
+## شروع سریع
 
 ```php
 <?php
@@ -207,7 +207,7 @@ Loop::run();
 - نوع: `Array | Null` <kbd>اختیاری</kbd>
 - پیش‌فرض: `Null`
 
-لیست [رویدادهایی](fa/phptgcalls.md#Events) که سمت native باید گزارش کند، با `Null` همه‌ی آن‌ها فعال هستند
+لیست [رویدادهایی](fa/phptgcalls.md#رویدادها) که سمت native باید گزارش کند، با `Null` همه‌ی آن‌ها فعال هستند
 
 ?> نکته، فقط رویدادهایی را فعال کنید که به آن‌ها گوش می‌دهید، رویداد `Frame` در یک تماس شلوغ سنگین است
 
@@ -217,7 +217,7 @@ Loop::run();
 
 ---
 
-## تماس‌های گروهی :id=group-calls
+## تماس‌های گروهی
 
 پیوستن به یک ویس‌چت همیشه همین مراحل است
 
@@ -276,7 +276,7 @@ function joinCall(Incoming & IsSuperGroup $update) : void {
 
 !> `create()` باید قبل از `set_stream()` و فقط یک بار برای هر `Driver` فراخوانی شود، ترتیب دیگر با `Connection with chat id "..." not found` شکست می‌خورد
 
-### تغییر استریم :id=changing-the-stream
+### تغییر استریم
 
 تا وقتی در تماس هستید هر زمان می‌توانید دوباره `set_stream()` را فراخوانی کنید، منبع‌های جدید جای قبلی‌ها را می‌گیرند
 
@@ -299,7 +299,7 @@ $audio = new TgCalls\AudioDescription(
 $tgcalls->set_stream(microphone : $audio,camera : $video);
 ```
 
-### کنترل استریم :id=controlling-the-stream
+### کنترل استریم
 
 ```php
 $tgcalls->pause();
@@ -336,7 +336,7 @@ $tgcalls->on(Event::Upgrade,function(object $event) use($client,$call) : void {
 });
 ```
 
-### خروج :id=leaving
+### خروج
 
 ```php
 unset($calls[$chat_id]);
@@ -355,7 +355,7 @@ if(is_null($call) === false){
 - `close()` گوش دادن به رویدادها را متوقف می‌کند و listener های شما را حذف می‌کند، بعد از آن دیگر نمی‌توان از `Driver` استفاده کرد
 - `phone.leaveGroupCall` شما را از لیست اعضا حذف می‌کند
 
-### اشتراک‌گذاری صفحه :id=screen-sharing
+### اشتراک‌گذاری صفحه
 
 presentation یک اتصال دوم در کنار اتصال اصلی است، پس بعد از `connect()` شروع می‌شود
 
@@ -387,7 +387,7 @@ $client->phone->leaveGroupCallPresentation(call : $call);
 
 !> فراخوانی `init_presentation()` قبل از اتصال اصلی با `Presentation connection requires RTC connection` شکست می‌خورد
 
-### پخش‌های زنده :id=live-streams
+### پخش‌های زنده
 
 پیوستن به یک پخش زنده (RTMP) با همان مراحل انجام می‌شود، تفاوت بعد از `connect()` است، اتصال WebRTC وجود ندارد و NTgCalls استریم را بخش به بخش درخواست می‌کند، بخش‌ها با MTProto دانلود می‌شوند
 
@@ -406,7 +406,7 @@ $params_json = $tgcalls->create();
 
 ---
 
-## منبع‌های مدیا :id=media-sources
+## منبع‌های مدیا
 
 چیزی که می‌فرستید با `TgCalls\AudioDescription` و `TgCalls\VideoDescription` توصیف می‌شود و به `set_stream()` داده می‌شود
 
@@ -456,7 +456,7 @@ ffmpeg -i input.mp4 -f rawvideo -r 30 -pix_fmt yuv420p -vf scale=1280:720 video.
 
 !> روی سروری که سیستم صدا ندارد `tgcalls_get_media_devices()` خطای `Cannot connect to pulseaudio` را پرتاب می‌کند، منبع‌های `FILE`, `SHELL` و `EXTERNAL` به هیچ دستگاهی نیاز ندارند
 
-### ارسال فریم‌ها توسط خودتان :id=sending-frames-yourself
+### ارسال فریم‌ها توسط خودتان
 
 ```php
 $audio = new TgCalls\AudioDescription(
@@ -474,7 +474,7 @@ $tgcalls->send_external_frame(TgCalls\StreamDevice::MICROPHONE,$frame,new TgCall
 
 > یک فریم صدا `10` میلی‌ثانیه است، با `48000` هرتز، `2` کانال و `2` بایت برای هر sample برابر `1920` بایت می‌شود
 
-### دریافت فریم‌ها :id=receiving-frames
+### دریافت فریم‌ها
 
 ```php
 use Tak\Tgcalls\Event;
@@ -496,13 +496,13 @@ $tgcalls->set_stream(stream_mode : TgCalls\StreamMode::PLAYBACK,microphone : $au
 
 ---
 
-## تماس‌های خصوصی :id=private-calls
+## تماس‌های خصوصی
 
 تماس خصوصی به تبادل کلید و رد و بدل کردن داده‌ی signaling بین دو طرف نیاز دارد، `createUpdateHandler()` یک هندلر آپدیت به کلاینت شما اضافه می‌کند که هر دو را انجام می‌دهد
 
 !> برای تماس خصوصی `chat_id` مربوط به `Driver` همان شناسه‌ی کاربر است و `create()` با `p2p : true` فراخوانی می‌شود
 
-### تماس گرفتن با یک کاربر :id=calling-a-user
+### تماس گرفتن با یک کاربر
 
 ```php
 use Tak\Liveproto\Filters\Filter;
@@ -551,7 +551,7 @@ function requestCall(Incoming & IsPrivate $update) : void {
 }
 ```
 
-### پاسخ دادن به یک تماس :id=answering-a-call
+### پاسخ دادن به یک تماس
 
 ```php
 use Tak\Liveproto\Filters\Filter;
@@ -596,7 +596,7 @@ function phoneCalls(object $update) : void {
 
 ?> نکته، هندلر بعد از رسیدن آپدیت `phoneCallRequested` ساخته می‌شود، پس این اولین آپدیت به شکل دستی با `handlePhoneCall()` به آن داده می‌شود، بعدی‌ها خودشان به آن می‌رسند
 
-### هندلر چه کاری انجام می‌دهد :id=what-the-handler-does
+### هندلر چه کاری انجام می‌دهد
 
 | آپدیت یا رویداد | کاری که انجام می‌شود |
 |------------|------------|
@@ -620,7 +620,7 @@ $client->phone->discardCall(peer : $handler->calls[$chat_id],duration : 0,reason
 $handler->stop();
 ```
 
-### ایموجی‌های کلید :id=emojis-of-the-key
+### ایموجی‌های کلید
 
 ```php
 use Tak\Tgcalls\Event;
@@ -636,7 +636,7 @@ var_dump($tgcalls->emojis_fingerprint());
 
 ---
 
-## رویدادها :id=events
+## رویدادها
 
 ```php
 use Tak\Tgcalls\Driver;
@@ -679,7 +679,7 @@ $tgcalls->on(Event::Stream,function(object $event) use($tgcalls) : void {
 
 ---
 
-## متودها :id=methods
+## متودها
 
 `Driver` هر متودی را که خودش ندارد به `TgcallsClient` سمت native می‌فرستد، پس همه‌ی این‌ها روی همان آبجکت فراخوانی می‌شوند
 
@@ -694,7 +694,7 @@ $tgcalls->on(Event::Stream,function(object $event) use($tgcalls) : void {
   - <kbd>string $params_json</kbd> , مقدار `data` از `params` مربوط به `updateGroupCallConnection`
   - <kbd>bool $presentation = false</kbd> , اینکه اتصال مربوط به presentation است یا نه
 
-- `set_stream` => <kbd>bool</kbd> : [منبع‌های](fa/phptgcalls.md#Media-sources) تماس را تنظیم می‌کند
+- `set_stream` => <kbd>bool</kbd> : [منبع‌های](fa/phptgcalls.md#منبعهای-مدیا) تماس را تنظیم می‌کند
 
 - `get_dh_config` => <kbd>TgCalls\DhConfig</kbd> : `messages.getDhConfig` را می‌گیرد و آن را wrap می‌کند
 
@@ -735,7 +735,7 @@ $tgcalls->on(Event::Stream,function(object $event) use($tgcalls) : void {
 
 - `emojis_fingerprint` => <kbd>string</kbd> : ایموجی‌های کلید یک تماس خصوصی
 
-### سطح پایین‌تر :id=lower-level
+### سطح پایین‌تر
 
 > هندلر آپدیت از این‌ها استفاده می‌کند، فقط وقتی به آن‌ها نیاز دارید که روند کار را خودتان بنویسید
 
@@ -758,7 +758,7 @@ $tgcalls->on(Event::Stream,function(object $event) use($tgcalls) : void {
 
 ?> نکته، `Tak\Tgcalls\parse_connections()` مقدار `connections` یک `phoneCall` را به آرایه‌ای از `TgCalls\RtcServer` تبدیل می‌کند که `connect_peer()` به آن نیاز دارد
 
-### توابع :id=functions
+### توابع
 
 | تابع | مقدار برگشتی | توضیح |
 |------------|------------|------------|
@@ -773,7 +773,7 @@ $tgcalls->on(Event::Stream,function(object $event) use($tgcalls) : void {
 
 ---
 
-## Enum ها :id=enumerations
+## Enum ها
 
 همه‌ی آن‌ها در namespace با نام `TgCalls` هستند
 
@@ -795,7 +795,7 @@ $tgcalls->on(Event::Stream,function(object $event) use($tgcalls) : void {
 
 ---
 
-## لاگ‌ها :id=logs
+## لاگ‌ها
 
 سمت native به شکل پیش‌فرض ساکت است، برای دیدن لاگ‌های آن روی `stderr` یک mask از `TgCalls\LogLevel` بدهید
 
@@ -814,7 +814,7 @@ tgcalls_set_log_level(0);
 
 ---
 
-## خطاها :id=errors
+## خطاها
 
 هر شکست سمت native به شکل یک `Exception` پرتاب می‌شود، پیام آن دلیل خطاست و کد آن یکی از مقادیر `TgCalls\ErrorCode` است
 
@@ -864,13 +864,13 @@ try {
 
 ---
 
-## مشکلات :id=problems
+## مشکلات
 
 | پیام | دلیل | چه باید کرد |
 |------------|------------|------------|
 | `Could not determine PHP extension directory via php-config` | فایل‌های توسعه‌ی PHP وجود ندارند | `php-dev` یا `php-devel` را نصب کنید |
 | `Download failed ! HTTP Status : 404` | NTgCalls برای پلتفرم شما release ای با این نسخه ندارد | `NTGCALLS_VERSION` را بررسی کنید |
-| `Unsupported target architecture` | NTgCalls برای پلتفرم شما کتابخانه‌ی از پیش ساخته‌شده ندارد | از یکی از پلتفرم‌های بخش [پیش‌نیازها](fa/phptgcalls.md#Requirements) استفاده کنید |
+| `Unsupported target architecture` | NTgCalls برای پلتفرم شما کتابخانه‌ی از پیش ساخته‌شده ندارد | از یکی از پلتفرم‌های بخش [پیش‌نیازها](fa/phptgcalls.md#پیشنیازها) استفاده کنید |
 | `libntgcalls.so: cannot open shared object file` | کتابخانه کنار `phptgcalls.so` نیست | آن را در پوشه‌ای که `php-config --extension-dir` نشان می‌دهد کپی کنید |
 | `extension is not loaded. Check your configuration` | خط به `php.ini` یک PHP دیگر اضافه شده است | `php --ini` را با PHP ای که اسکریپت‌های شما را اجرا می‌کند مقایسه کنید |
 | `Cannot connect to pulseaudio` | سرور سیستم صدا ندارد | از دستگاه‌ها استفاده نکنید، از `FILE`, `SHELL` یا `EXTERNAL` استفاده کنید |
@@ -879,7 +879,7 @@ try {
 
 ---
 
-## مثال‌ها :id=examples
+## مثال‌ها
 
 - [groupCalls.php](https://github.com/TakNone/phptgcalls/blob/main/example/groupCalls.php)، یک ربات با `/join`, `/play`, `/state`, `/pause`, `/resume`, `/mute`, `/unmute` و `/leave`
 - [peerCall.php](https://github.com/TakNone/phptgcalls/blob/main/example/peerCall.php)، رباتی که با `/call` با شما تماس می‌گیرد و وقتی با آن تماس بگیرید پاسخ می‌دهد

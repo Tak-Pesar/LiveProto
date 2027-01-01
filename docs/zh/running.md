@@ -4,7 +4,7 @@
 
 ---
 
-## 在终端中 :id=in-the-terminal
+## 在终端中
 
 这是推荐的方式，脚本会一直运行，直到你停止它
 
@@ -43,14 +43,14 @@ WantedBy=multi-user.target
 
 ---
 
-## 在浏览器中 :id=in-the-browser
+## 在浏览器中
 
 当脚本通过 Web 服务器打开时，`$client->start()` 会显示一个登录页面，代替终端中的提问
 
 - 打开脚本的地址，输入手机号或机器人 token，然后输入验证码和密码
 - 登录完成后，响应会发送给浏览器，脚本则在后台继续运行以接收更新
 - 它能存活多久取决于你的服务器，请在脚本顶部加上 `set_time_limit(0);`，并确保服务器不会终止长时间运行的请求
-- 再次打开该地址不会启动第二个副本，请阅读 [热重载](zh/running.md#hot-reload)
+- 再次打开该地址不会启动第二个副本，请阅读 [热重载](zh/running.md#热重载)
 
 !> 在会话尚未登录时，任何知道脚本地址的人都可以打开登录页面，因此请在上传后立即登录，并确保会话文件无法通过 Web 访问
 
@@ -58,7 +58,7 @@ WantedBy=multi-user.target
 
 ---
 
-## 热重载 :id=hot-reload
+## 热重载
 
 > 库会确保同一时间只有一个进程使用某个会话，因为两个进程使用同一个会话会互相破坏，这正是 [Hot Reload](zh/configuration.md#hot-reload) 设置所控制的行为
 
@@ -74,7 +74,7 @@ WantedBy=multi-user.target
 
 ---
 
-## 信号 :id=signals
+## 信号
 
 > 在安装了 `pcntl` 扩展并启用热重载的情况下，客户端会响应系统信号
 
@@ -91,7 +91,7 @@ kill -HUP 12345
 
 ---
 
-## 在代码中停止 :id=stopping-from-the-code
+## 在代码中停止
 
 ```php
 #[Filter(new NewMessage(new Command('shutdown'),new Chats(7605884183)))]
@@ -106,7 +106,7 @@ function shutdown(Incoming $update) : void {
 
 ---
 
-## 日志 :id=logs
+## 日志
 
 > 库会把它所做的事情写入日志文件，并打印到终端
 
@@ -128,7 +128,7 @@ $settings->setPathLog('./logs/client.log');
 
 ---
 
-## 内存 :id=memory
+## 内存
 
 > 运行数周的客户端不应持续增长，库在运行时会自行释放内存，你也可以通过以下环境变量进行调整
 
@@ -148,7 +148,7 @@ putenv('GC_INTERVAL=30');
 
 ---
 
-## 更新 :id=updating
+## 更新
 
 ```bash
 composer update taknone/liveproto

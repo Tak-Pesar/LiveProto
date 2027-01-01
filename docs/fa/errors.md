@@ -4,7 +4,7 @@
 
 ---
 
-## مدیریت خطاها :id=handling-errors
+## مدیریت خطاها
 
 وقتی تلگرام به یک درخواست با خطا پاسخ می‌دهد، یک `Tak\Liveproto\Errors\RpcError` پرتاب می‌شود و می‌توانید آن را catch کنید
 
@@ -46,7 +46,7 @@ try {
 - flood wait ای که کوتاه‌تر از [Flood Sleep Threshold](fa/configuration.md#flood-sleep-threshold) باشد هیچ‌وقت پرتاب نمی‌شود، کتابخانه صبر می‌کند و درخواست را دوباره می‌فرستد
 - خطاهای migrate (`303`) هنگام ورود را هم خود کتابخانه مدیریت می‌کند
 - `Tak\Liveproto\Errors` نام کوتاه‌تر همین کلاس است
-- خطاهای شبکه `RpcError` نیستند، بلکه `NetworkError` یا `TransportError` هستند، صفحه‌ی [اتصال](fa/connection.md#errors) را بخوانید
+- خطاهای شبکه `RpcError` نیستند، بلکه `NetworkError` یا `TransportError` هستند، صفحه‌ی [اتصال](fa/connection.md#خطاها) را بخوانید
 
 ---
 
@@ -4248,7 +4248,7 @@ try {
 
   - [messages.translateText](https://core.telegram.org/method/messages.translateText)
 
-# خطاهای rpc را چطور مدیریت کنیم ؟ :id=how-do-we-handle-rpc-errors
+# خطاهای rpc را چطور مدیریت کنیم ؟
 
 ?> نکته، فقط کافی است از کلاس `\Tak\Liveproto\Errors\RpcError` استفاده کنید که از Exception ارث‌بری می‌کند
 

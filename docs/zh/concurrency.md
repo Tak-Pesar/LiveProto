@@ -4,7 +4,7 @@
 
 ---
 
-## 工作原理 :id=how-it-works
+## 工作原理
 
 - 库运行在 [Asyncio](https://github.com/TakNone/Asyncio) 的事件循环之上，基于 Fiber（Revolt）或协程（Swoole）
 - 当 `$client->get_me()` 这样的代码行在等待响应时，事件循环会去运行其他任务：更新、ping 以及其他处理器
@@ -13,7 +13,7 @@
 
 ---
 
-## 非阻塞地等待 :id=waiting-without-blocking
+## 非阻塞地等待
 
 !> 绝不要在代码中使用 `sleep`、`usleep` 或任何阻塞函数，它会让整个客户端停下来，包括更新和 ping
 
@@ -33,7 +33,7 @@ function reminder(Incoming & IsPrivate $update) : void {
 
 ---
 
-## 同时运行多个任务 :id=running-things-at-the-same-time
+## 同时运行多个任务
 
 > `async` 在后台启动一个函数并返回一个 future，`await` 等待结果
 
@@ -56,7 +56,7 @@ var_dump($results['@LiveProto']->about);
 - 三个请求会一起发出，总耗时等于最慢的那个请求的耗时
 - 数组的键会保留在结果中
 - 其中某个函数的错误会由 `await` 抛出
-- 对于参数不同的同一个方法，还有更简短的写法，即[调用](zh/invoking.md#multiple-requests)中的 `Multiple` 后缀
+- 对于参数不同的同一个方法，还有更简短的写法，即[调用](zh/invoking.md#多个请求)中的 `Multiple` 后缀
 
 ```php
 $future = async(fn() : object => $client->help->getConfig());
@@ -66,7 +66,7 @@ $config = $future->await();
 
 ---
 
-## 后台任务 :id=background-tasks
+## 后台任务
 
 > 以非阻塞方式启动客户端，添加你自己的任务，然后自行运行事件循环
 
@@ -94,7 +94,7 @@ Loop::run();
 
 ---
 
-## 多个账号 :id=multiple-accounts
+## 多个账号
 
 > 每个账号是一个拥有自己会话名称的客户端，以非阻塞方式启动所有客户端，然后只运行一次事件循环
 
@@ -126,7 +126,7 @@ Loop::run();
 
 ---
 
-## 事件循环的驱动 :id=the-driver-of-the-event-loop
+## 事件循环的驱动
 
 | 驱动 | 何时使用 |
 |------------|------------|

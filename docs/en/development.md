@@ -256,10 +256,14 @@ npm run build
 - A page that does not exist in a language is shown in English with a notice
 - The English page is the source , change it first and then the same place of the other languages
 - The languages are listed in `docs/site/config.js` and the texts of the interface of each one are in `docs/site/locales`
-- The code blocks , the links and the ids of the headings must stay the same in every language , a translated heading keeps the English id with `:id=` at its end
+- The code blocks and the links must stay the same in every language , only the anchor of a link to a translated heading changes
+- A translated heading has no `:id=` , the website makes its id from the text of the heading : in lowercase , without punctuation like `,` `.` `:` and `( )` , without the Persian half-space ( ZWNJ ) and with `-` in place of spaces , and the link uses that id
+- A heading that repeats on a page gets `-1` , `-2` and so on , `npm run build` warns when the anchor of a link to another page does not exist
 
 ```markdown
-## Установка :id=installation
+## Горячая перезагрузка
+
+[Горячая перезагрузка](ru/running.md#горячая-перезагрузка)
 ```
 
 !> The [Methods](en/methods.md) page of every language is generated , a change made by hand in `methods.md` is lost the next time it is generated , its generator is kept outside this repository

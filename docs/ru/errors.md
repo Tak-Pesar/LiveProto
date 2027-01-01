@@ -4,7 +4,7 @@
 
 ---
 
-## Обработка ошибок :id=handling-errors
+## Обработка ошибок
 
 Когда Telegram отвечает на запрос ошибкой, выбрасывается `Tak\Liveproto\Errors\RpcError`, и вы можете его перехватить
 
@@ -46,7 +46,7 @@ try {
 - Flood wait короче [Flood Sleep Threshold](ru/configuration.md#flood-sleep-threshold) никогда не выбрасывается, библиотека ждёт и отправляет запрос заново
 - Ошибки migrate (`303`) при входе библиотека тоже обрабатывает сама
 - `Tak\Liveproto\Errors` это более короткое имя того же класса
-- Сетевые ошибки не являются `RpcError`, это `NetworkError` или `TransportError`, читайте [Соединение](ru/connection.md#errors)
+- Сетевые ошибки не являются `RpcError`, это `NetworkError` или `TransportError`, читайте [Соединение](ru/connection.md#ошибки)
 
 ---
 
@@ -4248,7 +4248,7 @@ try {
 
   - [messages.translateText](https://core.telegram.org/method/messages.translateText)
 
-# Как мы обрабатываем ошибки rpc ? :id=how-do-we-handle-rpc-errors
+# Как мы обрабатываем ошибки rpc ?
 
 ?> Примечание: достаточно использовать класс `\Tak\Liveproto\Errors\RpcError`, который наследуется от Exception
 

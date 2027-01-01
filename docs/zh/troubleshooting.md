@@ -4,9 +4,9 @@
 
 ---
 
-## 先看这里 :id=first-look
+## 先看这里
 
-1. 阅读[日志](zh/running.md#logs)文件的最后几行，默认是 `./Liveproto.log`
+1. 阅读[日志](zh/running.md#日志)文件的最后几行，默认是 `./Liveproto.log`
 2. 确认日志没有被关闭，它遵循 PHP 的 `error_reporting`
 
 ```php
@@ -30,7 +30,7 @@ Client ( Info )                 [ 2026/01/01 12:00:00 ] : Connect to IP : 149.15
 
 ---
 
-## 加载库 :id=loading-the-library
+## 加载库
 
 > 这些由 `src/loader.php` 以 `LogicException` 抛出，发生在你的任何代码运行之前
 
@@ -42,11 +42,11 @@ Client ( Info )                 [ 2026/01/01 12:00:00 ] : Connect to IP : 149.15
   - 解决：安装 64-bit 的版本
 - `Extension gmp is not loaded`
   - 原因：缺少某个必需的扩展，名称会变化
-  - 解决：安装并启用它，用 `php -m` 检查，列表见[环境要求](zh/installation.md#requirements)
+  - 解决：安装并启用它，用 `php -m` 检查，列表见[环境要求](zh/installation.md#环境要求)
 
 ---
 
-## 创建客户端 :id=creating-the-client
+## 创建客户端
 
 - `ResourceName cannot be an empty string value`
   - 原因：会话名称是 `''`
@@ -61,7 +61,7 @@ Client ( Info )                 [ 2026/01/01 12:00:00 ] : Connect to IP : 149.15
   - 原因：会话名称不能作为该数据库中的表名
   - 解决：按消息中说明的规则命名，只有字母、数字和 `_` 在所有驱动中都可用
 - `Server parameter for mysql database is empty !`
-  - 原因：该驱动的某项[数据库设置](zh/configuration.md#database-settings)没有设置，`Username`、`Password`、`Database` 以及其他驱动也是同样的情况
+  - 原因：该驱动的某项[数据库设置](zh/configuration.md#数据库设置)没有设置，`Username`、`Password`、`Database` 以及其他驱动也是同样的情况
   - 解决：在设置中填写它
 - `In the Settings , a valid value for the API ID has not been set`
   - 原因：API ID 是零或负数
@@ -75,17 +75,17 @@ Client ( Info )                 [ 2026/01/01 12:00:00 ] : Connect to IP : 149.15
 
 ---
 
-## 连接 :id=connecting
+## 连接
 
 - `Connection closed by remote host ( EOF ) !`
   - 原因：服务器或代理关闭了连接
-  - 解决：客户端会自动[重连](zh/connection.md#reconnection)，如果发生在第一次连接时，请检查网络和代理，并阅读[被过滤的网络](zh/connection.md#filtered-networks)
+  - 解决：客户端会自动[重连](zh/connection.md#重连)，如果发生在第一次连接时，请检查网络和代理，并阅读[被过滤的网络](zh/connection.md#被过滤的网络)
 - `The server did not answer the handshake in time !`
   - 原因：生成授权密钥时没有收到应答
   - 解决：同上，也可以调大 `HANDSHAKE_TIMEOUT`
 - `The connection stalled in the middle of a packet !`
   - 原因：一个数据包没有及时完整到达
-  - 解决：阅读[停滞的连接](zh/connection.md#stalled-connections)
+  - 解决：阅读[停滞的连接](zh/connection.md#停滞的连接)
 - `The TLS handshake with the proxy failed !`
   - 原因：代理没有接受 TLS hello
   - 解决：检查代理的地址和 secret
@@ -106,11 +106,11 @@ Client ( Info )                 [ 2026/01/01 12:00:00 ] : Connect to IP : 149.15
   - 解决：修正设置
 
 - `Security` 类的错误，例如 `Nonce from server is not equal to nonce !` 或 `Received msg key does not match with expected one !`，表示某个应答没有通过 MTProto 的检查，在生成授权密钥期间该错误会被抛出，之后则写入日志并重新建立连接
-- `$client->connect()` 在尝试 `CONNECT_ATTEMPTS` 次之后抛出错误，各错误类的表格见[连接](zh/connection.md#errors)
+- `$client->connect()` 在尝试 `CONNECT_ATTEMPTS` 次之后抛出错误，各错误类的表格见[连接](zh/connection.md#错误)
 
 ---
 
-## 登录 :id=login
+## 登录
 
 - 脚本一直等待，什么也不显示
   - 原因：它在一个没人看得到的终端里询问手机号
@@ -126,17 +126,17 @@ Client ( Info )                 [ 2026/01/01 12:00:00 ] : Connect to IP : 149.15
   - 解决：在你的代码中完成登录，阅读[授权](zh/authorization.md)
 - `login.php must be included from Client::start()`
   - 原因：直接打开了 `src/login.php`
-  - 解决：打开你自己脚本的地址，阅读[在浏览器中](zh/running.md#in-the-browser)
+  - 解决：打开你自己脚本的地址，阅读[在浏览器中](zh/running.md#在浏览器中)
 - `One of the code / password / bot_token / web_token / email parameters must be entered in the sign_in method !`
   - 原因：调用 `sign_in` 时没有传参数
   - 解决：传入其中之一
 
 ---
 
-## 运行 :id=running
+## 运行
 
 - `The process was stopped`
-  - 原因：收到了停止信号，或者在开启 [Hot Reload](zh/running.md#hot-reload) 的情况下再次启动了同一个脚本
+  - 原因：收到了停止信号，或者在开启 [Hot Reload](zh/running.md#热重载) 的情况下再次启动了同一个脚本
   - 解决：如果是你自己操作的就不用管，否则找出是什么启动了第二个副本，例如 cron job 或浏览器的第二次请求
 - `⚠️ Previous process + one more process are in the execution queue...`
   - 原因：Hot Reload 已关闭，一个副本正在运行，另一个已经在等待
@@ -155,7 +155,7 @@ Client ( Info )                 [ 2026/01/01 12:00:00 ] : Connect to IP : 149.15
 
 ---
 
-## 请求 :id=requests
+## 请求
 
 - `You are not yet connected to send a request !`
   - 原因：在 `connect()` 或 `start()` 之前，或者客户端停止之后调用了方法
@@ -186,7 +186,7 @@ Client ( Info )                 [ 2026/01/01 12:00:00 ] : Connect to IP : 149.15
 
 ---
 
-## 更新 :id=updates
+## 更新
 
 - 处理器从未被调用
   - 原因：它的过滤器不匹配，或者类或函数是在 `start()` 之后声明的
@@ -206,7 +206,7 @@ Client ( Info )                 [ 2026/01/01 12:00:00 ] : Connect to IP : 149.15
 
 ---
 
-## 寻求帮助 :id=asking-for-help
+## 寻求帮助
 
 > 在[聊天群](https://t.me/LiveProtoChat)里提问时，请提供这些信息
 

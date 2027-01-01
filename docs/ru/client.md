@@ -16,7 +16,7 @@ $client = new Client('session','sqlite',$settings);
 
 ---
 
-## Методы :id=methods
+## Методы
 
 - `__construct` => <kbd>void</kbd> : Инициализирует клиент Telegram
 
@@ -75,7 +75,7 @@ $client = new Client('session','sqlite',$settings);
 
 - `registerFilteredClasses` => <kbd>void</kbd> : Создаёт объект каждого класса вашего скрипта с атрибутом `#[Filter]` и добавляет его как [обработчик](ru/handlers.md), `start` вызывает его сам
 
-- `addHandler` => <kbd>object</kbd> : Добавляет колбэк-обработчик обновлений, возвращаемый объект позволяет добавить [middleware](ru/handlers.md#inline-fluent-builder-functional-style)
+- `addHandler` => <kbd>object</kbd> : Добавляет колбэк-обработчик обновлений, возвращаемый объект позволяет добавить [middleware](ru/handlers.md#inline-fluent-builder-функциональный-стиль)
 
   - <kbd>object | callable $callback</kbd> , обработчик, который вызывается для входящих обновлений
   - <kbd>? string $unique = null</kbd> , необязательный ключ для идентификации этого обработчика
@@ -102,7 +102,7 @@ $client = new Client('session','sqlite',$settings);
 
 ---
 
-## Свойства :id=properties
+## Свойства
 
 | Свойство | Тип | Описание |
 |------------|------------|------------|

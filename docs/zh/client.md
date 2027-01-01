@@ -16,7 +16,7 @@ $client = new Client('session','sqlite',$settings);
 
 ---
 
-## 方法 :id=methods
+## 方法
 
 - `__construct` => <kbd>void</kbd> : 初始化 Telegram 客户端
 
@@ -75,7 +75,7 @@ $client = new Client('session','sqlite',$settings);
 
 - `registerFilteredClasses` => <kbd>void</kbd> : 为你脚本中所有带有 `#[Filter]` attribute 的类创建对象，并把它添加为[处理器](zh/handlers.md)，`start` 会自动调用它
 
-- `addHandler` => <kbd>object</kbd> : 添加一个更新处理器回调，通过返回的对象可以添加[中间件](zh/handlers.md#inline-fluent-builder-functional-style)
+- `addHandler` => <kbd>object</kbd> : 添加一个更新处理器回调，通过返回的对象可以添加[中间件](zh/handlers.md#inline-fluent-builder（函数式风格）)
 
   - <kbd>object | callable $callback</kbd> , 收到更新时要调用的处理器
   - <kbd>? string $unique = null</kbd> , 用于标识这个处理器的可选键
@@ -102,7 +102,7 @@ $client = new Client('session','sqlite',$settings);
 
 ---
 
-## 属性 :id=properties
+## 属性
 
 | 属性 | 类型 | 说明 |
 |------------|------------|------------|

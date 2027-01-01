@@ -7,7 +7,7 @@
 
 ---
 
-## 工作原理 :id=how-it-works
+## 工作原理
 
 处理器可以是一个函数、一个闭包或者类的一个 public 方法，有三样东西决定它是否会因某个更新而被调用
 
@@ -42,7 +42,7 @@ $client->start();
 
 ---
 
-## 自定义事件类型 :id=custom-event-types
+## 自定义事件类型
 
 它们的命名空间是 `Tak\Liveproto\Filters\Events\__X__`
 
@@ -100,7 +100,7 @@ $client->start();
 
 ---
 
-## 订阅更新 :id=subscribe-for-updates
+## 订阅更新
 
 这里有几种方式，下面逐一介绍
 
@@ -108,7 +108,7 @@ $client->start();
 
 ---
 
-### 函数 :id=function
+### 函数
 
 ```php
 use Tak\Liveproto\Filters\Filter;
@@ -135,7 +135,7 @@ $client->start(); // You must start the client to receive updates
 ```
 ---
 
-### 闭包 :id=closure
+### 闭包
 
 ```php
 use Tak\Liveproto\Filters\Events\CallbackQuery;
@@ -163,7 +163,7 @@ $client->start(); // You must start the client to receive updates
 ```
 ---
 
-### 类方法 :id=class-methods
+### 类方法
 
 ```php
 use Tak\Liveproto\Filters\Filter;
@@ -199,7 +199,7 @@ $client->start(); // You must start the client to receive updates
 
 ---
 
-#### 获取所有原始更新 :id=get-all-raw-updates
+#### 获取所有原始更新
 
 ```php
 use Tak\Liveproto\Filters\Filter;
@@ -238,7 +238,7 @@ $client->start(); // You must start the client to receive updates
 
 ---
 
-## 更新过滤器接口 :id=update-filter-interfaces
+## 更新过滤器接口
 
 它们的命名空间是 `Tak\Liveproto\Filters\Interfaces\__X__`
 
@@ -327,7 +327,7 @@ $client->start(); // You must start the client to receive updates
 
 ---
 
-### 接口的用法 :id=usage-of-interfaces
+### 接口的用法
 
 !> 其中一些示例并不现实，可能根本不会发生，它们纯粹是为了练习和学习
 
@@ -407,7 +407,7 @@ function onPrivateInlineKeyboard(Incoming & IsPrivate & HasReplyMarkup $update) 
 
 ---
 
-## 更新过滤器 Attribute :id=update-filter-attributes
+## 更新过滤器 Attribute
 
 它们的命名空间是 `Tak\Liveproto\Filters\Filter\__X__`
 
@@ -433,7 +433,7 @@ function ban(Incoming $update) : void {
 
 ---
 
-### Attribute 的用法 :id=usage-of-attributes
+### Attribute 的用法
 
 ```php
 use Tak\Liveproto\Filters\Filter;
@@ -563,7 +563,7 @@ function deleteMessages(object $update) : void {
 
 ---
 
-## 中间件 :id=middlewares
+## 中间件
 
 中间件让你可以在传入的更新到达最终处理器之前对其进行拦截、检查和过滤。它非常适合身份验证、速率限制、角色检查这类横切逻辑
 
@@ -575,7 +575,7 @@ function deleteMessages(object $update) : void {
 
 ---
 
-### 编写中间件 :id=writing-a-middleware
+### 编写中间件
 
 中间件类继承 `Tak\Liveproto\Filters\Middleware`，它是一个 attribute，并且有一个 `process` 方法
 
@@ -605,7 +605,7 @@ final class RoleMiddleware extends Middleware {
 
 ---
 
-### Stacked Attributes（声明式风格） :id=stacked-attributes-declarative-style
+### Stacked Attributes（声明式风格）
 
 ```php
 use Tak\Liveproto\Filters\Filter;
@@ -636,7 +636,7 @@ $client->start(); // You must start the client to receive updates
 
 ---
 
-### Inline Fluent Builder（函数式风格） :id=inline-fluent-builder-functional-style
+### Inline Fluent Builder（函数式风格）
 
 ```php
 $client->addHandler(function(object $update) : void {
@@ -656,7 +656,7 @@ $client->start(); // You must start the client to receive updates
 
 ---
 
-## 获取单个更新 :id=fetch-one-update
+## 获取单个更新
 
 假设你想等待一个更新，然后再继续你的工作，下面就是一种方式
 

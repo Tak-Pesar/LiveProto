@@ -7,7 +7,7 @@
 
 ---
 
-## چطور کار می‌کند :id=how-it-works
+## چطور کار می‌کند
 
 هندلر یک تابع، یک closure یا یک متود public از یک کلاس است، و سه چیز تعیین می‌کنند که برای یک آپدیت فراخوانی شود یا نه
 
@@ -42,7 +42,7 @@ $client->start();
 
 ---
 
-## انواع رویداد اختصاصی :id=custom-event-types
+## انواع رویداد اختصاصی
 
 namespace این‌ها `Tak\Liveproto\Filters\Events\__X__` است
 
@@ -100,7 +100,7 @@ callback query ورودی وقتی ارسال می‌شود که کاربر یک
 
 ---
 
-## دریافت آپدیت‌ها :id=subscribe-for-updates
+## دریافت آپدیت‌ها
 
 اینجا چند روش دارید که آن‌ها را به شما معرفی می‌کنم
 
@@ -108,7 +108,7 @@ callback query ورودی وقتی ارسال می‌شود که کاربر یک
 
 ---
 
-### تابع :id=function
+### تابع
 
 ```php
 use Tak\Liveproto\Filters\Filter;
@@ -163,7 +163,7 @@ $client->start(); // You must start the client to receive updates
 ```
 ---
 
-### متودهای کلاس :id=class-methods
+### متودهای کلاس
 
 ```php
 use Tak\Liveproto\Filters\Filter;
@@ -199,7 +199,7 @@ $client->start(); // You must start the client to receive updates
 
 ---
 
-#### گرفتن همه‌ی آپدیت‌های خام :id=get-all-raw-updates
+#### گرفتن همه‌ی آپدیت‌های خام
 
 ```php
 use Tak\Liveproto\Filters\Filter;
@@ -238,7 +238,7 @@ $client->start(); // You must start the client to receive updates
 
 ---
 
-## interface های فیلتر آپدیت :id=update-filter-interfaces
+## interface های فیلتر آپدیت
 
 namespace این‌ها `Tak\Liveproto\Filters\Interfaces\__X__` است
 
@@ -327,7 +327,7 @@ namespace این‌ها `Tak\Liveproto\Filters\Interfaces\__X__` است
 
 ---
 
-### استفاده از interface ها :id=usage-of-interfaces
+### استفاده از interface ها
 
 !> بعضی از این مثال‌ها غیرواقعی هستند و شاید اصلا اتفاق نیفتاده باشند، این‌ها فقط برای تمرین و یادگیری است
 
@@ -407,7 +407,7 @@ function onPrivateInlineKeyboard(Incoming & IsPrivate & HasReplyMarkup $update) 
 
 ---
 
-## attribute های فیلتر آپدیت :id=update-filter-attributes
+## attribute های فیلتر آپدیت
 
 namespace این‌ها `Tak\Liveproto\Filters\Filter\__X__` است
 
@@ -433,7 +433,7 @@ function ban(Incoming $update) : void {
 
 ---
 
-### استفاده از attribute ها :id=usage-of-attributes
+### استفاده از attribute ها
 
 ```php
 use Tak\Liveproto\Filters\Filter;
@@ -563,7 +563,7 @@ function deleteMessages(object $update) : void {
 
 ---
 
-## میدل‌ورها :id=middlewares
+## میدل‌ورها
 
 میدل‌ور به شما اجازه می‌دهد آپدیت‌های ورودی را قبل از رسیدن به هندلر نهایی رهگیری، بررسی و فیلتر کنید. برای منطق‌های مشترک مثل احراز هویت، محدودیت نرخ و بررسی نقش‌ها عالی است
 
@@ -575,7 +575,7 @@ function deleteMessages(object $update) : void {
 
 ---
 
-### نوشتن یک میدل‌ور :id=writing-a-middleware
+### نوشتن یک میدل‌ور
 
 کلاس میدل‌ور از `Tak\Liveproto\Filters\Middleware` ارث‌بری می‌کند، یک attribute است و یک متود `process` دارد
 
@@ -605,7 +605,7 @@ final class RoleMiddleware extends Middleware {
 
 ---
 
-### Stacked Attributes (سبک اعلانی) :id=stacked-attributes-declarative-style
+### Stacked Attributes (سبک اعلانی)
 
 ```php
 use Tak\Liveproto\Filters\Filter;
@@ -636,7 +636,7 @@ $client->start(); // You must start the client to receive updates
 
 ---
 
-### Inline Fluent Builder (سبک تابعی) :id=inline-fluent-builder-functional-style
+### Inline Fluent Builder (سبک تابعی)
 
 ```php
 $client->addHandler(function(object $update) : void {
@@ -656,7 +656,7 @@ $client->start(); // You must start the client to receive updates
 
 ---
 
-## گرفتن یک آپدیت :id=fetch-one-update
+## گرفتن یک آپدیت
 
 فرض کنید می‌خواهید منتظر یک آپدیت بمانید و بعد کارتان را انجام دهید، خب این هم یک راه
 

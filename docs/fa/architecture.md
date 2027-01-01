@@ -4,7 +4,7 @@
 
 ---
 
-## پکیج‌ها :id=packages
+## پکیج‌ها
 
 > LiveProto تنها نیست، کدی که اجرا می‌کنید از چهار پکیج ساخته شده و هر کدام مخزن خودش را دارد
 
@@ -16,12 +16,12 @@
 | `taknone/attributes` | `Tak\Attributes\AttributesEngine` و `Tak\Attributes\ValidatorInterface`، این‌ها اعتبارسنج‌هایی مثل `#[Type('Message')]` را روی آرگومان‌های متودها اجرا می‌کنند |
 
 - Bootstrapper از همان فضای نام `Tak\Liveproto\` استفاده می‌کند، پس کلاسی مثل `Tak\Liveproto\Tl\Schema` در پوشه‌ی `src` این مخزن نیست
-- اسکیما و [لایه](fa/objects.md#layer) در Bootstrapper تغییر می‌کنند، نه اینجا
+- اسکیما و [لایه](fa/objects.md#لایه) در Bootstrapper تغییر می‌کنند، نه اینجا
 - [phpseclib](https://github.com/phpseclib/phpseclib) تنها وابستگی دیگر Composer است و در `composer.json` الزامی شده
 
 ---
 
-## پوشه‌ها :id=folders
+## پوشه‌ها
 
 > همه‌چیزِ کتابخانه در پوشه‌ی `src` است و فضای نام هر پوشه `Tak\Liveproto\<Folder>` است
 
@@ -42,11 +42,11 @@
 | `src/Attributes` | اعتبارسنج `Type` |
 
 - `src/loader.php` را Composer بارگذاری می‌کند، نسخه‌ی PHP و اکستنشن‌ها را بررسی می‌کند و نام‌های مستعار `Tak\Liveproto\API` (`Network\Client`)، `Tak\Liveproto\Handler` (`Filters\Filter`) و `Tak\Liveproto\Errors` (`Errors\RpcError`) را تعریف می‌کند
-- `src/login.php` صفحه‌ی ورود در [مرورگر](fa/running.md#in-the-browser) است و فقط وقتی کار می‌کند که `$client->start()` آن را include کرده باشد
+- `src/login.php` صفحه‌ی ورود در [مرورگر](fa/running.md#در-مرورگر) است و فقط وقتی کار می‌کند که `$client->start()` آن را include کرده باشد
 
 ---
 
-## کلاینت :id=client
+## کلاینت
 
 > `Tak\Liveproto\Network\Client` تنها کلاسی است که شما می‌سازید، از `Tak\Liveproto\Tl\Caller` ارث می‌برد و این‌ها را در سازنده‌اش می‌سازد
 
@@ -72,7 +72,7 @@
 
 ---
 
-## درخواست :id=request
+## درخواست
 
 > این مسیر فراخوانی‌ای مثل `$client->messages->sendMessage(...)` است، از کد شما تا تلگرام و برگشت
 
@@ -87,7 +87,7 @@ flowchart LR
 | مرحله | کجا | چه اتفاقی می‌افتد |
 |------------|------------|------------|
 | 1 | `Tl\Caller` | `messages` یک پراپرتی واقعی نیست، `__get` یک آبجکت `Properties` برمی‌گرداند که فضای نام را به خاطر می‌سپارد |
-| 2 | `Properties::__call` | نام با `Schema::method` در اسکیما جست‌وجو می‌شود و [پارامترهای اضافی](fa/invoking.md#additional-parameters) کتابخانه از آرگومان‌ها جدا می‌شوند |
+| 2 | `Properties::__call` | نام با `Schema::method` در اسکیما جست‌وجو می‌شود و [پارامترهای اضافی](fa/invoking.md#پارامترهای-اضافه) کتابخانه از آرگومان‌ها جدا می‌شوند |
 | 3 | `Properties::__call` | اگر خواسته باشید درخواست داخل یک پوشش قرار می‌گیرد، `invokeWithTakeout`، `invokeWithoutUpdates`، `invokeAfterMsg` یا `invokeWithBusinessConnection` |
 | 4 | `Tl\MTRequest` | درخواست شکل باینری خودش و یک future برای جوابش می‌گیرد |
 | 5 | `Network\Sender` | درخواست یک message id و یک sequence number می‌گیرد، با کلید احراز رمز می‌شود و در صف قرار می‌گیرد، سپس روی ترنسپورت نوشته می‌شود |
@@ -103,7 +103,7 @@ flowchart LR
 
 ---
 
-## آپدیت :id=update
+## آپدیت
 
 > تلگرام آپدیت‌ها را روی همان اتصال می‌فرستد، یکی از آن‌ها این‌طور به هندلر شما می‌رسد
 
@@ -120,18 +120,18 @@ flowchart LR
 | 1 | `Network\Sender` | پیامی که جواب یک درخواست نیست به `Updates::processUpdate` داده می‌شود |
 | 2 | `Handlers\Updates` | ظرف آپدیت باز می‌شود (`updates`، `updatesCombined`، `updateShort` ...) و access hash کاربران و چت‌ها ذخیره می‌شود |
 | 3 | `Updates::applyUpdate` | `seq`، `qts` و `pts` با وضعیت ذخیره‌شده مقایسه می‌شوند، آپدیت تکراری رد می‌شود و آپدیت جاافتاده بازیابی را با `updates.getDifference` یا `updates.getChannelDifference` شروع می‌کند |
-| 4 | `Updates::broadcastUpdate` | برای هر هندلر، اول [اینترفیس‌های](fa/handlers.md#update-filter-interfaces) پارامترهایش بررسی می‌شوند و بعد [اتریبیوت‌هایش](fa/handlers.md#update-filter-attributes) |
+| 4 | `Updates::broadcastUpdate` | برای هر هندلر، اول [اینترفیس‌های](fa/handlers.md#interface-های-فیلتر-آپدیت) پارامترهایش بررسی می‌شوند و بعد [اتریبیوت‌هایش](fa/handlers.md#attribute-های-فیلتر-آپدیت) |
 | 5 | `Filters\Events` | رویدادی مثل `NewMessage` آپدیت را در یک آبجکت `Handlers\Events` کپی می‌کند و [باند متودها](fa/bound.md) را به آن اضافه می‌کند |
-| 6 | `Filters\Middleware` | [میدل‌ورهای](fa/handlers.md#middlewares) هندلر می‌توانند آرگومان‌ها را تغییر دهند یا جلوی فراخوانی را بگیرند |
+| 6 | `Filters\Middleware` | [میدل‌ورهای](fa/handlers.md#میدلورها) هندلر می‌توانند آرگومان‌ها را تغییر دهند یا جلوی فراخوانی را بگیرند |
 | 7 | هندلر شما | با `async` صدا زده می‌شود، پس یک هندلر کند جلوی آپدیت بعدی را نمی‌گیرد |
 
 - هر هندلر کپی خودش را از آپدیت می‌گیرد
 - اکسپشنِ داخل یک هندلر گرفته می‌شود و با `error_log` نوشته می‌شود، کلاینت به کارش ادامه می‌دهد
-- خط‌های `Update Accepted`، `Update Skipped` و `Update Missed` در [لاگ](fa/running.md#logs) از مرحله‌ی `3` می‌آیند
+- خط‌های `Update Accepted`، `Update Skipped` و `Update Missed` در [لاگ](fa/running.md#لاگها) از مرحله‌ی `3` می‌آیند
 
 ---
 
-## نشست :id=session
+## نشست
 
 > `Database\Session` صاحب هر چیزی است که باید بعد از ری‌استارت باقی بماند، کلید احراز، دیتاسنتر، وضعیت آپدیت‌ها و Peerهای کش‌شده
 

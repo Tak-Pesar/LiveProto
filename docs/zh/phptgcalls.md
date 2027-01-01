@@ -4,7 +4,7 @@
 
 ---
 
-## 工作原理 :id=how-it-works
+## 工作原理
 
 Telegram 的通话分为两部分：通过 MTProto 传输的信令（signaling）和通过 WebRTC 传输的媒体，两个库各负责其中一部分
 
@@ -44,7 +44,7 @@ sequenceDiagram
 
 ---
 
-## 环境要求 :id=requirements
+## 环境要求
 
 - `Linux`（`x86_64` 或 `arm64`）或 `macOS`（`arm64` 或 `x86_64`）
 - PHP `8.4` 或更高版本及其开发文件，`php-config` 命令必须可用
@@ -57,7 +57,7 @@ sequenceDiagram
 
 ---
 
-## 安装 :id=installation
+## 安装
 
 ### Composer
 
@@ -90,7 +90,7 @@ sudo bash install.sh
 
 !> PHP 库和原生扩展是一起发布的，每次更新这个包之后都要重新运行安装脚本，否则 `Driver` 会抛出 `The phptgcalls extension is outdated , rebuild it with the installer`
 
-### 使用其他版本的 NTgCalls :id=another-version-of-ntgcalls
+### 使用其他版本的 NTgCalls
 
 > 设置 `NTGCALLS_VERSION` 即可针对其他 release 构建
 
@@ -102,7 +102,7 @@ sudo NTGCALLS_VERSION=v3.0.7 bash install.sh
 
 ?> 注意：只有在 `ext/ntgcalls` 目录中没有这个库时才会下载，所以要先删除该目录
 
-### 从源码安装 :id=from-source
+### 从源码安装
 
 > 克隆仓库并安装依赖，这时这个包就是根包，所以 Composer 会在安装完成后运行安装脚本
 
@@ -113,7 +113,7 @@ cd phptgcalls
 composer install
 ```
 
-### 仅安装扩展 :id=extension-only
+### 仅安装扩展
 
 > 当你只需要原生扩展时
 
@@ -124,7 +124,7 @@ cd phptgcalls/ext
 sudo bash install.sh
 ```
 
-### 检查 :id=checking
+### 检查
 
 ```bash
 php -m | grep phptgcalls
@@ -152,7 +152,7 @@ string(4) "pong"
 
 ---
 
-## 快速开始 :id=quick-start
+## 快速开始
 
 ```php
 <?php
@@ -207,7 +207,7 @@ Loop::run();
 - 类型：`Array | Null` <kbd>可选</kbd>
 - 默认值：`Null`
 
-原生层需要上报的[事件](zh/phptgcalls.md#Events)列表，为 `Null` 时启用全部事件
+原生层需要上报的[事件](zh/phptgcalls.md#事件)列表，为 `Null` 时启用全部事件
 
 ?> 注意：只启用你要监听的事件，在繁忙的通话中 `Frame` 事件的开销很大
 
@@ -217,7 +217,7 @@ Loop::run();
 
 ---
 
-## 群组通话 :id=group-calls
+## 群组通话
 
 加入语音聊天始终是以下几个步骤
 
@@ -276,7 +276,7 @@ function joinCall(Incoming & IsSuperGroup $update) : void {
 
 !> `create()` 必须在 `set_stream()` 之前调用，并且每个 `Driver` 只能调用一次，顺序颠倒会以 `Connection with chat id "..." not found` 失败
 
-### 更换流 :id=changing-the-stream
+### 更换流
 
 只要你还在通话中，随时可以再次调用 `set_stream()`，新的媒体源会替换旧的
 
@@ -299,7 +299,7 @@ $audio = new TgCalls\AudioDescription(
 $tgcalls->set_stream(microphone : $audio,camera : $video);
 ```
 
-### 控制流 :id=controlling-the-stream
+### 控制流
 
 ```php
 $tgcalls->pause();
@@ -336,7 +336,7 @@ $tgcalls->on(Event::Upgrade,function(object $event) use($client,$call) : void {
 });
 ```
 
-### 离开 :id=leaving
+### 离开
 
 ```php
 unset($calls[$chat_id]);
@@ -355,7 +355,7 @@ if(is_null($call) === false){
 - `close()` 停止监听事件并移除你的监听器，之后这个 `Driver` 就不能再使用了
 - `phone.leaveGroupCall` 把你从成员列表中移除
 
-### 屏幕共享 :id=screen-sharing
+### 屏幕共享
 
 presentation（演示）是主连接之外的第二条连接，所以要在 `connect()` 之后启动
 
@@ -387,7 +387,7 @@ $client->phone->leaveGroupCallPresentation(call : $call);
 
 !> 在主连接之前调用 `init_presentation()` 会以 `Presentation connection requires RTC connection` 失败
 
-### 直播 :id=live-streams
+### 直播
 
 加入直播（RTMP）的步骤相同，区别出现在 `connect()` 之后：这里没有 WebRTC 连接，NTgCalls 会逐个分片地请求流，这些分片通过 MTProto 下载
 
@@ -406,7 +406,7 @@ $params_json = $tgcalls->create();
 
 ---
 
-## 媒体源 :id=media-sources
+## 媒体源
 
 你要发送的内容由 `TgCalls\AudioDescription` 和 `TgCalls\VideoDescription` 描述，并传给 `set_stream()`
 
@@ -456,7 +456,7 @@ ffmpeg -i input.mp4 -f rawvideo -r 30 -pix_fmt yuv420p -vf scale=1280:720 video.
 
 !> 在没有声音系统的服务器上，`tgcalls_get_media_devices()` 会抛出 `Cannot connect to pulseaudio`，而 `FILE` , `SHELL` 和 `EXTERNAL` 媒体源不需要任何设备
 
-### 自己发送帧 :id=sending-frames-yourself
+### 自己发送帧
 
 ```php
 $audio = new TgCalls\AudioDescription(
@@ -474,7 +474,7 @@ $tgcalls->send_external_frame(TgCalls\StreamDevice::MICROPHONE,$frame,new TgCall
 
 > 一帧音频是 `10` 毫秒，在 `48000` Hz、`2` 声道、每个采样 `2` 字节的情况下就是 `1920` 字节
 
-### 接收帧 :id=receiving-frames
+### 接收帧
 
 ```php
 use Tak\Tgcalls\Event;
@@ -496,13 +496,13 @@ $tgcalls->set_stream(stream_mode : TgCalls\StreamMode::PLAYBACK,microphone : $au
 
 ---
 
-## 私人通话 :id=private-calls
+## 私人通话
 
 私人通话需要密钥交换，并在双方之间中转信令数据，`createUpdateHandler()` 会给你的客户端添加一个更新处理器来完成这两件事
 
 !> 对于私人通话，`Driver` 的 `chat_id` 是用户的 id，并且调用 `create()` 时要传 `p2p : true`
 
-### 呼叫用户 :id=calling-a-user
+### 呼叫用户
 
 ```php
 use Tak\Liveproto\Filters\Filter;
@@ -551,7 +551,7 @@ function requestCall(Incoming & IsPrivate $update) : void {
 }
 ```
 
-### 接听来电 :id=answering-a-call
+### 接听来电
 
 ```php
 use Tak\Liveproto\Filters\Filter;
@@ -596,7 +596,7 @@ function phoneCalls(object $update) : void {
 
 ?> 注意：处理器是在 `phoneCallRequested` 更新到达之后才创建的，所以这第一条更新要用 `handlePhoneCall()` 手动交给它，后续的更新会自动到达它
 
-### 处理器做了什么 :id=what-the-handler-does
+### 处理器做了什么
 
 | 更新或事件 | 执行的操作 |
 |------------|------------|
@@ -620,7 +620,7 @@ $client->phone->discardCall(peer : $handler->calls[$chat_id],duration : 0,reason
 $handler->stop();
 ```
 
-### 密钥的 emoji :id=emojis-of-the-key
+### 密钥的 emoji
 
 ```php
 use Tak\Tgcalls\Event;
@@ -636,7 +636,7 @@ var_dump($tgcalls->emojis_fingerprint());
 
 ---
 
-## 事件 :id=events
+## 事件
 
 ```php
 use Tak\Tgcalls\Driver;
@@ -679,7 +679,7 @@ $tgcalls->on(Event::Stream,function(object $event) use($tgcalls) : void {
 
 ---
 
-## 方法 :id=methods
+## 方法
 
 `Driver` 会把自己没有的方法全部转发给原生的 `TgcallsClient`，所以下面这些都在同一个对象上调用
 
@@ -694,7 +694,7 @@ $tgcalls->on(Event::Stream,function(object $event) use($tgcalls) : void {
   - <kbd>string $params_json</kbd> , `updateGroupCallConnection` 的 `params` 中的 `data`
   - <kbd>bool $presentation = false</kbd> , 是否为 presentation 的连接
 
-- `set_stream` => <kbd>bool</kbd> : 设置通话的[媒体源](zh/phptgcalls.md#Media-sources)
+- `set_stream` => <kbd>bool</kbd> : 设置通话的[媒体源](zh/phptgcalls.md#媒体源)
 
 - `get_dh_config` => <kbd>TgCalls\DhConfig</kbd> : 获取 `messages.getDhConfig` 并对其进行封装
 
@@ -735,7 +735,7 @@ $tgcalls->on(Event::Stream,function(object $event) use($tgcalls) : void {
 
 - `emojis_fingerprint` => <kbd>string</kbd> : 私人通话密钥的 emoji
 
-### 更底层的方法 :id=lower-level
+### 更底层的方法
 
 > 这些方法由更新处理器使用，只有在你自己编写整个流程时才需要它们
 
@@ -758,7 +758,7 @@ $tgcalls->on(Event::Stream,function(object $event) use($tgcalls) : void {
 
 ?> 注意：`Tak\Tgcalls\parse_connections()` 会把 `phoneCall` 的 `connections` 转换成 `connect_peer()` 所需的 `TgCalls\RtcServer` 数组
 
-### 函数 :id=functions
+### 函数
 
 | 函数 | 返回值 | 说明 |
 |------------|------------|------------|
@@ -773,7 +773,7 @@ $tgcalls->on(Event::Stream,function(object $event) use($tgcalls) : void {
 
 ---
 
-## 枚举 :id=enumerations
+## 枚举
 
 它们全部位于 `TgCalls` 命名空间中
 
@@ -795,7 +795,7 @@ $tgcalls->on(Event::Stream,function(object $event) use($tgcalls) : void {
 
 ---
 
-## 日志 :id=logs
+## 日志
 
 原生层默认不输出任何内容，传入一个 `TgCalls\LogLevel` 的掩码即可在 `stderr` 上看到它的日志
 
@@ -814,7 +814,7 @@ tgcalls_set_log_level(0);
 
 ---
 
-## 错误 :id=errors
+## 错误
 
 原生层的每一次失败都会以 `Exception` 的形式抛出，它的 message 是原因，code 是 `TgCalls\ErrorCode` 的值之一
 
@@ -864,13 +864,13 @@ try {
 
 ---
 
-## 常见问题 :id=problems
+## 常见问题
 
 | 提示信息 | 原因 | 解决办法 |
 |------------|------------|------------|
 | `Could not determine PHP extension directory via php-config` | 缺少 PHP 的开发文件 | 安装 `php-dev` 或 `php-devel` |
 | `Download failed ! HTTP Status : 404` | NTgCalls 没有适用于你平台的该版本 release | 检查 `NTGCALLS_VERSION` |
-| `Unsupported target architecture` | NTgCalls 没有适用于你平台的预编译库 | 使用[环境要求](zh/phptgcalls.md#Requirements)中列出的平台之一 |
+| `Unsupported target architecture` | NTgCalls 没有适用于你平台的预编译库 | 使用[环境要求](zh/phptgcalls.md#环境要求)中列出的平台之一 |
 | `libntgcalls.so: cannot open shared object file` | 这个库不在 `phptgcalls.so` 旁边 | 把它复制到 `php-config --extension-dir` 显示的目录中 |
 | `extension is not loaded. Check your configuration` | 那一行被写进了另一个 PHP 的 `php.ini` | 对比 `php --ini` 与实际运行你脚本的 PHP |
 | `Cannot connect to pulseaudio` | 服务器没有声音系统 | 不要使用设备，改用 `FILE` , `SHELL` 或 `EXTERNAL` |
@@ -879,7 +879,7 @@ try {
 
 ---
 
-## 示例 :id=examples
+## 示例
 
 - [groupCalls.php](https://github.com/TakNone/phptgcalls/blob/main/example/groupCalls.php)，一个支持 `/join` , `/play` , `/state` , `/pause` , `/resume` , `/mute` , `/unmute` 和 `/leave` 的机器人
 - [peerCall.php](https://github.com/TakNone/phptgcalls/blob/main/example/peerCall.php)，一个收到 `/call` 后会呼叫你、并在你呼叫它时接听的机器人

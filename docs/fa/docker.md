@@ -4,7 +4,7 @@
 
 ---
 
-## چه چیزهایی داخل آن است :id=what-is-inside
+## چه چیزهایی داخل آن است
 
 | مورد | مسیر | توضیح |
 |------------|------------|------------|
@@ -20,7 +20,7 @@
 
 ---
 
-## دریافت ایمیج :id=getting-the-image
+## دریافت ایمیج
 
 Docker را نصب کنید و با `docker --version` از نصب آن مطمئن شوید
 
@@ -42,7 +42,7 @@ docker run --rm taknone/liveproto:latest composer show --working-dir=/opt/livepr
 
 ---
 
-## اجرای اسکریپت شما :id=running-your-script
+## اجرای اسکریپت شما
 
 یک پوشه برای پروژه‌ی خود بسازید و اسکریپت‌تان را در آن بگذارید، برای مثال `bot.php`
 
@@ -80,7 +80,7 @@ docker run --rm -it --init -v "$PWD":/app taknone/liveproto:latest php bot.php
 
 !> در کانتینر کتابخانه را با `require_once 'vendor/autoload.php';` بارگذاری کنید، بررسی `file_exists('vendor/autoload.php')` در مثال‌ها فقط داخل پوشه‌ی خود شما را نگاه می‌کند و وقتی پوشه‌ی `vendor` در آن نباشد فایل Phar را دانلود می‌کند
 
-### در پس‌زمینه :id=in-the-background
+### در پس‌زمینه
 
 یک بار با دستور بالا وارد شوید، سپس همان اسکریپت را به شکل یک کانتینر detached اجرا کنید
 
@@ -98,7 +98,7 @@ docker stop liveproto
 docker start liveproto
 ```
 
-### امتحان کردن مثال‌ها :id=trying-the-examples
+### امتحان کردن مثال‌ها
 
 مثال‌های مخزن داخل ایمیج هستند و در کنار کتابخانه‌ی نصب‌شده اجرا می‌شوند
 
@@ -163,7 +163,7 @@ docker compose down
 
 ---
 
-## سرویس‌های دیتابیس :id=database-services
+## سرویس‌های دیتابیس
 
 فایل `compose.yaml` برای هر [دیتابیسی](fa/database.md) که LiveProto پشتیبانی می‌کند یک سرور هم دارد، تا وقتی با یک profile آن‌ها را نخواهید خاموش هستند
 
@@ -232,7 +232,7 @@ DB_DATABASE=liveproto
 
 ---
 
-## پکیج‌های خودتان :id=your-own-packages
+## پکیج‌های خودتان
 
 وقتی پروژه‌ی شما به پکیج‌های دیگری نیاز دارد آن را به یک پروژه‌ی Composer تبدیل کنید، Composer داخل ایمیج آن‌ها را در پوشه‌ی شما نصب می‌کند
 
@@ -264,7 +264,7 @@ docker run --rm -it -v "$PWD":/app taknone/liveproto:latest composer require ven
 
 ---
 
-## ایمیج خودتان :id=your-own-image
+## ایمیج خودتان
 
 برای اضافه کردن یک اکستنشن PHP یا هر چیز دیگر، یک ایمیج بر پایه‌ی همین ایمیج بسازید
 
@@ -285,7 +285,7 @@ docker run --rm -it --init -v "$PWD":/app my-liveproto php bot.php
 
 > اکستنشن [TgCrypto](fa/tgcrypto.md#docker) هم به همین روش اضافه می‌شود
 
-### ساخت از روی سورس :id=building-from-the-source
+### ساخت از روی سورس
 
 ```bash
 git clone https://github.com/TakNone/LiveProto && cd LiveProto
@@ -295,7 +295,7 @@ docker build -t taknone/liveproto:latest .
 
 ---
 
-## به‌روزرسانی :id=updating
+## به‌روزرسانی
 
 کتابخانه هنگام ساخت ایمیج نصب می‌شود، برای گرفتن نسخه‌ی جدیدتر ایمیج را دوباره pull کنید و کانتینر را از نو بسازید
 

@@ -9,7 +9,7 @@
 
 ---
 
-## زنجیره‌ی متودها به سبک شی‌گرا :id=object-oriented-method-chaining
+## زنجیره‌ی متودها به سبک شی‌گرا
 
 ```php
 $peer = $client->get_input_peer('@LiveProtoChat');
@@ -37,7 +37,7 @@ var_dump($namespace->sendMessage(peer : $peer,message : $message,random_id : ran
 
 ---
 
-## فراخوانی پویای متود :id=dynamic-method-invocation
+## فراخوانی پویای متود
 
 ```php
 $peer = $client->get_input_peer('@LiveProtoChat');
@@ -63,7 +63,7 @@ var_dump($client('messages/sendMessage',array('peer'=>$peer,'message'=>$message,
 
 ---
 
-## چند درخواست هم‌زمان :id=multiple-requests
+## چند درخواست هم‌زمان
 
 ```php
 $peers = ['@LiveProtoChat','@LiveProtoBot'];
@@ -105,7 +105,7 @@ var_dump($client('messages.sendMessageMultiple',[...$requests,'responses'=>true]
 var_dump($client('messages/sendMessageMultiple',[array('peer'=>$client->get_input_peer($peers[false]),'message'=>$message,'random_id'=>random_int(PHP_INT_MIN,PHP_INT_MAX),'entities'=>$entities),array('peer'=>$client->get_input_peer($peers[true]),'message'=>$message,'random_id'=>random_int(PHP_INT_MIN,PHP_INT_MAX),'entities'=>$entities),'responses'=>true]));
 ```
 
-### پارامترهای اضافه :id=additional-parameters
+### پارامترهای اضافه
 
 > می‌توانید در درخواست‌های خود از پارامترهای دیگری هم استفاده کنید که توسط کتابخانه مدیریت می‌شوند و چند امکان در اختیار شما می‌گذارند
 
@@ -130,16 +130,16 @@ var_dump($config->extra);
 
 - درخواستی که با خطای داخلی تلگرام (کد `500`) شکست بخورد خودکار دوباره فرستاده می‌شود
 - وقتی `timeout` یک درخواست تمام شود، یک `Tak\Asyncio\Errors\CancelledError` پرتاب می‌شود و درخواست دوباره فرستاده نمی‌شود
-- هر خطای دیگری به شکل [RpcError](fa/errors.md#handling-errors) پرتاب می‌شود
+- هر خطای دیگری به شکل [RpcError](fa/errors.md#مدیریت-خطاها) پرتاب می‌شود
 
-### پارامترهای چند درخواست هم‌زمان :id=parameters-of-multiple-requests
+### پارامترهای چند درخواست هم‌زمان
 
 > نام متودی که به `Multiple` ختم شود چند درخواست را یک‌جا می‌فرستد، هر آرگومان آرایه‌ی پارامترهای یک درخواست است و نتیجه آرایه‌ای از نتیجه‌ها به همان ترتیب است
 
 | پارامتر | نوع | پیش‌فرض | توضیح |
 | --- | --- | --- | --- |
 | `responses` | `Boolean` | `false` | اگر false باشد، درخواست‌ها بدون انتظار برای نتیجه‌هایشان فرستاده می‌شوند |
-| `queued` | `Boolean` | `false` | اگر true باشد، تلگرام درخواست‌ها را یکی پس از دیگری و به ترتیبی که داده‌اید اجرا می‌کند، بخش [درخواست‌های ترتیبی](fa/invoking.md#sequential-requests) را بخوانید |
+| `queued` | `Boolean` | `false` | اگر true باشد، تلگرام درخواست‌ها را یکی پس از دیگری و به ترتیبی که داده‌اید اجرا می‌کند، بخش [درخواست‌های ترتیبی](fa/invoking.md#درخواستهای-ترتیبی) را بخوانید |
 | `cooldown` | `Float` | `0` | ثانیه‌هایی که بین فرستادن دو درخواست صبر می‌شود |
 
 ---
@@ -152,7 +152,7 @@ var_dump($config->extra);
 var_dump($client->messages->sendMessage(peer : $peer,message : 'A message is sent via Telegram Business Bot',random_id : random_int(PHP_INT_MIN,PHP_INT_MAX),businessConnectionId : 'Abcd...'));
 ```
 
-#### غیرفعال کردن آپدیت‌ها :id=disabling-updates
+#### غیرفعال کردن آپدیت‌ها
 
 از [invokeWithoutUpdates](https://tl.liveproto.dev/method/invokeWithoutUpdates) می‌توان برای فراخوانی یک درخواست بدون subscribe کردن اتصال مورد استفاده برای آپدیت‌ها استفاده کرد (این حالت برای درخواست‌های فایل به طور پیش‌فرض فعال است)
 
@@ -164,7 +164,7 @@ var_dump($temp->messages->sendMessage(peer : $peer,message : 'We will not track 
 
 ?> نکته، این با تنظیم [Receive Updates](fa/configuration.md#receive-updates) فرق دارد و فقط همین یک درخواست را در بر می‌گیرد
 
-#### درخواست‌های ترتیبی :id=sequential-requests
+#### درخواست‌های ترتیبی
 
 به طور پیش‌فرض سرور درخواست‌های موازی را با ترتیب دلخواه پردازش می‌کند. دو متود کمکی برای مواردی وجود دارد که کلاینت نیاز دارد درخواست‌های مشخصی با ترتیب مشخصی پردازش شوند و می‌خواهد قبل از کامل شدن درخواست قبلی، درخواست جدیدی بفرستد
 این متودها تاخیر فراخوانی‌هایی را که به ترتیب دقیق نیاز دارند کم می‌کنند، چون کلاینت مجبور نیست قبل از فرستادن درخواست بعدی صف منتظر نتیجه‌ی فراخوانی قبلی بماند و می‌تواند همه را با هم بفرستد
@@ -207,7 +207,7 @@ var_dump($messages);
 
 ---
 
-## سازنده‌ها :id=constructors
+## سازنده‌ها
 
 > آبجکت‌هایی که یک متود به عنوان پارامتر لازم دارد به همان روش ساخته می‌شوند، با نام [سازنده](https://tl.liveproto.dev/constructor)
 

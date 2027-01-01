@@ -18,7 +18,7 @@
   - NEED_SIGNUP <kbd>6</kbd>
   - LOGIN <kbd>7</kbd>
 
-با متود زیر می‌توانید مرحله‌ای را که نشست شما الان در آن قرار دارد بگیرید و مرحله‌ی بعد را خودتان انجام دهید، معنی هر مرحله در صفحه‌ی [احراز هویت](fa/authorization.md#authorization-state) آمده است
+با متود زیر می‌توانید مرحله‌ای را که نشست شما الان در آن قرار دارد بگیرید و مرحله‌ی بعد را خودتان انجام دهید، معنی هر مرحله در صفحه‌ی [احراز هویت](fa/authorization.md#وضعیت-احراز-هویت) آمده است
 
 ```php
 use Tak\Liveproto\Enums\Authentication;
@@ -54,7 +54,7 @@ if($step === Authentication::NEED_CODE){
   - PIPE <kbd>|</kbd>
   - AT <kbd>@</kbd>
 
-این مورد در [فیلتر Command](fa/handlers.md#update-filter-attributes) مربوط به [هندلرهای آپدیت](fa/handlers.md) استفاده می‌شود، به مثال زیر توجه کنید
+این مورد در [فیلتر Command](fa/handlers.md#attribute-های-فیلتر-آپدیت) مربوط به [هندلرهای آپدیت](fa/handlers.md) استفاده می‌شود، به مثال زیر توجه کنید
 
 ```php
 use Tak\Liveproto\Enums\CommandType;

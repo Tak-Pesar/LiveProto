@@ -4,9 +4,9 @@
 
 ---
 
-## نگاه اول :id=first-look
+## نگاه اول
 
-1. خط‌های آخر فایل [لاگ](fa/running.md#logs) را بخوانید، به طور پیش‌فرض `./Liveproto.log`
+1. خط‌های آخر فایل [لاگ](fa/running.md#لاگها) را بخوانید، به طور پیش‌فرض `./Liveproto.log`
 2. مطمئن شوید لاگ خاموش نیست، لاگ از `error_reporting` در PHP پیروی می‌کند
 
 ```php
@@ -30,7 +30,7 @@ Client ( Info )                 [ 2026/01/01 12:00:00 ] : Connect to IP : 149.15
 
 ---
 
-## بارگذاری کتابخانه :id=loading-the-library
+## بارگذاری کتابخانه
 
 > این‌ها را `src/loader.php` به شکل `LogicException` پرتاب می‌کند، قبل از این‌که هیچ بخشی از کد شما اجرا شود
 
@@ -42,11 +42,11 @@ Client ( Info )                 [ 2026/01/01 12:00:00 ] : Connect to IP : 149.15
   - راه‌حل: یک بیلد 64-bit نصب کنید
 - `Extension gmp is not loaded`
   - چرا: یک اکستنشن الزامی وجود ندارد، نام آن تغییر می‌کند
-  - راه‌حل: آن را نصب و فعال کنید، با `php -m` بررسی کنید، فهرست در [نیازمندی‌ها](fa/installation.md#requirements) است
+  - راه‌حل: آن را نصب و فعال کنید، با `php -m` بررسی کنید، فهرست در [نیازمندی‌ها](fa/installation.md#پیشنیازها) است
 
 ---
 
-## ساختن کلاینت :id=creating-the-client
+## ساختن کلاینت
 
 - `ResourceName cannot be an empty string value`
   - چرا: نام نشست `''` است
@@ -61,7 +61,7 @@ Client ( Info )                 [ 2026/01/01 12:00:00 ] : Connect to IP : 149.15
   - چرا: نام نشست نمی‌تواند نام یک جدول در آن دیتابیس باشد
   - راه‌حل: از قاعده‌ای که پیام می‌گوید پیروی کنید، فقط حروف، ارقام و `_` همه‌جا کار می‌کنند
 - `Server parameter for mysql database is empty !`
-  - چرا: یکی از [تنظیمات دیتابیس](fa/configuration.md#database-settings) برای درایور مقدار نگرفته، برای `Username`، `Password` و `Database` و برای بقیه‌ی درایورها هم همین‌طور است
+  - چرا: یکی از [تنظیمات دیتابیس](fa/configuration.md#تنظیمات-دیتابیس) برای درایور مقدار نگرفته، برای `Username`، `Password` و `Database` و برای بقیه‌ی درایورها هم همین‌طور است
   - راه‌حل: آن را در تنظیمات مقدار بدهید
 - `In the Settings , a valid value for the API ID has not been set`
   - چرا: API ID صفر یا منفی است
@@ -75,17 +75,17 @@ Client ( Info )                 [ 2026/01/01 12:00:00 ] : Connect to IP : 149.15
 
 ---
 
-## اتصال :id=connecting
+## اتصال
 
 - `Connection closed by remote host ( EOF ) !`
   - چرا: سرور یا پروکسی اتصال را بسته
-  - راه‌حل: کلاینت خودش [دوباره وصل می‌شود](fa/connection.md#reconnection)، اگر در اولین اتصال پیش می‌آید شبکه و پروکسی را بررسی کنید و [شبکه‌های فیلترشده](fa/connection.md#filtered-networks) را بخوانید
+  - راه‌حل: کلاینت خودش [دوباره وصل می‌شود](fa/connection.md#اتصال-دوباره)، اگر در اولین اتصال پیش می‌آید شبکه و پروکسی را بررسی کنید و [شبکه‌های فیلترشده](fa/connection.md#شبکههای-فیلتر-شده) را بخوانید
 - `The server did not answer the handshake in time !`
   - چرا: هنگام ساخته شدن کلید احراز جوابی نیامده
   - راه‌حل: مثل مورد بالا، و می‌توان `HANDSHAKE_TIMEOUT` را بیشتر کرد
 - `The connection stalled in the middle of a packet !`
   - چرا: یک بسته به موقع کامل نرسیده
-  - راه‌حل: [اتصال‌های گیرکرده](fa/connection.md#stalled-connections) را بخوانید
+  - راه‌حل: [اتصال‌های گیرکرده](fa/connection.md#اتصالهای-گیر-کرده) را بخوانید
 - `The TLS handshake with the proxy failed !`
   - چرا: پروکسی TLS hello را قبول نکرده
   - راه‌حل: آدرس و secret پروکسی را بررسی کنید
@@ -106,11 +106,11 @@ Client ( Info )                 [ 2026/01/01 12:00:00 ] : Connect to IP : 149.15
   - راه‌حل: تنظیم را درست کنید
 
 - خطاهای کلاس `Security`، مثل `Nonce from server is not equal to nonce !` یا `Received msg key does not match with expected one !`، یعنی یک جواب از بررسی‌های MTProto رد نشده، تا وقتی کلید احراز در حال ساخته شدن است خطا پرتاب می‌شود و بعد از آن در لاگ نوشته می‌شود و اتصال دوباره ساخته می‌شود
-- `$client->connect()` بعد از `CONNECT_ATTEMPTS` تلاش خطا پرتاب می‌کند، جدول کلاس‌های خطا در [اتصال](fa/connection.md#errors) است
+- `$client->connect()` بعد از `CONNECT_ATTEMPTS` تلاش خطا پرتاب می‌کند، جدول کلاس‌های خطا در [اتصال](fa/connection.md#خطاها) است
 
 ---
 
-## ورود :id=login
+## ورود
 
 - اسکریپت منتظر می‌ماند و چیزی نشان نمی‌دهد
   - چرا: در ترمینالی که کسی آن را نمی‌بیند شماره تلفن را می‌پرسد
@@ -126,14 +126,14 @@ Client ( Info )                 [ 2026/01/01 12:00:00 ] : Connect to IP : 149.15
   - راه‌حل: ورود را در کد خودتان کامل کنید، [احراز هویت](fa/authorization.md) را بخوانید
 - `login.php must be included from Client::start()`
   - چرا: `src/login.php` مستقیم باز شده
-  - راه‌حل: آدرس اسکریپت خودتان را باز کنید، [در مرورگر](fa/running.md#in-the-browser) را بخوانید
+  - راه‌حل: آدرس اسکریپت خودتان را باز کنید، [در مرورگر](fa/running.md#در-مرورگر) را بخوانید
 - `One of the code / password / bot_token / web_token / email parameters must be entered in the sign_in method !`
   - چرا: `sign_in` بدون آرگومان صدا زده شده
   - راه‌حل: یکی از آن‌ها را بدهید
 
 ---
 
-## اجرا :id=running
+## اجرا
 
 - `The process was stopped`
   - چرا: یک سیگنال توقف رسیده، یا همان اسکریپت در حالی که [Hot Reload](fa/running.md#hot-reload) روشن است دوباره اجرا شده
@@ -155,7 +155,7 @@ Client ( Info )                 [ 2026/01/01 12:00:00 ] : Connect to IP : 149.15
 
 ---
 
-## درخواست‌ها :id=requests
+## درخواست‌ها
 
 - `You are not yet connected to send a request !`
   - چرا: یک متود قبل از `connect()` یا `start()`، یا بعد از متوقف شدن کلاینت صدا زده شده
@@ -186,7 +186,7 @@ Client ( Info )                 [ 2026/01/01 12:00:00 ] : Connect to IP : 149.15
 
 ---
 
-## آپدیت‌ها :id=updates
+## آپدیت‌ها
 
 - یک هندلر هیچ‌وقت صدا زده نمی‌شود
   - چرا: فیلترهایش مطابقت ندارند، یا کلاس یا تابع بعد از `start()` تعریف شده
@@ -206,7 +206,7 @@ Client ( Info )                 [ 2026/01/01 12:00:00 ] : Connect to IP : 149.15
 
 ---
 
-## کمک گرفتن :id=asking-for-help
+## کمک گرفتن
 
 > وقتی در [چت](https://t.me/LiveProtoChat) سؤال می‌پرسید، این‌ها را بفرستید
 

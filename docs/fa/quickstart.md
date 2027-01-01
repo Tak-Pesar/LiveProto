@@ -4,7 +4,7 @@
 
 ---
 
-## ساخت یک کلاینت :id=creating-a-client
+## ساخت یک کلاینت
 
 اینجا توضیح می‌دهیم چطور یک نمونه از <mark>کلاینت LiveProto</mark> بسازید
 
@@ -53,7 +53,7 @@ $client = new Client('YourSessionName','string',$settings);
 
 در این آبجکت دقیقا مشخص می‌کنید چه پیکربندی‌ای برای نشست خود می‌خواهید
 
-?> نکته، توجه کنید که این آبجکت باید نمونه‌ای از [`Tak\Liveproto\Utils\Settings`](fa/configuration.md#Settings) باشد
+?> نکته، توجه کنید که این آبجکت باید نمونه‌ای از [`Tak\Liveproto\Utils\Settings`](fa/configuration.md#تنظیمات) باشد
 
 </details>
 
@@ -65,7 +65,7 @@ $client = new Client('YourSessionName','string',$settings);
 
 ---
 
-## اولین ربات شما :id=your-first-bot
+## اولین ربات شما
 
 > این کد را با نام `bot.php` ذخیره و با `php bot.php` اجرا کنید، یک بار توکن ربات (یا شماره تلفن) شما را می‌پرسد و بعد به هر پیام خصوصی جواب می‌دهد
 
@@ -115,7 +115,7 @@ $client->start();
 
 ---
 
-## فراخوانی API بدون دریافت آپدیت :id=calling-the-api-without-updates
+## فراخوانی API بدون دریافت آپدیت
 
 > وقتی فقط می‌خواهید کاری انجام دهید و خارج شوید، خودتان وصل و قطع شوید
 
@@ -136,7 +136,7 @@ $client->disconnect();
 
 ---
 
-## قدم بعدی :id=what-is-next
+## قدم بعدی
 
 - [مدیریت آپدیت‌ها](fa/handlers.md)، دریافت اتفاق‌هایی که در حساب می‌افتد
 - [متودها](fa/methods.md)، متودهای کتابخانه برای پیام، کیبورد، فایل و Peer

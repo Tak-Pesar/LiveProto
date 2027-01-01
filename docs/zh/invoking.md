@@ -9,7 +9,7 @@
 
 ---
 
-## 面向对象的链式调用 :id=object-oriented-method-chaining
+## 面向对象的链式调用
 
 ```php
 $peer = $client->get_input_peer('@LiveProtoChat');
@@ -37,7 +37,7 @@ var_dump($namespace->sendMessage(peer : $peer,message : $message,random_id : ran
 
 ---
 
-## 动态方法调用 :id=dynamic-method-invocation
+## 动态方法调用
 
 ```php
 $peer = $client->get_input_peer('@LiveProtoChat');
@@ -63,7 +63,7 @@ var_dump($client('messages/sendMessage',array('peer'=>$peer,'message'=>$message,
 
 ---
 
-## 多个请求 :id=multiple-requests
+## 多个请求
 
 ```php
 $peers = ['@LiveProtoChat','@LiveProtoBot'];
@@ -105,7 +105,7 @@ var_dump($client('messages.sendMessageMultiple',[...$requests,'responses'=>true]
 var_dump($client('messages/sendMessageMultiple',[array('peer'=>$client->get_input_peer($peers[false]),'message'=>$message,'random_id'=>random_int(PHP_INT_MIN,PHP_INT_MAX),'entities'=>$entities),array('peer'=>$client->get_input_peer($peers[true]),'message'=>$message,'random_id'=>random_int(PHP_INT_MIN,PHP_INT_MAX),'entities'=>$entities),'responses'=>true]));
 ```
 
-### 附加参数 :id=additional-parameters
+### 附加参数
 
 > 你可以在请求中使用其他一些参数，它们由库来处理，并为你提供若干选项
 
@@ -130,16 +130,16 @@ var_dump($config->extra);
 
 - 因 Telegram 内部错误（错误码 `500`）而失败的请求会自动重新发送
 - 请求的 `timeout` 到期时，会抛出 `Tak\Asyncio\Errors\CancelledError`，该请求不会重新发送
-- 其他所有错误都以 [RpcError](zh/errors.md#handling-errors) 的形式抛出
+- 其他所有错误都以 [RpcError](zh/errors.md#处理错误) 的形式抛出
 
-### 多个请求的参数 :id=parameters-of-multiple-requests
+### 多个请求的参数
 
 > 以 `Multiple` 结尾的方法名会一次发送多个请求，每个实参是一个请求的参数数组，结果是按相同顺序排列的结果数组
 
 | 参数 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
 | `responses` | `Boolean` | `false` | 为 false 时，发送请求后不等待它们的结果 |
-| `queued` | `Boolean` | `false` | 为 true 时，Telegram 会按你给出的顺序依次执行这些请求，详见[顺序请求](zh/invoking.md#sequential-requests) |
+| `queued` | `Boolean` | `false` | 为 true 时，Telegram 会按你给出的顺序依次执行这些请求，详见[顺序请求](zh/invoking.md#顺序请求) |
 | `cooldown` | `Float` | `0` | 发送两个请求之间等待的秒数 |
 
 ---
@@ -152,7 +152,7 @@ var_dump($config->extra);
 var_dump($client->messages->sendMessage(peer : $peer,message : 'A message is sent via Telegram Business Bot',random_id : random_int(PHP_INT_MIN,PHP_INT_MAX),businessConnectionId : 'Abcd...'));
 ```
 
-#### 禁用更新 :id=disabling-updates
+#### 禁用更新
 
 [invokeWithoutUpdates](https://tl.liveproto.dev/method/invokeWithoutUpdates) 可用于调用请求，同时不让所用的连接订阅更新（文件相关的请求默认启用该行为）
 
@@ -164,7 +164,7 @@ var_dump($temp->messages->sendMessage(peer : $peer,message : 'We will not track 
 
 ?> 注意：这与 [Receive Updates](zh/configuration.md#receive-updates) 设置不同，它只包装这一个请求
 
-#### 顺序请求 :id=sequential-requests
+#### 顺序请求
 
 默认情况下，服务器以任意顺序处理并行请求。当客户端需要某些请求按特定顺序处理，并且打算在前一个请求完成之前就发送新请求时，可以使用两个辅助方法
 这些方法可以降低对顺序有严格要求的调用的延迟，因为客户端不必等到上一个方法调用的结果返回后再发送队列中的下一个请求，而是可以把它们一起发送
@@ -207,7 +207,7 @@ var_dump($messages);
 
 ---
 
-## 构造器 :id=constructors
+## 构造器
 
 > 方法所需的对象参数以同样的方式创建，即通过[构造器](https://tl.liveproto.dev/constructor)的名称
 

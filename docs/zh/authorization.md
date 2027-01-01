@@ -4,7 +4,7 @@
 
 ---
 
-## 用户授权 :id=user-authorization
+## 用户授权
 
 如果你使用 start 方法，并且尚未完成用户授权，<mark>LiveProto</mark> 会向你获取手机号和账号的登录验证码（如果账号设置了密码，还会获取密码）
 
@@ -22,7 +22,7 @@ $client->start();
 
 ?> 注意：会话会记住手机号和登录所处的步骤，因此下面的每一步都可以在脚本的不同次运行中完成
 
-### 发送验证码 :id=send-code
+### 发送验证码
 
 ```php
 $client->connect();
@@ -39,7 +39,7 @@ try {
 - `$client->resend_code()` 请求 Telegram 用下一种方式（短信、电话……）重新发送验证码
 - `$client->cancel_code()` 取消验证码，登录流程从头开始
 
-### 登录 :id=sign-in
+### 登录
 
 ```php
 $client->connect();
@@ -58,7 +58,7 @@ try {
 
 !> 如果登录时出现错误，且原因是你的账号设有密码，请继续下一步
 
-### 密码 :id=password
+### 密码
 
 ```php
 $client->connect();
@@ -72,7 +72,7 @@ try {
 }
 ```
 
-### 注册 :id=sign-up
+### 注册
 
 如果该手机号还没有账号，验证码之后的步骤是 `NEED_SIGNUP`，此时可以创建账号
 
@@ -88,7 +88,7 @@ try {
 }
 ```
 
-### 登录邮箱 :id=login-email
+### 登录邮箱
 
 有些账号必须先设置登录邮箱才会发送验证码，此时步骤为 `NEED_EMAIL`，`start` 的 CLI 登录会自动询问
 
@@ -105,11 +105,11 @@ try {
 }
 ```
 
-?> 注意：邮箱验证通过后会发送登录验证码，然后从[登录](zh/authorization.md#sign-in)继续
+?> 注意：邮箱验证通过后会发送登录验证码，然后从[登录](zh/authorization.md#登录)继续
 
 ---
 
-## 机器人授权 :id=bot-authorization
+## 机器人授权
 
 机器人是一种特殊的用户，它们通过 token（而不是手机号）进行授权，token 由 [Bot Father](https://t.me/BotFather) 创建
 
@@ -121,7 +121,7 @@ $client->start();
 
 > 非常简单，同样可以使用 `sign_in` 方法以机器人身份登录
 
-### 登录 :id=sign-in
+### 登录
 
 ```php
 $client->connect();
@@ -135,11 +135,11 @@ try {
 }
 ```
 
-?> 注意：首次授权之后，你无需再在[`配置`](zh/configuration.md#Settings)中填写以下参数，因为它们已被保存（ ~~ApiId~~ , ~~ApiHash~~ ） **前提是你的[会话名称](zh/quickstart.md#ResourceName)不是 _Null_**
+?> 注意：首次授权之后，你无需再在[`配置`](zh/configuration.md#设置)中填写以下参数，因为它们已被保存（ ~~ApiId~~ , ~~ApiHash~~ ） **前提是你的[会话名称](zh/quickstart.md#ResourceName)不是 _Null_**
 
 ---
 
-## 二维码授权 :id=qr-code-authorization
+## 二维码授权
 
 用户也可以用另一台设备上已登录的账号扫描二维码来登录（ Settings > Devices > Link Desktop Device ）
 
@@ -157,7 +157,7 @@ var_dump($client->isAuthorized());
 
 - `login_token` 返回形如 `tg://login?token=...` 的链接，可以用任何你喜欢的库或工具把它显示为二维码
 - `wait_token` 会等待二维码被扫描并完成登录，超时则抛出异常；token 大约 `30` 秒后过期，因此需要重新获取并再次等待
-- 如果账号设有密码，`wait_token` 会抛出 `SESSION_PASSWORD_NEEDED`，然后从[密码](zh/authorization.md#password)继续
+- 如果账号设有密码，`wait_token` 会抛出 `SESSION_PASSWORD_NEEDED`，然后从[密码](zh/authorization.md#密码)继续
 
 反过来，已登录的客户端也可以接受这样的链接
 
@@ -167,7 +167,7 @@ var_dump($client->accept_token(token : 'tg://login?token=AQJ...'));
 
 ---
 
-## 授权状态 :id=authorization-state
+## 授权状态
 
 > 你可以向客户端查询登录进行到了哪一步，在编写自己的登录页面时很有用
 
@@ -198,7 +198,7 @@ var_dump($client->isAuthorized());
 
 ---
 
-## 退出登录 :id=log-out
+## 退出登录
 
 ```php
 $client->connect();

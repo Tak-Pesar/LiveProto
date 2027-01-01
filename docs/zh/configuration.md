@@ -4,7 +4,7 @@
 
 ---
 
-## 设置 :id=settings
+## 设置
 
 首先，你需要按自己的需要调整它的设置
 
@@ -149,7 +149,7 @@ $settings->setDatabase('DatabaseName');
 
 - 停止之前的进程需要 `posix` 扩展，处理信号（ `Ctrl+C` , `SIGTERM` , `SIGHUP` ）需要 `pcntl` 扩展
 - `text` [会话](zh/database.md)和内存会话完全不加锁
-- 更多内容见[运行](zh/running.md#hot-reload)
+- 更多内容见[运行](zh/running.md#热重载)
 
 ## Flood Sleep Threshold
 
@@ -165,7 +165,7 @@ $settings->setDatabase('DatabaseName');
 
 如果该参数设为 false，连接在[重连](zh/connection.md)恢复后，客户端不会向 Telegram 请求错过的更新（ `updates.getDifference` ）
 
-?> 注意：如果只想发送某一个请求而不让其连接订阅更新，请给该请求传入 `receiveUpdates : false`，更多内容见[调用](zh/invoking.md#disabling-updates)
+?> 注意：如果只想发送某一个请求而不让其连接订阅更新，请给该请求传入 `receiveUpdates : false`，更多内容见[调用](zh/invoking.md#禁用更新)
 
 ## Max Connections
 
@@ -363,7 +363,7 @@ $settings->setProxy(type : 'http',address : '127.0.0.1:80',username : 'ProxyUser
 
 ?> 注意：日志遵循 PHP 的 `error_reporting`，设置 `error_reporting(0)` 后既不打印也不写入任何内容
 
-## 数据库设置 :id=database-settings
+## 数据库设置
 
 这些设置只用于运行在服务器上的[会话数据库](zh/database.md)
 
@@ -395,7 +395,7 @@ $settings->setProxy(type : 'http',address : '127.0.0.1:80',username : 'ProxyUser
 
 ---
 
-## 环境变量 :id=environment-variables
+## 环境变量
 
 代码中没有设置的项会到环境变量中查找，变量名就是设置名去掉所有分隔符后的形式，全小写或全大写均可
 
@@ -410,4 +410,4 @@ APIID=5368212 APIHASH=87fb8a7a6dc103f87e2e27a30868ce86 HIDELOG=true php bot.php
 | `{"type":"socks5","address":"127.0.0.1:1080"}` 这样的 JSON | Array |
 | 其他任何内容 | String |
 
-?> 注意：客户端的网络和内存有各自的调优变量，请阅读[调优](zh/connection.md#tuning)和[内存](zh/running.md#memory)
+?> 注意：客户端的网络和内存有各自的调优变量，请阅读[调优](zh/connection.md#调优)和[内存](zh/running.md#内存)

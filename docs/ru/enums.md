@@ -18,7 +18,7 @@
   - NEED_SIGNUP <kbd>6</kbd>
   - LOGIN <kbd>7</kbd>
 
-Следующим методом можно получить шаг, на котором сейчас находится сессия, и выполнить следующий шаг самостоятельно; значение каждого шага описано в разделе [Авторизация](ru/authorization.md#authorization-state)
+Следующим методом можно получить шаг, на котором сейчас находится сессия, и выполнить следующий шаг самостоятельно; значение каждого шага описано в разделе [Авторизация](ru/authorization.md#состояние-авторизации)
 
 ```php
 use Tak\Liveproto\Enums\Authentication;
@@ -54,7 +54,7 @@ if($step === Authentication::NEED_CODE){
   - PIPE <kbd>|</kbd>
   - AT <kbd>@</kbd>
 
-Используется в [фильтре Command](ru/handlers.md#update-filter-attributes), относящемся к [обработчикам обновлений](ru/handlers.md); обратите внимание на пример ниже
+Используется в [фильтре Command](ru/handlers.md#атрибуты-фильтров-обновлений), относящемся к [обработчикам обновлений](ru/handlers.md); обратите внимание на пример ниже
 
 ```php
 use Tak\Liveproto\Enums\CommandType;

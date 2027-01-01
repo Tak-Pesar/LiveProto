@@ -4,7 +4,7 @@
 
 ---
 
-## چرا :id=why
+## چرا
 
 تلگرام همه چیز را با `AES-256-IGE` رمزنگاری می‌کند، حالتی که اکستنشن OpenSSL در PHP ندارد، پس LiveProto مجبور است آن را در PHP بسازد و برای هر `16` بایت داده یک بار `openssl_encrypt` را فراخوانی می‌کند
 
@@ -20,7 +20,7 @@
 
 ---
 
-## پیش‌نیازها :id=requirements
+## پیش‌نیازها
 
 - `Linux`, `macOS` یا `Windows`، 64 بیتی
 - `git` و `curl`
@@ -43,7 +43,7 @@ php-config --extension-dir
 
 ---
 
-## نصب :id=installation
+## نصب
 
 آسان‌ترین راه برای نصب و فعال کردن اکستنشن
 
@@ -64,7 +64,7 @@ git clone https://github.com/TakNone/tgcrypto && cd tgcrypto && sudo bash instal
 
 !> نصب‌کننده فقط همان `php.ini` را ویرایش می‌کند که `php --ini` نشان می‌دهد، وقتی اسکریپت‌های خود را با PHP دیگری اجرا می‌کنید (نسخه‌ی دیگر، `php-fpm` ...) `extension=tgcrypto.so` را به `php.ini` همان هم اضافه کنید
 
-### دستی :id=manual
+### دستی
 
 می‌توانید مراحل نصب‌کننده را خودتان هم انجام دهید
 
@@ -116,7 +116,7 @@ docker run --rm -it --init -v "$PWD":/app liveproto-tgcrypto php bot.php
 
 ---
 
-## بررسی :id=checking
+## بررسی
 
 ```bash
 php -m | grep tgcrypto
@@ -134,7 +134,7 @@ var_dump(extension_loaded('tgcrypto'));
 
 ---
 
-## استفاده از آن در LiveProto :id=using-it-in-liveproto
+## استفاده از آن در LiveProto
 
 چیزی برای فعال کردن و چیزی برای تغییر در کد شما وجود ندارد
 
@@ -168,7 +168,7 @@ $client->start();
 
 ---
 
-## توابع :id=functions
+## توابع
 
 این اکستنشن هیچ کلاسی ندارد، سه تابع و یک ثابت به PHP اضافه می‌کند و می‌توانید مستقیم هم از آن‌ها استفاده کنید
 
@@ -211,7 +211,7 @@ var_dump($p === 0x494C553B,$q === 0x53911073);
 
 ---
 
-## تست :id=testing
+## تست
 
 مخزن تست‌های خودش را دارد، این تست‌ها زمان اجرای هر کدام را هم چاپ می‌کنند
 
@@ -245,7 +245,7 @@ echo 'It took ' , microtime(true) - $start , ' seconds' , PHP_EOL;
 
 ---
 
-## به‌روزرسانی و حذف :id=updating-and-removing
+## به‌روزرسانی و حذف
 
 - برای به‌روزرسانی، در پوشه‌ی مخزن `git pull` را اجرا کنید و دوباره `sudo bash install.sh` را اجرا کنید
 - بعد از ارتقای PHP به نسخه‌ی دیگر، نصب‌کننده را دوباره اجرا کنید، هر اکستنشن برای یک نسخه از PHP ساخته می‌شود
@@ -253,7 +253,7 @@ echo 'It took ' , microtime(true) - $start , ' seconds' , PHP_EOL;
 
 ---
 
-## مشکلات :id=problems
+## مشکلات
 
 | پیام | دلیل | چه باید کرد |
 |------------|------------|------------|

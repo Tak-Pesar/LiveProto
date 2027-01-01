@@ -28,7 +28,7 @@
 
 > *PHP 的 MTProto Telegram 客户端*
 
-## 这是什么 :id=what-it-is
+## 这是什么
 
 这个库让你可以通过 MTProto 协议连接到 Telegram 服务器。它让数据传输更加简单，可以用来创建你自己的机器人和应用。本质上，它就是一个 Telegram 的 MTProto 客户端
 
@@ -36,7 +36,7 @@
 
 更多细节请参阅[快速开始](zh/quickstart.md)
 
-## 特性 :id=features
+## 特性
 
 - 极快 — 胜过任何同类库！
 - 配置快速简单
@@ -48,7 +48,7 @@
 - 支持代理：`socks5`、`socks4`、`http`、`https` 和 `mtproxy`
 - 私密聊天、使用并行连接的文件传输，以及[语音和视频通话](zh/phptgcalls.md)
 
-## 从哪里开始 :id=where-to-start
+## 从哪里开始
 
 | 我想要 | 阅读 |
 |------------|------------|
@@ -59,10 +59,10 @@
 | 调用 Telegram API 的某个方法 | [调用](zh/invoking.md) |
 | 在服务器上运行 | [运行](zh/running.md) |
 
-## 示例 :id=examples
+## 示例
 
 请查看[示例](zh/examples.md)页面
 
-## 社区 :id=community
+## 社区
 
 用户和开发团队通常都在 [Telegram](https://t.me/LiveProtoChat) 上

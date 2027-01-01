@@ -7,7 +7,7 @@
 
 ---
 
-## Как это работает :id=how-it-works
+## Как это работает
 
 Обработчик это функция, замыкание или публичный метод класса, и три вещи определяют, будет ли он вызван для обновления
 
@@ -42,7 +42,7 @@ $client->start();
 
 ---
 
-## Собственные типы событий :id=custom-event-types
+## Собственные типы событий
 
 Их пространство имён: `Tak\Liveproto\Filters\Events\__X__`
 
@@ -100,7 +100,7 @@ $client->start();
 
 ---
 
-## Подписка на обновления :id=subscribe-for-updates
+## Подписка на обновления
 
 Здесь есть несколько способов, с которыми я вас познакомлю
 
@@ -108,7 +108,7 @@ $client->start();
 
 ---
 
-### Функция :id=function
+### Функция
 
 ```php
 use Tak\Liveproto\Filters\Filter;
@@ -135,7 +135,7 @@ $client->start(); // You must start the client to receive updates
 ```
 ---
 
-### Замыкание :id=closure
+### Замыкание
 
 ```php
 use Tak\Liveproto\Filters\Events\CallbackQuery;
@@ -163,7 +163,7 @@ $client->start(); // You must start the client to receive updates
 ```
 ---
 
-### Методы класса :id=class-methods
+### Методы класса
 
 ```php
 use Tak\Liveproto\Filters\Filter;
@@ -199,7 +199,7 @@ $client->start(); // You must start the client to receive updates
 
 ---
 
-#### Получение всех raw-обновлений :id=get-all-raw-updates
+#### Получение всех raw-обновлений
 
 ```php
 use Tak\Liveproto\Filters\Filter;
@@ -238,7 +238,7 @@ $client->start(); // You must start the client to receive updates
 
 ---
 
-## Интерфейсы фильтров обновлений :id=update-filter-interfaces
+## Интерфейсы фильтров обновлений
 
 Их пространство имён: `Tak\Liveproto\Filters\Interfaces\__X__`
 
@@ -327,7 +327,7 @@ $client->start(); // You must start the client to receive updates
 
 ---
 
-### Использование интерфейсов :id=usage-of-interfaces
+### Использование интерфейсов
 
 !> Некоторые из этих примеров нереалистичны и, возможно, вообще никогда не встречаются, они нужны исключительно для практики и обучения
 
@@ -407,7 +407,7 @@ function onPrivateInlineKeyboard(Incoming & IsPrivate & HasReplyMarkup $update) 
 
 ---
 
-## Атрибуты фильтров обновлений :id=update-filter-attributes
+## Атрибуты фильтров обновлений
 
 Их пространство имён: `Tak\Liveproto\Filters\Filter\__X__`
 
@@ -433,7 +433,7 @@ function ban(Incoming $update) : void {
 
 ---
 
-### Использование атрибутов :id=usage-of-attributes
+### Использование атрибутов
 
 ```php
 use Tak\Liveproto\Filters\Filter;
@@ -563,7 +563,7 @@ function deleteMessages(object $update) : void {
 
 ---
 
-## Middleware :id=middlewares
+## Middleware
 
 Middleware позволяет перехватывать, проверять и фильтровать входящие обновления до того, как они дойдут до конечного обработчика. Это отлично подходит для сквозной логики вроде аутентификации, ограничения частоты запросов и проверки ролей
 
@@ -575,7 +575,7 @@ Middleware позволяет перехватывать, проверять и 
 
 ---
 
-### Написание middleware :id=writing-a-middleware
+### Написание middleware
 
 Класс middleware наследует `Tak\Liveproto\Filters\Middleware`, является атрибутом и имеет метод `process`
 
@@ -605,7 +605,7 @@ final class RoleMiddleware extends Middleware {
 
 ---
 
-### Stacked Attributes (декларативный стиль) :id=stacked-attributes-declarative-style
+### Stacked Attributes (декларативный стиль)
 
 ```php
 use Tak\Liveproto\Filters\Filter;
@@ -636,7 +636,7 @@ $client->start(); // You must start the client to receive updates
 
 ---
 
-### Inline Fluent Builder (функциональный стиль) :id=inline-fluent-builder-functional-style
+### Inline Fluent Builder (функциональный стиль)
 
 ```php
 $client->addHandler(function(object $update) : void {
@@ -656,7 +656,7 @@ $client->start(); // You must start the client to receive updates
 
 ---
 
-## Получение одного обновления :id=fetch-one-update
+## Получение одного обновления
 
 Предположим, вы хотите дождаться обновления, а затем продолжить работу, вот один из способов
 

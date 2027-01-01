@@ -4,7 +4,7 @@
 
 ---
 
-## 创建客户端 :id=creating-a-client
+## 创建客户端
 
 这里说明如何创建一个 <mark>LiveProto 客户端</mark> 实例
 
@@ -53,7 +53,7 @@ $client = new Client('YourSessionName','string',$settings);
 
 在这个对象中准确指定你想为会话使用的配置
 
-?> 注意：该对象必须是 [`Tak\Liveproto\Utils\Settings`](zh/configuration.md#Settings) 的实例
+?> 注意：该对象必须是 [`Tak\Liveproto\Utils\Settings`](zh/configuration.md#设置) 的实例
 
 </details>
 
@@ -65,7 +65,7 @@ $client = new Client('YourSessionName','string',$settings);
 
 ---
 
-## 你的第一个机器人 :id=your-first-bot
+## 你的第一个机器人
 
 > 将其保存为 `bot.php` 并用 `php bot.php` 运行，它只会询问一次机器人 token（或手机号），之后会回复每一条私聊消息
 
@@ -115,7 +115,7 @@ $client->start();
 
 ---
 
-## 不接收更新，只调用 API :id=calling-the-api-without-updates
+## 不接收更新，只调用 API
 
 > 如果只想完成一些操作然后退出，请自行连接和断开
 
@@ -136,7 +136,7 @@ $client->disconnect();
 
 ---
 
-## 接下来 :id=what-is-next
+## 接下来
 
 - [处理更新](zh/handlers.md)，接收账号中发生的事件
 - [方法](zh/methods.md)，库中用于消息、键盘、文件和 Peer 的方法

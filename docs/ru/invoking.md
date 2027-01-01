@@ -9,7 +9,7 @@
 
 ---
 
-## Объектно-ориентированная цепочка вызовов :id=object-oriented-method-chaining
+## Объектно-ориентированная цепочка вызовов
 
 ```php
 $peer = $client->get_input_peer('@LiveProtoChat');
@@ -37,7 +37,7 @@ var_dump($namespace->sendMessage(peer : $peer,message : $message,random_id : ran
 
 ---
 
-## Динамический вызов метода :id=dynamic-method-invocation
+## Динамический вызов метода
 
 ```php
 $peer = $client->get_input_peer('@LiveProtoChat');
@@ -63,7 +63,7 @@ var_dump($client('messages/sendMessage',array('peer'=>$peer,'message'=>$message,
 
 ---
 
-## Несколько запросов :id=multiple-requests
+## Несколько запросов
 
 ```php
 $peers = ['@LiveProtoChat','@LiveProtoBot'];
@@ -105,7 +105,7 @@ var_dump($client('messages.sendMessageMultiple',[...$requests,'responses'=>true]
 var_dump($client('messages/sendMessageMultiple',[array('peer'=>$client->get_input_peer($peers[false]),'message'=>$message,'random_id'=>random_int(PHP_INT_MIN,PHP_INT_MAX),'entities'=>$entities),array('peer'=>$client->get_input_peer($peers[true]),'message'=>$message,'random_id'=>random_int(PHP_INT_MIN,PHP_INT_MAX),'entities'=>$entities),'responses'=>true]));
 ```
 
-### Дополнительные параметры :id=additional-parameters
+### Дополнительные параметры
 
 > В запросах можно использовать и другие параметры, которые обрабатывает библиотека и которые дают вам ряд возможностей
 
@@ -130,16 +130,16 @@ var_dump($config->extra);
 
 - Запрос, завершившийся внутренней ошибкой Telegram (код `500`), отправляется снова автоматически
 - Когда `timeout` запроса истекает, выбрасывается `Tak\Asyncio\Errors\CancelledError`, и запрос повторно не отправляется
-- Любая другая ошибка выбрасывается как [RpcError](ru/errors.md#handling-errors)
+- Любая другая ошибка выбрасывается как [RpcError](ru/errors.md#обработка-ошибок)
 
-### Параметры нескольких запросов :id=parameters-of-multiple-requests
+### Параметры нескольких запросов
 
 > Имя метода, оканчивающееся на `Multiple`, отправляет несколько запросов сразу: каждый аргумент — это массив параметров одного запроса, а результат — массив результатов в том же порядке
 
 | Параметр | Тип | По умолчанию | Описание |
 | --- | --- | --- | --- |
 | `responses` | `Boolean` | `false` | Если false, запросы отправляются без ожидания их результатов |
-| `queued` | `Boolean` | `false` | Если true, Telegram выполняет запросы один за другим в заданном вами порядке, читайте [Последовательные запросы](ru/invoking.md#sequential-requests) |
+| `queued` | `Boolean` | `false` | Если true, Telegram выполняет запросы один за другим в заданном вами порядке, читайте [Последовательные запросы](ru/invoking.md#последовательные-запросы) |
 | `cooldown` | `Float` | `0` | Сколько секунд ждать между отправкой двух запросов |
 
 ---
@@ -152,7 +152,7 @@ var_dump($config->extra);
 var_dump($client->messages->sendMessage(peer : $peer,message : 'A message is sent via Telegram Business Bot',random_id : random_int(PHP_INT_MIN,PHP_INT_MAX),businessConnectionId : 'Abcd...'));
 ```
 
-#### Отключение обновлений :id=disabling-updates
+#### Отключение обновлений
 
 [invokeWithoutUpdates](https://tl.liveproto.dev/method/invokeWithoutUpdates) позволяет выполнить запрос, не подписывая используемое соединение на обновления (для файловых запросов это включено по умолчанию)
 
@@ -164,7 +164,7 @@ var_dump($temp->messages->sendMessage(peer : $peer,message : 'We will not track 
 
 ?> Примечание: это не то же самое, что настройка [Receive Updates](ru/configuration.md#receive-updates), оборачивается только этот один запрос
 
-#### Последовательные запросы :id=sequential-requests
+#### Последовательные запросы
 
 По умолчанию сервер обрабатывает параллельные запросы в произвольном порядке. Существуют два вспомогательных метода для случаев, когда клиенту нужно, чтобы определённые запросы были обработаны в определённом порядке, и он намерен отправить новый запрос до завершения предыдущего
 Эти методы позволяют снизить задержку вызовов, требующих строгого порядка, поскольку клиенту не нужно ждать результата предыдущего вызова перед отправкой следующего в очереди, и он может отправить их все вместе
@@ -207,7 +207,7 @@ var_dump($messages);
 
 ---
 
-## Конструкторы :id=constructors
+## Конструкторы
 
 > Объекты, которые метод принимает в качестве параметра, создаются так же — по имени [конструктора](https://tl.liveproto.dev/constructor)
 

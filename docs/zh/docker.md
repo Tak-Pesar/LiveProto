@@ -4,7 +4,7 @@
 
 ---
 
-## 镜像里有什么 :id=what-is-inside
+## 镜像里有什么
 
 | 内容 | 位置 | 说明 |
 |------------|------------|------------|
@@ -20,7 +20,7 @@
 
 ---
 
-## 获取镜像 :id=getting-the-image
+## 获取镜像
 
 安装 Docker 并用 `docker --version` 确认
 
@@ -42,7 +42,7 @@ docker run --rm taknone/liveproto:latest composer show --working-dir=/opt/livepr
 
 ---
 
-## 运行你的脚本 :id=running-your-script
+## 运行你的脚本
 
 为你的项目创建一个目录，并把脚本放进去，例如 `bot.php`
 
@@ -80,7 +80,7 @@ docker run --rm -it --init -v "$PWD":/app taknone/liveproto:latest php bot.php
 
 !> 在容器里请用 `require_once 'vendor/autoload.php';` 加载库，示例中的 `file_exists('vendor/autoload.php')` 检查只会查看你自己的目录，当其中没有 `vendor` 目录时会去下载 Phar 文件
 
-### 在后台运行 :id=in-the-background
+### 在后台运行
 
 先用上面的命令登录一次，然后把同一个脚本作为 detached 容器启动
 
@@ -98,7 +98,7 @@ docker stop liveproto
 docker start liveproto
 ```
 
-### 试用示例 :id=trying-the-examples
+### 试用示例
 
 仓库中的示例已包含在镜像里，它们直接使用已安装的库运行
 
@@ -163,7 +163,7 @@ docker compose down
 
 ---
 
-## 数据库服务 :id=database-services
+## 数据库服务
 
 `compose.yaml` 文件还为 LiveProto 支持的每一种[数据库](zh/database.md)准备了服务器，在你通过 profile 启用之前它们都是关闭的
 
@@ -232,7 +232,7 @@ DB_DATABASE=liveproto
 
 ---
 
-## 使用你自己的包 :id=your-own-packages
+## 使用你自己的包
 
 当你的项目需要其他包时，把它做成一个 Composer 项目，镜像中的 Composer 会把它们安装到你的目录里
 
@@ -264,7 +264,7 @@ docker run --rm -it -v "$PWD":/app taknone/liveproto:latest composer require ven
 
 ---
 
-## 构建你自己的镜像 :id=your-own-image
+## 构建你自己的镜像
 
 要添加 PHP 扩展或其他任何东西，请在这个镜像的基础上构建一个新镜像
 
@@ -285,7 +285,7 @@ docker run --rm -it --init -v "$PWD":/app my-liveproto php bot.php
 
 > [TgCrypto](zh/tgcrypto.md#docker) 扩展也是用同样的方式添加的
 
-### 从源码构建 :id=building-from-the-source
+### 从源码构建
 
 ```bash
 git clone https://github.com/TakNone/LiveProto && cd LiveProto
@@ -295,7 +295,7 @@ docker build -t taknone/liveproto:latest .
 
 ---
 
-## 更新 :id=updating
+## 更新
 
 库是在构建镜像时安装的，要获取新版本，请重新拉取镜像并重新创建容器
 

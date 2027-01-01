@@ -16,7 +16,7 @@ $client = new Client('session','sqlite',$settings);
 
 ---
 
-## متودها :id=methods
+## متودها
 
 - `__construct` => <kbd>void</kbd> : کلاینت تلگرام را مقداردهی اولیه می‌کند
 
@@ -75,7 +75,7 @@ $client = new Client('session','sqlite',$settings);
 
 - `registerFilteredClasses` => <kbd>void</kbd> : از هر کلاسی در اسکریپت شما که attribute از نوع `#[Filter]` دارد یک آبجکت می‌سازد و آن را به عنوان [هندلر](fa/handlers.md) اضافه می‌کند، `start` خودش آن را فراخوانی می‌کند
 
-- `addHandler` => <kbd>object</kbd> : یک callback به عنوان هندلر آپدیت اضافه می‌کند، با آبجکتی که برمی‌گردد می‌توانید [میدل‌ور](fa/handlers.md#inline-fluent-builder-functional-style) اضافه کنید
+- `addHandler` => <kbd>object</kbd> : یک callback به عنوان هندلر آپدیت اضافه می‌کند، با آبجکتی که برمی‌گردد می‌توانید [میدل‌ور](fa/handlers.md#inline-fluent-builder-سبک-تابعی) اضافه کنید
 
   - <kbd>object | callable $callback</kbd> , هندلری که برای آپدیت‌های ورودی فراخوانی می‌شود
   - <kbd>? string $unique = null</kbd> , یک کلید اختیاری برای شناسایی این هندلر
@@ -102,7 +102,7 @@ $client = new Client('session','sqlite',$settings);
 
 ---
 
-## ویژگی‌ها :id=properties
+## ویژگی‌ها
 
 | ویژگی | نوع | توضیح |
 |------------|------------|------------|

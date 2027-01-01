@@ -4,7 +4,7 @@
 
 ---
 
-## پیش‌نیازها :id=requirements
+## پیش‌نیازها
 
 | پیش‌نیاز | توضیح |
 |------------|------------|
@@ -22,7 +22,7 @@ php -v
 php -m
 ```
 
-?> نکته، ایمیج [داکر](fa/docker.md) و [نصب‌کننده‌ی Bash](fa/installation.md#bash-installer) همه‌ی این‌ها را با خود می‌آورند، برای هیچ‌کدام از [دیتابیس‌های نشست](fa/database.md) به اکستنشن دیتابیس مثل `PDO` نیاز ندارید
+?> نکته، ایمیج [داکر](fa/docker.md) و [نصب‌کننده‌ی Bash](fa/installation.md#نصبکنندهی-bash) همه‌ی این‌ها را با خود می‌آورند، برای هیچ‌کدام از [دیتابیس‌های نشست](fa/database.md) به اکستنشن دیتابیس مثل `PDO` نیاز ندارید
 
 ---
 
@@ -92,7 +92,7 @@ require_once 'vendor/autoload.php';
 
 ---
 
-### Composer از صفر :id=composer-from-scratch
+### Composer از صفر
 
 `taknone/bootstrapper` یک پلاگین Composer است که هنگام نصب کتابخانه اسکیمای TL تلگرام را کامپایل می‌کند، Composer بار اول از شما اجازه می‌گیرد و با `allow-plugins` زیر دیگر سوال نمی‌کند
 
@@ -120,7 +120,7 @@ composer update
 
 ---
 
-## بر پایه‌ی Docker :id=docker-based
+## بر پایه‌ی Docker
 
 Docker را نصب کنید و با `docker --version` از نصب آن مطمئن شوید
 
@@ -156,7 +156,7 @@ php examples/bot-example.php
 
 ---
 
-## نصب‌کننده‌ی Bash :id=bash-installer
+## نصب‌کننده‌ی Bash
 
 این اسکریپت package manager سیستم شما را پیدا می‌کند (`apt`, `dnf`, `yum`, `pacman`, `apk` یا `brew`)، PHP را همراه با اکستنشن‌های لازم و Composer نصب می‌کند و سپس کتابخانه را با Composer در پوشه‌ی `library` در home directory شما (`~/library`) نصب می‌کند
 
@@ -176,7 +176,7 @@ require_once getenv('HOME').'/library/vendor/autoload.php';
 
 ---
 
-## پلاگین‌ها / اکستنشن‌ها :id=plugins-extensions
+## پلاگین‌ها / اکستنشن‌ها
 
 این موارد اختیاری هستند و هر کدام جداگانه نصب می‌شوند
 

@@ -18,7 +18,7 @@
   - NEED_SIGNUP <kbd>6</kbd>
   - LOGIN <kbd>7</kbd>
 
-你可以用下面的方法获取会话当前所处的步骤，并自行完成下一步，各步骤的含义见[授权](zh/authorization.md#authorization-state)
+你可以用下面的方法获取会话当前所处的步骤，并自行完成下一步，各步骤的含义见[授权](zh/authorization.md#授权状态)
 
 ```php
 use Tak\Liveproto\Enums\Authentication;
@@ -54,7 +54,7 @@ if($step === Authentication::NEED_CODE){
   - PIPE <kbd>|</kbd>
   - AT <kbd>@</kbd>
 
-它用于[更新处理器](zh/handlers.md)相关的 [Command 过滤器](zh/handlers.md#update-filter-attributes)，请注意下面的示例
+它用于[更新处理器](zh/handlers.md)相关的 [Command 过滤器](zh/handlers.md#更新过滤器-attribute)，请注意下面的示例
 
 ```php
 use Tak\Liveproto\Enums\CommandType;

@@ -4,7 +4,7 @@
 
 ---
 
-## 三种名称 :id=three-kinds-of-names
+## 三种名称
 
 | 种类 | 示例 | 说明 |
 |------------|------------|------------|
@@ -16,7 +16,7 @@
 
 ---
 
-## 创建对象 :id=creating-an-object
+## 创建对象
 
 > 在客户端上调用构造器的名称，并按名称传入参数
 
@@ -47,7 +47,7 @@ $client->messages->sendMedia(peer : $client->get_input_peer('me'),media : $media
 
 ---
 
-## 读取对象 :id=reading-an-object
+## 读取对象
 
 > 字段以属性的方式读取
 
@@ -96,7 +96,7 @@ echo json_encode($config->toArray(),JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE |
 
 ---
 
-## 不是对象的结果 :id=results-that-are-not-objects
+## 不是对象的结果
 
 - 结果为 `Bool` 的方法返回 PHP 的 `bool`
 - 结果为 `Vector` 的方法返回 `array`
@@ -114,7 +114,7 @@ var_dump(count($users)); // int(1)
 
 ---
 
-## 更新 :id=updates
+## 更新
 
 > 许多方法（例如发送消息）会返回一个 [Updates](https://tl.liveproto.dev/type/Updates) 对象，它与你的[处理器](zh/handlers.md)收到的内容相同，新消息就在它的 `updates` 中
 

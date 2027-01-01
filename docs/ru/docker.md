@@ -4,7 +4,7 @@
 
 ---
 
-## Что внутри :id=what-is-inside
+## Что внутри
 
 | Что | Где | Примечание |
 |------------|------------|------------|
@@ -20,7 +20,7 @@
 
 ---
 
-## Получение образа :id=getting-the-image
+## Получение образа
 
 Установите Docker и проверьте его командой `docker --version`
 
@@ -42,7 +42,7 @@ docker run --rm taknone/liveproto:latest composer show --working-dir=/opt/livepr
 
 ---
 
-## Запуск вашего скрипта :id=running-your-script
+## Запуск вашего скрипта
 
 Создайте папку для проекта и положите в неё свой скрипт, например `bot.php`
 
@@ -80,7 +80,7 @@ docker run --rm -it --init -v "$PWD":/app taknone/liveproto:latest php bot.php
 
 !> В контейнере подключайте библиотеку через `require_once 'vendor/autoload.php';`, проверка `file_exists('vendor/autoload.php')` из примеров смотрит только в вашу папку и скачивает Phar-файл, если в ней нет папки `vendor`
 
-### В фоне :id=in-the-background
+### В фоне
 
 Один раз войдите в аккаунт командой выше, затем запустите тот же скрипт как detached-контейнер
 
@@ -98,7 +98,7 @@ docker stop liveproto
 docker start liveproto
 ```
 
-### Пробуем примеры :id=trying-the-examples
+### Пробуем примеры
 
 Примеры из репозитория уже есть в образе, они запускаются рядом с установленной библиотекой
 
@@ -163,7 +163,7 @@ docker compose down
 
 ---
 
-## Сервисы баз данных :id=database-services
+## Сервисы баз данных
 
 В файле `compose.yaml` также есть сервер для каждой [базы данных](ru/database.md), которую поддерживает LiveProto, они выключены, пока вы не запросите их через profile
 
@@ -232,7 +232,7 @@ DB_DATABASE=liveproto
 
 ---
 
-## Ваши собственные пакеты :id=your-own-packages
+## Ваши собственные пакеты
 
 Если вашему проекту нужны другие пакеты, сделайте его Composer-проектом, Composer из образа установит их в вашу папку
 
@@ -264,7 +264,7 @@ docker run --rm -it -v "$PWD":/app taknone/liveproto:latest composer require ven
 
 ---
 
-## Ваш собственный образ :id=your-own-image
+## Ваш собственный образ
 
 Чтобы добавить расширение PHP или что-то ещё, соберите образ на основе этого
 
@@ -285,7 +285,7 @@ docker run --rm -it --init -v "$PWD":/app my-liveproto php bot.php
 
 > Расширение [TgCrypto](ru/tgcrypto.md#docker) добавляется таким же образом
 
-### Сборка из исходников :id=building-from-the-source
+### Сборка из исходников
 
 ```bash
 git clone https://github.com/TakNone/LiveProto && cd LiveProto
@@ -295,7 +295,7 @@ docker build -t taknone/liveproto:latest .
 
 ---
 
-## Обновление :id=updating
+## Обновление
 
 Библиотека устанавливается при сборке образа, скачайте образ заново, чтобы получить новую версию, и пересоздайте контейнер
 

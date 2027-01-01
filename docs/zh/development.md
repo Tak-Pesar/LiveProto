@@ -4,9 +4,9 @@
 
 ---
 
-## 获取源码 :id=getting-the-source
+## 获取源码
 
-> 你需要[环境要求](zh/installation.md#requirements)中的全部内容，外加 `git` 和 [Composer](https://getcomposer.org)
+> 你需要[环境要求](zh/installation.md#环境要求)中的全部内容，外加 `git` 和 [Composer](https://getcomposer.org)
 
 ```bash
 git clone https://github.com/TakNone/LiveProto.git
@@ -24,16 +24,16 @@ composer install
 
 ---
 
-## 仓库 :id=repository
+## 仓库
 
 | 路径 | 是什么 |
 |------------|------------|
-| `src` | 库本身，各目录在[架构](zh/architecture.md#folders)中有说明 |
+| `src` | 库本身，各目录在[架构](zh/architecture.md#目录)中有说明 |
 | `examples` | `bot-example.php` 和 `gift-notification.php`，两个完整的脚本 |
 | `docs` | 本网站，包括每种语言的页面和位于 `docs/site` 的生成器 |
 | `composer.json` | 包的定义、依赖要求，以及 `src` 和 `src/loader.php` 的自动加载 |
 | `Dockerfile`、`compose.yaml`、`.dockerignore` | [Docker](zh/docker.md) 镜像 |
-| `install.sh` | [Bash 安装脚本](zh/installation.md#bash-installer) |
+| `install.sh` | [Bash 安装脚本](zh/installation.md#bash-安装脚本) |
 | `.github/workflows/php.yml` | 发布工作流 |
 | `.github/composer.json` | 发布工作流为构建 Phar 文件而安装的项目 |
 | `vercel.json` | 文档网站在 Vercel 上的构建配置 |
@@ -41,7 +41,7 @@ composer install
 
 ---
 
-## 在哪里修改 :id=where-to-change
+## 在哪里修改
 
 > 在这张表里找到你想做的事，每一行在下面都有说明
 
@@ -58,7 +58,7 @@ composer install
 | 更新 schema 或 Layer | [Bootstrapper](https://github.com/TakNone/Bootstrapper) 仓库 |
 | 修改事件循环、套接字或数据库连接 | [Asyncio](https://github.com/TakNone/Asyncio) 仓库 |
 
-### 库方法 :id=library-methods
+### 库方法
 
 > `src/Tl/Methods` 中的每个文件都是一个 trait，`Tak\Liveproto\Tl\Caller` 使用了全部这些 trait，所以 trait 中的 public 方法就成为客户端的方法
 
@@ -97,7 +97,7 @@ trait Users {
 - 必须是某个特定类型的 TL 对象的参数，要加上 `Tak\Liveproto\Attributes\Type` 的 `#[Type('...')]` 注解，类型不对时它会抛出 `InvalidArgumentException`
 - 参数带有这类注解的方法要声明为 `protected`，这样外部的调用会经过 `Caller` 的 `__call`，注解在方法运行之前被检查；`public` 方法的注解不会被检查，因为 PHP 会直接调用它
 
-### 事件 :id=events
+### 事件
 
 > 事件是 `src/Filters/Events` 中继承 `Tak\Liveproto\Filters\Filter` 的类，它的 `apply` 方法接收每一个更新，并返回交给处理器的对象，更新不属于它时返回 `false`
 
@@ -119,9 +119,9 @@ final class NewMessage extends Filter {
 
 - 这个对象由 `Tak\Liveproto\Handlers\Events::copy($update)` 创建
 - [绑定方法](zh/bound.md)是闭包，事件把一个 callable 放进 `$event->addBoundMethods`，`Handlers\Updates` 会在调用处理器之前调用它，可以参考 `src/Filters/Events/Messages.php`
-- 请把新事件加入[更新处理器](zh/handlers.md#custom-event-types)，并把它的绑定方法加入[绑定方法](zh/bound.md)
+- 请把新事件加入[更新处理器](zh/handlers.md#自定义事件类型)，并把它的绑定方法加入[绑定方法](zh/bound.md)
 
-### 注解过滤器 :id=attribute-filters
+### 注解过滤器
 
 > 注解过滤器是 `src/Filters/Filter` 中继承同一个 `Filter` 类的类，更新通过时 `apply` 返回该更新，不通过时返回 `false`
 
@@ -138,7 +138,7 @@ final class Update extends Filter {
 }
 ```
 
-### 接口过滤器 :id=interface-filters
+### 接口过滤器
 
 > 接口过滤器是一个空接口，真正的检查写在别处，所以需要三处修改
 
@@ -148,15 +148,15 @@ final class Update extends Filter {
 
 !> 没有对应 `case` 的名称会放行所有更新，因为 `switch` 的 `default` 返回 `true`
 
-### 设置 :id=settings
+### 设置
 
 > `Tak\Liveproto\Utils\Settings` 没有为每个设置项定义属性，`set<Name>` 和 `get<Name>` 由 `__call` 响应，名称不区分大小写
 
 - 设置项的默认值和校验是 `Settings::__get` 中的一个 `case`，名称为小写
-- 未设置的设置项还会通过 `Settings::envGuess` 在[环境变量](zh/configuration.md#environment-variables)中查找
+- 未设置的设置项还会通过 `Settings::envGuess` 在[环境变量](zh/configuration.md#环境变量)中查找
 - 请把新的设置项加入[配置](zh/configuration.md)
 
-### 会话数据库 :id=session-databases
+### 会话数据库
 
 > 驱动是 `src/Database` 中同时实现 `AbstractDB` 和 `AbstractPeers` 的类
 
@@ -179,7 +179,7 @@ interface AbstractDB {
 - 现有驱动使用 `Tak\Asyncio\Database\connect`，所以不会阻塞事件循环
 - 请把新驱动加入[数据库](zh/database.md)
 
-### 传输协议 :id=transport-protocols
+### 传输协议
 
 > 协议是 `src/Network/Protocols` 中带有两个方法的类，`encode` 在写入之前给数据包加帧，`decode` 从连接中读取一个数据包
 
@@ -192,7 +192,7 @@ public function decode(object $tcpClient) : string
 - `Tak\Liveproto\Enums\ProtocolType` 中每个 case 的值就是类名
 - `Tak\Liveproto\Network\TcpTransport::connect` 负责创建协议，每个 case 的构造函数参数也在那里选择
 
-### RPC 错误 :id=rpc-errors
+### RPC 错误
 
 > `src/Errors/errors.json` 是错误消息及其描述的列表，`RpcError` 用它来实现 `getDescription()` 和 `getValue()`
 
@@ -208,7 +208,7 @@ public function decode(object $tcpClient) : string
 
 ---
 
-## 代码风格 :id=code-style
+## 代码风格
 
 > 仓库没有格式化工具，也没有 linter，所以请保持你所修改文件的风格，源码中处处使用的是这些约定
 
@@ -221,7 +221,7 @@ public function decode(object $tcpClient) : string
 
 ---
 
-## 检查修改 :id=checking-a-change
+## 检查修改
 
 !> 本仓库没有自动化测试，没有静态分析，也没有在 pull request 上运行的工作流，所以修改需要手动检查
 
@@ -232,14 +232,14 @@ php -l src/Network/Client.php
 ```
 
 2. 运行一个用到你所改内容的脚本，`examples` 目录中的脚本是不错的起点，并使用[测试服务器](zh/testservers.md)，这样就不需要真实账号
-3. 阅读这次运行的[日志](zh/running.md#logs)
+3. 阅读这次运行的[日志](zh/running.md#日志)
 4. 如果你修改了文档，请构建网站
 
 > 位于其他仓库的部分有自己的测试，Bootstrapper 有针对 schema 编译器的 `tests` 目录，Asyncio 也有自己的 `tests` 目录
 
 ---
 
-## 文档 :id=docs
+## 文档
 
 > 网站由 `docs` 目录中的 markdown 文件构建，需要 Node.js `20` 或更高版本
 
@@ -256,17 +256,21 @@ npm run build
 - 某种语言中不存在的页面会以英文显示，并附带一条提示
 - 英文页面是源头，先修改它，再修改其他语言中的相同位置
 - 语言列在 `docs/site/config.js` 中，每种语言的界面文本位于 `docs/site/locales`
-- 代码块、链接和标题的 id 在所有语言中必须保持一致，翻译后的标题在末尾用 `:id=` 保留英文 id
+- 代码块和链接在所有语言中必须保持一致，只有指向已翻译标题的链接的锚点会变化
+- 翻译后的标题不带 `:id=`，网站根据标题自身的文本生成它的 id：转为小写，去掉 `,` `.` `:` 和 `( )` 这类标点，去掉波斯语的半空格（ZWNJ），并用 `-` 代替空格，链接使用这个 id
+- 在同一页面中重复的标题会得到 `-1`、`-2`，依此类推，当指向其他页面的链接的锚点不存在时，`npm run build` 会发出警告
 
 ```markdown
-## Установка :id=installation
+## Горячая перезагрузка
+
+[Горячая перезагрузка](ru/running.md#горячая-перезагрузка)
 ```
 
 !> 每种语言的[方法](zh/methods.md)页面都是生成的，手动对 `methods.md` 所做的修改会在下次生成时丢失，它的生成器保存在本仓库之外
 
 ---
 
-## 发布 :id=releases
+## 发布
 
 > 发布是手动进行的，在 GitHub 的 Actions 选项卡中用 `v1.2.3` 这样的 tag 启动 `Build PHAR and upload to release` 工作流
 

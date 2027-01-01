@@ -4,7 +4,7 @@
 
 ---
 
-## 环境要求 :id=requirements
+## 环境要求
 
 | 要求 | 说明 |
 |------------|------------|
@@ -22,7 +22,7 @@ php -v
 php -m
 ```
 
-?> 注意：[Docker](zh/docker.md) 镜像和 [Bash 安装脚本](zh/installation.md#bash-installer)已经包含以上全部内容；任何一种[会话数据库](zh/database.md)都不需要 `PDO` 之类的数据库扩展
+?> 注意：[Docker](zh/docker.md) 镜像和 [Bash 安装脚本](zh/installation.md#bash-安装脚本)已经包含以上全部内容；任何一种[会话数据库](zh/database.md)都不需要 `PDO` 之类的数据库扩展
 
 ---
 
@@ -92,7 +92,7 @@ require_once 'vendor/autoload.php';
 
 ---
 
-### 从零开始使用 Composer :id=composer-from-scratch
+### 从零开始使用 Composer
 
 `taknone/bootstrapper` 是一个 Composer 插件，它会在安装库时编译 Telegram 的 TL schema；Composer 第一次会征求你的许可，加上下面的 `allow-plugins` 之后就不会再询问
 
@@ -120,7 +120,7 @@ composer update
 
 ---
 
-## 基于 Docker :id=docker-based
+## 基于 Docker
 
 安装 Docker 并用 `docker --version` 确认
 
@@ -156,7 +156,7 @@ php examples/bot-example.php
 
 ---
 
-## Bash 安装脚本 :id=bash-installer
+## Bash 安装脚本
 
 它会找到你系统的包管理器（ `apt` , `dnf` , `yum` , `pacman` , `apk` 或 `brew` ），安装 PHP 及所需扩展和 Composer，然后用 Composer 把库安装到你主目录下的 `library` 文件夹（ `~/library` ）
 
@@ -176,7 +176,7 @@ require_once getenv('HOME').'/library/vendor/autoload.php';
 
 ---
 
-## 插件 / 扩展 :id=plugins-extensions
+## 插件 / 扩展
 
 以下内容是可选的，各自单独安装
 

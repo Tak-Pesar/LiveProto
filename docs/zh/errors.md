@@ -4,7 +4,7 @@
 
 ---
 
-## 处理错误 :id=handling-errors
+## 处理错误
 
 当 Telegram 以错误应答某个请求时，会抛出 `Tak\Liveproto\Errors\RpcError`，你可以捕获它
 
@@ -46,7 +46,7 @@ try {
 - 短于 [Flood Sleep Threshold](zh/configuration.md#flood-sleep-threshold) 的 flood wait 永远不会被抛出，库会等待并重新发送请求
 - 登录过程中的 migrate 错误（`303`）也由库自行处理
 - `Tak\Liveproto\Errors` 是同一个类的简短名称
-- 网络错误不是 `RpcError`，而是 `NetworkError` 或 `TransportError`，请参阅[连接](zh/connection.md#errors)
+- 网络错误不是 `RpcError`，而是 `NetworkError` 或 `TransportError`，请参阅[连接](zh/connection.md#错误)
 
 ---
 
@@ -4248,7 +4248,7 @@ try {
 
   - [messages.translateText](https://core.telegram.org/method/messages.translateText)
 
-# 我们如何处理 rpc 错误？ :id=how-do-we-handle-rpc-errors
+# 我们如何处理 rpc 错误？
 
 ?> 注意：你只需要使用继承自 Exception 的 `\Tak\Liveproto\Errors\RpcError` 类
 

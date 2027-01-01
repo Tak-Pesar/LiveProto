@@ -4,7 +4,7 @@
 
 ---
 
-## Как это работает :id=how-it-works
+## Как это работает
 
 У звонка Telegram две стороны: сигналинг, который идёт через MTProto, и медиа, которое идёт через WebRTC, каждая библиотека отвечает за одну из них
 
@@ -44,7 +44,7 @@ sequenceDiagram
 
 ---
 
-## Требования :id=requirements
+## Требования
 
 - `Linux` (`x86_64` или `arm64`) или `macOS` (`arm64` или `x86_64`)
 - PHP `8.4` или новее вместе с файлами разработки, команда `php-config` должна работать
@@ -57,7 +57,7 @@ sequenceDiagram
 
 ---
 
-## Установка :id=installation
+## Установка
 
 ### Composer
 
@@ -90,7 +90,7 @@ sudo bash install.sh
 
 !> PHP-библиотека и нативное расширение выпускаются вместе, запускайте установщик заново при каждом обновлении пакета, иначе `Driver` выбросит `The phptgcalls extension is outdated , rebuild it with the installer`
 
-### Другая версия NTgCalls :id=another-version-of-ntgcalls
+### Другая версия NTgCalls
 
 > Задайте `NTGCALLS_VERSION`, чтобы собрать с другим релизом
 
@@ -102,7 +102,7 @@ sudo NTGCALLS_VERSION=v3.0.7 bash install.sh
 
 ?> Примечание: библиотека скачивается только тогда, когда её нет в папке `ext/ntgcalls`, поэтому папка сначала удаляется
 
-### Из исходников :id=from-source
+### Из исходников
 
 > Клонируйте репозиторий и установите зависимости, здесь пакет является корневым, поэтому Composer запускает установщик после установки
 
@@ -113,7 +113,7 @@ cd phptgcalls
 composer install
 ```
 
-### Только расширение :id=extension-only
+### Только расширение
 
 > Когда вам нужно только нативное расширение
 
@@ -124,7 +124,7 @@ cd phptgcalls/ext
 sudo bash install.sh
 ```
 
-### Проверка :id=checking
+### Проверка
 
 ```bash
 php -m | grep phptgcalls
@@ -152,7 +152,7 @@ string(4) "pong"
 
 ---
 
-## Быстрый старт :id=quick-start
+## Быстрый старт
 
 ```php
 <?php
@@ -207,7 +207,7 @@ Loop::run();
 - Тип: `Array | Null` <kbd>необязательный</kbd>
 - По умолчанию: `Null`
 
-Список [событий](ru/phptgcalls.md#Events), о которых должна сообщать нативная сторона, при `Null` включены все
+Список [событий](ru/phptgcalls.md#события), о которых должна сообщать нативная сторона, при `Null` включены все
 
 ?> Примечание: включайте только те события, которые вы слушаете, событие `Frame` в загруженном звонке обходится дорого
 
@@ -217,7 +217,7 @@ Loop::run();
 
 ---
 
-## Групповые звонки :id=group-calls
+## Групповые звонки
 
 Вход в голосовой чат всегда состоит из этих шагов
 
@@ -276,7 +276,7 @@ function joinCall(Incoming & IsSuperGroup $update) : void {
 
 !> `create()` нужно вызывать до `set_stream()` и только один раз для каждого `Driver`, другой порядок завершается ошибкой `Connection with chat id "..." not found`
 
-### Смена потока :id=changing-the-stream
+### Смена потока
 
 Пока вы в звонке, `set_stream()` можно вызвать снова в любой момент, новые источники заменяют старые
 
@@ -299,7 +299,7 @@ $audio = new TgCalls\AudioDescription(
 $tgcalls->set_stream(microphone : $audio,camera : $video);
 ```
 
-### Управление потоком :id=controlling-the-stream
+### Управление потоком
 
 ```php
 $tgcalls->pause();
@@ -336,7 +336,7 @@ $tgcalls->on(Event::Upgrade,function(object $event) use($client,$call) : void {
 });
 ```
 
-### Выход :id=leaving
+### Выход
 
 ```php
 unset($calls[$chat_id]);
@@ -355,7 +355,7 @@ if(is_null($call) === false){
 - `close()` прекращает прослушивание событий и удаляет ваши слушатели, после него `Driver` больше нельзя использовать
 - `phone.leaveGroupCall` убирает вас из списка участников
 
-### Демонстрация экрана :id=screen-sharing
+### Демонстрация экрана
 
 Presentation (демонстрация) это второе соединение рядом с основным, поэтому она запускается после `connect()`
 
@@ -387,7 +387,7 @@ $client->phone->leaveGroupCallPresentation(call : $call);
 
 !> `init_presentation()` до основного соединения завершается ошибкой `Presentation connection requires RTC connection`
 
-### Прямые трансляции :id=live-streams
+### Прямые трансляции
 
 К прямой трансляции (RTMP) подключаются теми же шагами, разница начинается после `connect()`: WebRTC-соединения нет, и NTgCalls запрашивает поток часть за частью, части скачиваются через MTProto
 
@@ -406,7 +406,7 @@ $params_json = $tgcalls->create();
 
 ---
 
-## Источники медиа :id=media-sources
+## Источники медиа
 
 То, что вы отправляете, описывается через `TgCalls\AudioDescription` и `TgCalls\VideoDescription` и передаётся в `set_stream()`
 
@@ -456,7 +456,7 @@ ffmpeg -i input.mp4 -f rawvideo -r 30 -pix_fmt yuv420p -vf scale=1280:720 video.
 
 !> На сервере без звуковой системы `tgcalls_get_media_devices()` выбрасывает `Cannot connect to pulseaudio`, источникам `FILE`, `SHELL` и `EXTERNAL` устройства не нужны
 
-### Отправка кадров вручную :id=sending-frames-yourself
+### Отправка кадров вручную
 
 ```php
 $audio = new TgCalls\AudioDescription(
@@ -474,7 +474,7 @@ $tgcalls->send_external_frame(TgCalls\StreamDevice::MICROPHONE,$frame,new TgCall
 
 > Один кадр аудио это `10` миллисекунд, при `48000` Гц, `2` каналах и `2` байтах на сэмпл это `1920` байт
 
-### Получение кадров :id=receiving-frames
+### Получение кадров
 
 ```php
 use Tak\Tgcalls\Event;
@@ -496,13 +496,13 @@ $tgcalls->set_stream(stream_mode : TgCalls\StreamMode::PLAYBACK,microphone : $au
 
 ---
 
-## Личные звонки :id=private-calls
+## Личные звонки
 
 Личному звонку нужен обмен ключами и передача сигнальных данных между двумя сторонами, `createUpdateHandler()` добавляет вашему клиенту обработчик обновлений, который делает и то и другое
 
 !> Для личного звонка `chat_id` у `Driver` это идентификатор пользователя, а `create()` вызывается с `p2p : true`
 
-### Звонок пользователю :id=calling-a-user
+### Звонок пользователю
 
 ```php
 use Tak\Liveproto\Filters\Filter;
@@ -551,7 +551,7 @@ function requestCall(Incoming & IsPrivate $update) : void {
 }
 ```
 
-### Ответ на звонок :id=answering-a-call
+### Ответ на звонок
 
 ```php
 use Tak\Liveproto\Filters\Filter;
@@ -596,7 +596,7 @@ function phoneCalls(object $update) : void {
 
 ?> Примечание: обработчик создаётся после того, как пришло обновление `phoneCallRequested`, поэтому это первое обновление передаётся ему вручную через `handlePhoneCall()`, следующие доходят до него сами
 
-### Что делает обработчик :id=what-the-handler-does
+### Что делает обработчик
 
 | Обновление или событие | Что выполняется |
 |------------|------------|
@@ -620,7 +620,7 @@ $client->phone->discardCall(peer : $handler->calls[$chat_id],duration : 0,reason
 $handler->stop();
 ```
 
-### Эмодзи ключа :id=emojis-of-the-key
+### Эмодзи ключа
 
 ```php
 use Tak\Tgcalls\Event;
@@ -636,7 +636,7 @@ var_dump($tgcalls->emojis_fingerprint());
 
 ---
 
-## События :id=events
+## События
 
 ```php
 use Tak\Tgcalls\Driver;
@@ -679,7 +679,7 @@ $tgcalls->on(Event::Stream,function(object $event) use($tgcalls) : void {
 
 ---
 
-## Методы :id=methods
+## Методы
 
 `Driver` перенаправляет каждый метод, которого у него нет, нативному `TgcallsClient`, поэтому все они вызываются на одном и том же объекте
 
@@ -694,7 +694,7 @@ $tgcalls->on(Event::Stream,function(object $event) use($tgcalls) : void {
   - <kbd>string $params_json</kbd> , `data` из `params` обновления `updateGroupCallConnection`
   - <kbd>bool $presentation = false</kbd> , является ли это соединением presentation
 
-- `set_stream` => <kbd>bool</kbd> : Задаёт [источники](ru/phptgcalls.md#Media-sources) звонка
+- `set_stream` => <kbd>bool</kbd> : Задаёт [источники](ru/phptgcalls.md#источники-медиа) звонка
 
 - `get_dh_config` => <kbd>TgCalls\DhConfig</kbd> : Запрашивает `messages.getDhConfig` и оборачивает результат
 
@@ -735,7 +735,7 @@ $tgcalls->on(Event::Stream,function(object $event) use($tgcalls) : void {
 
 - `emojis_fingerprint` => <kbd>string</kbd> : Эмодзи ключа личного звонка
 
-### Более низкий уровень :id=lower-level
+### Более низкий уровень
 
 > Ими пользуется обработчик обновлений, вам они нужны только тогда, когда вы пишете весь процесс сами
 
@@ -758,7 +758,7 @@ $tgcalls->on(Event::Stream,function(object $event) use($tgcalls) : void {
 
 ?> Примечание: `Tak\Tgcalls\parse_connections()` превращает `connections` из `phoneCall` в массив `TgCalls\RtcServer`, который нужен `connect_peer()`
 
-### Функции :id=functions
+### Функции
 
 | Функция | Возвращает | Описание |
 |------------|------------|------------|
@@ -773,7 +773,7 @@ $tgcalls->on(Event::Stream,function(object $event) use($tgcalls) : void {
 
 ---
 
-## Перечисления :id=enumerations
+## Перечисления
 
 Все они находятся в пространстве имён `TgCalls`
 
@@ -795,7 +795,7 @@ $tgcalls->on(Event::Stream,function(object $event) use($tgcalls) : void {
 
 ---
 
-## Логи :id=logs
+## Логи
 
 По умолчанию нативная сторона молчит, передайте маску из `TgCalls\LogLevel`, чтобы видеть её логи в `stderr`
 
@@ -814,7 +814,7 @@ tgcalls_set_log_level(0);
 
 ---
 
-## Ошибки :id=errors
+## Ошибки
 
 Каждый сбой нативной стороны выбрасывается как `Exception`, его сообщение это причина, а код это одно из значений `TgCalls\ErrorCode`
 
@@ -864,13 +864,13 @@ try {
 
 ---
 
-## Проблемы :id=problems
+## Проблемы
 
 | Сообщение | Причина | Что делать |
 |------------|------------|------------|
 | `Could not determine PHP extension directory via php-config` | Отсутствуют файлы разработки PHP | Установите `php-dev` или `php-devel` |
 | `Download failed ! HTTP Status : 404` | У NTgCalls нет релиза этой версии для вашей платформы | Проверьте `NTGCALLS_VERSION` |
-| `Unsupported target architecture` | У NTgCalls нет готовой библиотеки для вашей платформы | Используйте одну из платформ из [требований](ru/phptgcalls.md#Requirements) |
+| `Unsupported target architecture` | У NTgCalls нет готовой библиотеки для вашей платформы | Используйте одну из платформ из [требований](ru/phptgcalls.md#требования) |
 | `libntgcalls.so: cannot open shared object file` | Библиотека лежит не рядом с `phptgcalls.so` | Скопируйте её в директорию, которую показывает `php-config --extension-dir` |
 | `extension is not loaded. Check your configuration` | Строка попала в `php.ini` другого PHP | Сравните `php --ini` с тем PHP, который запускает ваши скрипты |
 | `Cannot connect to pulseaudio` | На сервере нет звуковой системы | Не используйте устройства, используйте `FILE`, `SHELL` или `EXTERNAL` |
@@ -879,7 +879,7 @@ try {
 
 ---
 
-## Примеры :id=examples
+## Примеры
 
 - [groupCalls.php](https://github.com/TakNone/phptgcalls/blob/main/example/groupCalls.php), бот с командами `/join`, `/play`, `/state`, `/pause`, `/resume`, `/mute`, `/unmute` и `/leave`
 - [peerCall.php](https://github.com/TakNone/phptgcalls/blob/main/example/peerCall.php), бот, который звонит вам по команде `/call` и отвечает, когда вы звоните ему

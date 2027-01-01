@@ -17,11 +17,11 @@
 | [`sqlite`](zh/database.md#sqlite) | 脚本旁边的 `YourSessionName.db` 文件 | 无 |
 | [`string`](zh/database.md#string) | 脚本旁边的 `YourSessionName.session` 文件 | 无 |
 | [`text`](zh/database.md#text) | 不保存，由你自己保管这段文本 | 会话文本 |
-| [`null`](zh/database.md#memory) | 仅在内存（RAM）中 | 无 |
+| [`null`](zh/database.md#内存) | 仅在内存（RAM）中 | 无 |
 
-- 客户端的第二个参数是模式，第一个参数是会话名称，服务器相关的设置见 [数据库设置](zh/configuration.md#database-settings)
+- 客户端的第二个参数是模式，第一个参数是会话名称，服务器相关的设置见 [数据库设置](zh/configuration.md#数据库设置)
 - 对于数据库模式，会话名称会成为表或集合的名称，因此只能包含字母、数字和 `_`，并且应以字母开头
-- 每个会话名称对应一个账号，要运行多个账号请使用不同的名称，详见 [并发](zh/concurrency.md#multiple-accounts)
+- 每个会话名称对应一个账号，要运行多个账号请使用不同的名称，详见 [并发](zh/concurrency.md#多个账号)
 - 除了授权信息，会话还会保存客户端见过的 Peer，这样之后才能直接使用 id 或用户名，详见 [`get_input_peer`](zh/methods.md#get_input_peer)
 
 !> 会话拥有对账号的完全访问权限，请妥善保管会话文件和数据库，切勿与他人分享
@@ -201,7 +201,7 @@ if($client->isAuthorized()){
 }
 ```
 
-## 内存 :id=memory
+## 内存
 
 如果你不希望会话保存在内存（RAM）以外的任何地方，这个选项适合你
 
@@ -223,7 +223,7 @@ $settings->setApiHash('87fb8a7a6dc103f87e2e27a30868ce86');
 $client = new Client(null,null,$settings);
 ```
 
-### 任务列表 :id=task-list
+### 任务列表
 - [x] 为用户添加自定义数据库提供基础设施
   - [ ] 将其加入客户端设置
 - [x] 支持多种数据库

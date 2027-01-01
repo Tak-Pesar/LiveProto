@@ -4,7 +4,7 @@
 
 ---
 
-## سه نوع نام :id=three-kinds-of-names
+## سه نوع نام
 
 | نوع | مثال | چیست |
 |------------|------------|------------|
@@ -16,7 +16,7 @@
 
 ---
 
-## ساخت یک آبجکت :id=creating-an-object
+## ساخت یک آبجکت
 
 > نام سازنده را روی کلاینت فراخوانی کنید و پارامترهایش را با نام بدهید
 
@@ -47,7 +47,7 @@ $client->messages->sendMedia(peer : $client->get_input_peer('me'),media : $media
 
 ---
 
-## خواندن یک آبجکت :id=reading-an-object
+## خواندن یک آبجکت
 
 > فیلدها به شکل property خوانده می‌شوند
 
@@ -96,7 +96,7 @@ echo json_encode($config->toArray(),JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE |
 
 ---
 
-## نتیجه‌هایی که آبجکت نیستند :id=results-that-are-not-objects
+## نتیجه‌هایی که آبجکت نیستند
 
 - متودی که نتیجه‌اش `Bool` است یک `bool` در PHP برمی‌گرداند
 - متودی که نتیجه‌اش `Vector` است یک `array` برمی‌گرداند
@@ -114,7 +114,7 @@ var_dump(count($users)); // int(1)
 
 ---
 
-## آپدیت‌ها :id=updates
+## آپدیت‌ها
 
 > خیلی از متودها، مثل فرستادن پیام، یک آبجکت [Updates](https://tl.liveproto.dev/type/Updates) برمی‌گردانند، این همان چیزی است که [هندلرهای](fa/handlers.md) شما دریافت می‌کنند و پیام جدید داخل `updates` آن است
 
@@ -132,7 +132,7 @@ foreach($result->updates ?? array() as $update){
 
 ---
 
-## لایه :id=layer
+## لایه
 
 > کتابخانه روی یک لایه از اسکیما ساخته شده و می‌توانید بپرسید کدام لایه
 

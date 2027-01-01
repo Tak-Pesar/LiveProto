@@ -4,7 +4,7 @@
 
 ---
 
-## 为什么需要它 :id=why
+## 为什么需要它
 
 Telegram 使用 `AES-256-IGE` 加密所有内容，而 PHP 的 OpenSSL 扩展并没有这种模式，所以 LiveProto 只能用 PHP 来实现它，每 `16` 字节数据就要调用一次 `openssl_encrypt`
 
@@ -20,7 +20,7 @@ Telegram 使用 `AES-256-IGE` 加密所有内容，而 PHP 的 OpenSSL 扩展并
 
 ---
 
-## 环境要求 :id=requirements
+## 环境要求
 
 - `Linux` , `macOS` 或 `Windows`，64 位
 - `git` 和 `curl`
@@ -43,7 +43,7 @@ php-config --extension-dir
 
 ---
 
-## 安装 :id=installation
+## 安装
 
 安装并启用扩展最简单的方式
 
@@ -64,7 +64,7 @@ git clone https://github.com/TakNone/tgcrypto && cd tgcrypto && sudo bash instal
 
 !> 安装脚本只会修改 `php --ini` 显示的那个 `php.ini`，如果你用另一个 PHP（其他版本、`php-fpm` ...）运行脚本，请在它自己的 `php.ini` 中也加上 `extension=tgcrypto.so`
 
-### 手动安装 :id=manual
+### 手动安装
 
 你也可以自己执行安装脚本所做的步骤
 
@@ -116,7 +116,7 @@ docker run --rm -it --init -v "$PWD":/app liveproto-tgcrypto php bot.php
 
 ---
 
-## 检查 :id=checking
+## 检查
 
 ```bash
 php -m | grep tgcrypto
@@ -134,7 +134,7 @@ var_dump(extension_loaded('tgcrypto'));
 
 ---
 
-## 在 LiveProto 中使用 :id=using-it-in-liveproto
+## 在 LiveProto 中使用
 
 不需要启用任何东西，也不需要修改你的代码
 
@@ -168,7 +168,7 @@ $client->start();
 
 ---
 
-## 函数 :id=functions
+## 函数
 
 这个扩展没有任何类，它向 PHP 添加了三个函数和一个常量，你也可以直接使用它们
 
@@ -211,7 +211,7 @@ var_dump($p === 0x494C553B,$q === 0x53911073);
 
 ---
 
-## 测试 :id=testing
+## 测试
 
 仓库自带测试，测试还会输出每一项的耗时
 
@@ -245,7 +245,7 @@ echo 'It took ' , microtime(true) - $start , ' seconds' , PHP_EOL;
 
 ---
 
-## 更新与移除 :id=updating-and-removing
+## 更新与移除
 
 - 要更新，请在仓库目录中运行 `git pull`，然后再次运行 `sudo bash install.sh`
 - 把 PHP 升级到其他版本之后，请重新运行安装脚本，扩展是针对某一个 PHP 版本构建的
@@ -253,7 +253,7 @@ echo 'It took ' , microtime(true) - $start , ' seconds' , PHP_EOL;
 
 ---
 
-## 常见问题 :id=problems
+## 常见问题
 
 | 提示信息 | 原因 | 解决办法 |
 |------------|------------|------------|

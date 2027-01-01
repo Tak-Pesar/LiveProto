@@ -4,7 +4,7 @@
 
 ---
 
-## Пакеты :id=packages
+## Пакеты
 
 > LiveProto работает не один: код, который вы запускаете, состоит из четырёх пакетов, и у каждого свой репозиторий
 
@@ -16,12 +16,12 @@
 | `taknone/attributes` | `Tak\Attributes\AttributesEngine` и `Tak\Attributes\ValidatorInterface`, они запускают валидаторы вроде `#[Type('Message')]` на аргументах методов |
 
 - Bootstrapper использует то же пространство имён `Tak\Liveproto\`, поэтому класса вроде `Tak\Liveproto\Tl\Schema` нет в папке `src` этого репозитория
-- Схема и [слой](ru/objects.md#layer) меняются в Bootstrapper, а не здесь
+- Схема и [слой](ru/objects.md#слой) меняются в Bootstrapper, а не здесь
 - [phpseclib](https://github.com/phpseclib/phpseclib) это единственная другая зависимость Composer, она указана в `composer.json`
 
 ---
 
-## Папки :id=folders
+## Папки
 
 > Вся библиотека находится в папке `src`, пространство имён каждой папки: `Tak\Liveproto\<Folder>`
 
@@ -42,11 +42,11 @@
 | `src/Attributes` | Валидатор `Type` |
 
 - `src/loader.php` загружается через Composer, он проверяет версию PHP и расширения и объявляет псевдонимы `Tak\Liveproto\API` (`Network\Client`), `Tak\Liveproto\Handler` (`Filters\Filter`) и `Tak\Liveproto\Errors` (`Errors\RpcError`)
-- `src/login.php` это страница входа в [браузере](ru/running.md#in-the-browser), она работает, только когда её подключает `$client->start()`
+- `src/login.php` это страница входа в [браузере](ru/running.md#в-браузере), она работает, только когда её подключает `$client->start()`
 
 ---
 
-## Клиент :id=client
+## Клиент
 
 > `Tak\Liveproto\Network\Client` это единственный класс, который вы создаёте сами, он наследует `Tak\Liveproto\Tl\Caller`, и вот что он создаёт в конструкторе
 
@@ -72,7 +72,7 @@
 
 ---
 
-## Запрос :id=request
+## Запрос
 
 > Это путь вызова вроде `$client->messages->sendMessage(...)` от вашего кода до Telegram и обратно
 
@@ -87,7 +87,7 @@ flowchart LR
 | Шаг | Где | Что происходит |
 |------------|------------|------------|
 | 1 | `Tl\Caller` | `messages` не является настоящим свойством, `__get` возвращает объект `Properties`, который запоминает пространство имён |
-| 2 | `Properties::__call` | Имя ищется в схеме через `Schema::method`, а [дополнительные параметры](ru/invoking.md#additional-parameters) библиотеки извлекаются из аргументов |
+| 2 | `Properties::__call` | Имя ищется в схеме через `Schema::method`, а [дополнительные параметры](ru/invoking.md#дополнительные-параметры) библиотеки извлекаются из аргументов |
 | 3 | `Properties::__call` | Если вы об этом попросили, запрос оборачивается в `invokeWithTakeout`, `invokeWithoutUpdates`, `invokeAfterMsg` или `invokeWithBusinessConnection` |
 | 4 | `Tl\MTRequest` | Запрос получает бинарное представление и future для своего ответа |
 | 5 | `Network\Sender` | Запрос получает message id и sequence number, шифруется ключом авторизации и ставится в очередь, затем записывается в транспорт |
@@ -103,7 +103,7 @@ flowchart LR
 
 ---
 
-## Обновление :id=update
+## Обновление
 
 > Telegram отправляет обновления по тому же соединению, вот как одно из них доходит до вашего обработчика
 
@@ -120,18 +120,18 @@ flowchart LR
 | 1 | `Network\Sender` | Сообщение, которое не является ответом на запрос, передаётся в `Updates::processUpdate` |
 | 2 | `Handlers\Updates` | Контейнер раскрывается (`updates`, `updatesCombined`, `updateShort` ...), и access hash пользователей и чатов сохраняются |
 | 3 | `Updates::applyUpdate` | `seq`, `qts` и `pts` сравниваются с сохранённым состоянием, повторное обновление пропускается, а пропущенное запускает восстановление через `updates.getDifference` или `updates.getChannelDifference` |
-| 4 | `Updates::broadcastUpdate` | Для каждого обработчика сначала проверяются [интерфейсы](ru/handlers.md#update-filter-interfaces) его параметров, затем его [атрибуты](ru/handlers.md#update-filter-attributes) |
+| 4 | `Updates::broadcastUpdate` | Для каждого обработчика сначала проверяются [интерфейсы](ru/handlers.md#интерфейсы-фильтров-обновлений) его параметров, затем его [атрибуты](ru/handlers.md#атрибуты-фильтров-обновлений) |
 | 5 | `Filters\Events` | Событие вроде `NewMessage` копирует обновление в объект `Handlers\Events` и добавляет к нему [привязанные методы](ru/bound.md) |
-| 6 | `Filters\Middleware` | [Middleware](ru/handlers.md#middlewares) обработчика могут изменить аргументы или остановить вызов |
+| 6 | `Filters\Middleware` | [Middleware](ru/handlers.md#middleware) обработчика могут изменить аргументы или остановить вызов |
 | 7 | Ваш обработчик | Вызывается через `async`, поэтому медленный обработчик не блокирует следующее обновление |
 
 - Каждый обработчик получает собственную копию обновления
 - Исключение внутри обработчика перехватывается и записывается через `error_log`, клиент продолжает работать
-- Строки `Update Accepted`, `Update Skipped` и `Update Missed` в [логе](ru/running.md#logs) появляются на шаге `3`
+- Строки `Update Accepted`, `Update Skipped` и `Update Missed` в [логе](ru/running.md#логи) появляются на шаге `3`
 
 ---
 
-## Сессия :id=session
+## Сессия
 
 > `Database\Session` владеет всем, что должно пережить перезапуск: ключом авторизации, дата-центром, состоянием обновлений и кешем peer-ов
 
