@@ -114,7 +114,7 @@ export default {
 			items: [
 				{ icon: 'layers',title: '完整的 MTProto 协议',text: '完整实现了 Telegram 的底层协议：密钥交换、加密、传输层和 TL 层都已为你处理好。',link: 'vs',action: 'MTProto 与 Bot API 的对比' },
 				{ icon: 'zap',title: '异步 I/O',text: '基于 PHP Fibers 和 Asyncio 构建，可选 Swoole 协程。请求之间互不阻塞，下载和上传并行进行。',link: 'configuration',action: '调整客户端' },
-				{ icon: 'bell',title: '表达力强的更新处理器',text: '通过注解、闭包或类方法订阅更新，并用 <code dir="ltr">Incoming & IsPrivate</code> 这样可组合的过滤器缩小范围。',link: 'handlers',action: '处理更新' },
+				{ icon: 'bell',title: '表达力强的更新处理器',text: '通过 attribute、闭包或类方法订阅更新，并用 <code dir="ltr">Incoming & IsPrivate</code> 这样可组合的过滤器缩小范围。',link: 'handlers',action: '处理更新' },
 				{ icon: 'database',title: '会话存到哪里都可以',text: 'MySQL、PostgreSQL、MongoDB、Redis、SQLite、string、text 或内存。每种数据库都使用原生异步驱动，不需要 PDO。',link: 'database',action: '选择数据库' },
 				{ icon: 'network',title: '能自我修复的连接',text: '断开的套接字会以退避策略重连，等待中的请求会用相同的 message id 安全地重发，错过的更新会重新获取。',link: 'connection',action: '重连是如何工作的' },
 				{ icon: 'route',title: '支持各种代理',text: 'SOCKS5、SOCKS4、HTTP 和 HTTPS 代理及其 TLS 变体，以及使用普通、<code dir="ltr">dd</code> 或 fake TLS secret 的 MTProxy，一次调用即可设置。',link: 'configuration#proxy',action: '代理设置' },

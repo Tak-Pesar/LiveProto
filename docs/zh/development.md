@@ -43,7 +43,7 @@ composer install
 |------------|------------|------------|
 | 添加或修改库方法 | [src/Tl/Methods](https://github.com/TakNone/LiveProto/tree/main/src/Tl/Methods) | [方法](zh/methods.md) |
 | 添加事件 | [src/Filters/Events](https://github.com/TakNone/LiveProto/tree/main/src/Filters/Events) | [处理更新](zh/handlers.md#自定义事件类型)和[绑定方法](zh/bound.md) |
-| 添加注解过滤器 | [src/Filters/Filter](https://github.com/TakNone/LiveProto/tree/main/src/Filters/Filter) | [处理更新](zh/handlers.md#更新过滤器-attribute) |
+| 添加 attribute 过滤器 | [src/Filters/Filter](https://github.com/TakNone/LiveProto/tree/main/src/Filters/Filter) | [处理更新](zh/handlers.md#更新过滤器-attribute) |
 | 添加接口过滤器 | [src/Filters/Interfaces](https://github.com/TakNone/LiveProto/tree/main/src/Filters/Interfaces) | [处理更新](zh/handlers.md#更新过滤器接口) |
 | 添加设置项 | [src/Utils](https://github.com/TakNone/LiveProto/tree/main/src/Utils) | [配置](zh/configuration.md) |
 | 添加会话数据库 | [src/Database](https://github.com/TakNone/LiveProto/tree/main/src/Database) | [数据库](zh/database.md) |
@@ -59,14 +59,14 @@ composer install
 - 在 trait 内部，`$this` 就是客户端，所以原始方法和其他库方法都在它上面调用
 - 库方法的名称使用 `snake_case`
 - 新的 trait 还必须加入使用其他 trait 的那个类
-- 必须是某个特定类型的 TL 对象的参数要加上验证器注解，带有这类注解的方法要声明为 `protected`，这样从外部调用时注解才会被检查
+- 必须是某个特定类型的 TL 对象的参数要加上验证器 attribute，带有这类 attribute 的方法要声明为 `protected`，这样从外部调用时它们才会被检查
 
 ### 事件和过滤器
 
-> 事件和注解过滤器都是类，它们接收每一个更新，当更新不属于它们时返回 `false`，接口过滤器是一个空接口，它的检查写在别的地方
+> 事件和 attribute 过滤器都是类，它们接收每一个更新，当更新不属于它们时返回 `false`，接口过滤器是一个空接口，它的检查写在别的地方
 
 - 事件返回处理器收到的对象
-- 注解过滤器在更新通过时返回更新本身
+- attribute 过滤器在更新通过时返回更新本身
 - 接口过滤器需要三处修改：新的空接口、它的检查，以及把它的名称加入处理器所收到对象的 `implements` 列表，因为 PHP 会检查该对象的类型
 
 ### 会话数据库

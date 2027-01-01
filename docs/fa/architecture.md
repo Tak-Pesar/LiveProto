@@ -6,7 +6,7 @@
 
 ## پکیج‌ها
 
-> LiveProto تنها نیست، کدی که اجرا می‌کنید از چهار پکیج ساخته شده و هر کدام مخزن خودش را دارد
+> LiveProto به‌تنهایی کار نمی‌کند، کدی که اجرا می‌کنید از چهار پکیج ساخته شده و هر کدام مخزن خودش را دارد
 
 | پکیج | چه چیزی می‌آورد |
 |------------|------------|
@@ -15,6 +15,6 @@
 | [taknone/asyncio](https://github.com/TakNone/Asyncio) | حلقه رویداد (Revolt یا Swoole)، سوکت‌ها، فایل‌ها، اتصال‌های دیتابیس و توابع کمکی مثل `async`، `delay` و `retry` |
 | `taknone/attributes` | `Tak\Attributes\AttributesEngine` و `Tak\Attributes\ValidatorInterface`، این‌ها اعتبارسنج‌هایی مثل `#[Type('Message')]` را روی آرگومان‌های متودها اجرا می‌کنند |
 
-- Bootstrapper از همان فضای نام `Tak\Liveproto\` استفاده می‌کند، پس کلاسی مثل `Tak\Liveproto\Tl\Schema` در پوشه‌ی `src` این مخزن نیست
+- Bootstrapper از همان namespace یعنی `Tak\Liveproto\` استفاده می‌کند، پس کلاسی مثل `Tak\Liveproto\Tl\Schema` در پوشه‌ی `src` این مخزن نیست
 - اسکیما و [لایه](fa/objects.md#لایه) در Bootstrapper تغییر می‌کنند، نه اینجا
-- [phpseclib](https://github.com/phpseclib/phpseclib) تنها وابستگی دیگر Composer است و در `composer.json` الزامی شده
+- [phpseclib](https://github.com/phpseclib/phpseclib) تنها وابستگی دیگر Composer است و در `composer.json` به عنوان نیازمندی آمده

@@ -47,7 +47,7 @@ try {
 - 如果 `PING_INTERVAL` 秒内没有收到任何数据，就会发送一次 ping
 - 如果 `15` 秒内没有收到应答，连接会被替换，等待中的请求会重新发送
 - 数据包在传输中途停滞 `READ_TIMEOUT` 秒时，处理方式相同
-- 未通过 MTProto 校验（auth key 错误、message key 错误、校验和错误）的数据包不会被处理，连接会被替换
+- 未通过 MTProto 校验（授权密钥错误、message key 错误、校验和错误）的数据包不会被处理，连接会被替换
 
 ## 错误
 
@@ -80,7 +80,7 @@ try {
 |------------|------------|------------|
 | `CONNECT_TIMEOUT` | `10` | 建立一个连接的秒数，包含与代理的协商 |
 | `CONNECT_ATTEMPTS` | `4` | `connect()` 或媒体连接放弃之前的尝试次数 |
-| `HANDSHAKE_TIMEOUT` | `15` | 创建 auth key 期间等待每个应答的秒数 |
+| `HANDSHAKE_TIMEOUT` | `15` | 创建授权密钥期间等待每个应答的秒数 |
 | `PING_INTERVAL` | `60` | 静默多少秒后发送一次 ping |
 | `READ_TIMEOUT` | `60` | 已开始接收的数据包允许保持不完整的秒数 |
 | `RECONNECT_MAX_DELAY` | `30` | 两次重连之间的最长间隔 |

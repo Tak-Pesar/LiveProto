@@ -101,7 +101,7 @@ $client->verify_email(code : 123456);
   - شماره تلفنی که کد به آن فرستاده می‌شود
 
 - ...settings(<small>mixed</small>) <kbd onclick = "alert('پیش‌فرض : empty')">اختیاری</kbd> :
-  - هر پارامتر اضافه‌ای که بدهید به constructor با نام [codeSettings](https://tl.liveproto.dev/constructor/codeSettings) داده می‌شود
+  - هر پارامتر اضافه‌ای که بدهید به سازنده‌ی [codeSettings](https://tl.liveproto.dev/constructor/codeSettings) داده می‌شود
 
 ##### <pre>مقدار برگشتی</pre>
 یک نمونه از [SentCode](https://tl.liveproto.dev/type/auth.SentCode)
@@ -128,7 +128,7 @@ $client->send_code(phone_number : '+8884567890', unknown_number : true);
   - کدی که تلگرام فرستاده است. اگر آن را از طریق اپلیکیشن فرستاده باشید بلافاصله منقضی می‌شود
 
 - password(<small>string</small>,<small>null</small>) <kbd onclick = "alert('پیش‌فرض : null')">اختیاری</kbd> :
-  - رمز عبور 2FA، وقتی exception با نام `SESSION_PASSWORD_NEEDED` پرتاب شود لازم است
+  - رمز عبور 2FA، اگر exception با نام `SESSION_PASSWORD_NEEDED` رخ دهد الزامی است
 
 - bot_token(<small>string</small>,<small>null</small>) <kbd onclick = "alert('پیش‌فرض : null')">اختیاری</kbd> :
   - برای ورود به عنوان ربات استفاده می‌شود
@@ -323,7 +323,7 @@ $client->accept_token(token : 'tg://login?token=base64encodedtoken');
 
 ## wait_token()
 
-منتظر می‌ماند تا توکن ورود توسط کلاینت دیگری پذیرفته شود، سپس ورود را کامل می‌کند
+منتظر می‌ماند تا کلاینت دیگری توکن ورود را بپذیرد، سپس ورود را کامل می‌کند
 
 قابل استفاده برای :
 - [x] کاربران
@@ -375,7 +375,7 @@ $client->wait_token(timeout : 60);
   - اگر true باشد، یک markup از نوع force-reply می‌سازد که از کلاینت تلگرام می‌خواهد رابط ریپلای را به کاربر نمایش دهد
 
 - ...args(<small>mixed</small>) <kbd onclick = "alert('پیش‌فرض : empty')">اختیاری</kbd> :
-  - پارامترهای اضافه‌ای که مستقیم به constructor ساخته‌شده‌ی reply markup تلگرام داده می‌شوند (e.g. `resize`, `single_use`, `placeholder`)
+  - پارامترهای اضافه‌ای که مستقیم به سازنده‌ی reply markup ساخته‌شده‌ی تلگرام داده می‌شوند (مثلا `resize`, `single_use`, `placeholder`)
 
 ##### <pre>مقدار برگشتی</pre>
 یک نمونه از [ReplyMarkup](https://tl.liveproto.dev/type/ReplyMarkup)
@@ -496,7 +496,7 @@ $client->messages->sendMessage(peer : $peer,message : 'Testing ReplyMarkups',ran
   - اندیس ستون دکمه
 
 - text(<small>string</small>,<small>null</small>) <kbd onclick = "alert('پیش‌فرض : null')">اختیاری</kbd> :
-  - متن دکمه‌ای که باید کلیک شود
+  - متن دکمه‌ای که باید روی آن کلیک شود
 
 - data(<small>string</small>,<small>null</small>) <kbd onclick = "alert('پیش‌فرض : null')">اختیاری</kbd> :
   - مقدار callback data دکمه
@@ -523,7 +523,7 @@ $client->messages->sendMessage(peer : $peer,message : 'Testing ReplyMarkups',ran
   - پلتفرم کلاینت که هنگام باز کردن دکمه‌ی WebView یا Simple WebView به تلگرام داده می‌شود
 
 - chat(<small>string</small>,<small>int</small>,<small>null</small>,<small>object</small>) <kbd onclick = "alert('پیش‌فرض : null')">اختیاری</kbd> :
-  - peer ای که وقتی دکمه به انتخاب یا رفتن به چت دیگری نیاز دارد استفاده می‌شود، مثل دکمه‌های request-peer یا switch-inline
+  - Peer ای که وقتی دکمه به انتخاب یا رفتن به چت دیگری نیاز دارد استفاده می‌شود، مثل دکمه‌های request-peer یا switch-inline
 
 ##### <pre>مقدار برگشتی</pre>
 نتیجه‌ای که متود تلگرام مربوط به دکمه‌ی انتخاب‌شده برمی‌گرداند، مثل یک پیام، پاسخ callback، نتیجه‌ی احراز URL، فرم پرداخت، نتیجه‌ی inline query یا آبجکت دیگری از MTProto
@@ -562,7 +562,7 @@ $client->click_button(message : $message,text : 'Share contact',contact : ['phon
 - [x] ربات‌ها
 
 > [!NOTE]
-> وقتی هیچ دکمه‌ای مطابقت نداشته باشد یک exception پرتاب می‌شود
+> وقتی هیچ دکمه‌ای مطابقت نداشته باشد یک exception رخ می‌دهد
 
 ##### <pre>آرگومان‌ها</pre>
 - reply_markup(<small>object</small>) <kbd style="color : red">الزامی</kbd> :
@@ -600,7 +600,7 @@ echo 'Button type : ' , $button->type->getClass() , PHP_EOL;
 
 ## get_dialogs()
 
-لیستی از دیالوگ‌ها را می‌گیرد (چت‌ها، گروه‌ها، کانال‌ها و غیره...)
+لیستی از دیالوگ‌ها را می‌گیرد (چت‌ها، گروه‌ها، کانال‌ها و غیره)
 
 قابل استفاده برای :
 - [x] کاربران
@@ -608,10 +608,10 @@ echo 'Button type : ' , $button->type->getClass() , PHP_EOL;
 
 ##### <pre>آرگومان‌ها</pre>
 - offset_peer(<small>string</small>,<small>int</small>,<small>null</small>,<small>object</small>) <kbd onclick = "alert('پیش‌فرض : null')">اختیاری</kbd> :
-  - peer ای که به عنوان offset برای صفحه‌بندی استفاده می‌شود
+  - Peer ای که به عنوان offset برای صفحه‌بندی استفاده می‌شود
 
 - offset(<small>int</small>) <kbd onclick = "alert('پیش‌فرض : 0')">اختیاری</kbd> :
-  - تعداد دیالوگ‌هایی که باید رد شوند، فقط روی دیالوگ‌های پین‌شده اعمال می‌شود
+  - تعداد دیالوگ‌هایی که باید skip شوند، فقط روی دیالوگ‌های پین‌شده اعمال می‌شود
 
 - offset_id(<small>int</small>) <kbd onclick = "alert('پیش‌فرض : 0')">اختیاری</kbd> :
   - مقدار offset شناسه‌ی پیام که برای گرفتن نسبت به یک پیام مشخص استفاده می‌شود
@@ -632,7 +632,7 @@ echo 'Button type : ' , $button->type->getClass() , PHP_EOL;
   - تولیدکننده‌ی hash اختیاری (Closure یا آرایه‌ای از اندیس‌ها) که برای کش / اعتبارسنجی مجموعه‌ی پیام‌ها استفاده می‌شود
 
 - ...args(<small>mixed</small>) <kbd onclick = "alert('پیش‌فرض : empty')">اختیاری</kbd> :
-  - هر پارامتر variadic اضافه‌ای که به فراخوانی‌های سطح پایین‌تر داده می‌شود (e.g., folder_id)
+  - هر پارامتر variadic اضافه‌ای که به فراخوانی‌های سطح پایین‌تر داده می‌شود (مثلا folder_id)
 
 ##### <pre>مقدار برگشتی</pre>
 یک iterator که آبجکت‌هایی با property های `dialog` ([Dialog](https://tl.liveproto.dev/type/Dialog) یا [SavedDialog](https://tl.liveproto.dev/type/SavedDialog)), `message` ([Message](https://tl.liveproto.dev/type/Message)) و `peer` ([User](https://tl.liveproto.dev/type/User) یا [Chat](https://tl.liveproto.dev/type/Chat)) را yield می‌کند
@@ -668,7 +668,7 @@ foreach($dialogs as $item){
 
 ## parse_dialogs()
 
-هر دیالوگ از یک نتیجه‌ی خام dialogs را با آخرین پیام و peer آن جفت می‌کند
+هر دیالوگ از یک نتیجه‌ی خام dialogs را با آخرین پیام و Peer آن جفت می‌کند
 
 قابل استفاده برای :
 - [x] کاربران
@@ -694,7 +694,7 @@ foreach($client->parse_dialogs($results) as $item){
 
 ## get_difference()
 
-تفاوت آپدیت‌ها را می‌گیرد (پیام‌ها، ویرایش‌ها و غیره...)
+تفاوت آپدیت‌ها را می‌گیرد (پیام‌ها، ویرایش‌ها و غیره)
 
 قابل استفاده برای :
 - [x] کاربران
@@ -714,7 +714,7 @@ foreach($client->parse_dialogs($results) as $item){
   - آخرین QTS شناخته‌شده (Queue Timestamp)
 
 - total_limit(<small>int</small>,<small>null</small>) <kbd onclick = "alert('پیش‌فرض : 0x7fffffff')">اختیاری</kbd> :
-  - به سادگی به سرور می‌گوید اگر difference بزرگ‌تر از `pts_total_limit` بود آن را برنگرداند، برای وقتی که pts سمت سرور خیلی بزرگ است
+  - فقط به سرور می‌گوید اگر difference بزرگ‌تر از `pts_total_limit` بود آن را برنگرداند، برای وقتی که pts سمت سرور خیلی بزرگ است
 
 - pts_limit(<small>int</small>,<small>null</small>) <kbd onclick = "alert('پیش‌فرض : null')">اختیاری</kbd> :
   - بیشترین تعداد آپدیت‌های pts که در یک difference برگردانده می‌شود (`pts_limit`)
@@ -739,7 +739,7 @@ foreach($client->get_difference() as $difference){
 
 ## get_channel_difference()
 
-آپدیت‌های تدریجی (پیام‌ها، ویرایش‌ها و رویدادهای دیگر) یک کانال مشخص را می‌گیرد
+آپدیت‌های افزایشی (پیام‌ها، ویرایش‌ها و رویدادهای دیگر) یک کانال مشخص را می‌گیرد
 
 قابل استفاده برای :
 - [x] کاربران
@@ -750,7 +750,7 @@ foreach($client->get_difference() as $difference){
 
 ##### <pre>آرگومان‌ها</pre>
 - channel(<small>mixed</small>) <kbd style="color : red">الزامی</kbd> :
-  - شناسه‌ی کانال می‌تواند channel ID، رشته‌ی username یا آبجکت Channel باشد، به [get_input_channel](fa/methods.md#get_input_channel) داده می‌شود
+  - شناسه‌ی کانال می‌تواند channel ID، نام کاربری به شکل رشته یا آبجکت Channel باشد، به [get_input_channel](fa/methods.md#get_input_channel) داده می‌شود
 
 - filter(<small>object</small>,<small>null</small>) <kbd onclick = "alert('پیش‌فرض : null')">اختیاری</kbd> :
   - فیلتر باید از نوع [ChannelMessagesFilter](https://tl.liveproto.dev/type/ChannelMessagesFilter) باشد
@@ -839,7 +839,7 @@ $inputFileLocation = $client->inputify_file_location(media : $document);
   - نوع MIME اختیاری که برای تنظیم/حدس پسوند فایل یا تنظیم Content-Type در دانلودهای مرورگر استفاده می‌شود
 
 ##### <pre>مقدار برگشتی</pre>
-برای TransferKind::FILE مسیر محلی (string) را برمی‌گرداند، برای TransferKind::STREAM یک [Generator](https://www.php.net/manual/en/class.generator)، و برای TransferKind::BROWSER یک عدد صحیح وضعیت HTTP (e.g. 200/206)
+برای TransferKind::FILE مسیر محلی (string) را برمی‌گرداند، برای TransferKind::STREAM یک [Generator](https://www.php.net/manual/en/class.generator)، و برای TransferKind::BROWSER یک عدد صحیح وضعیت HTTP (مثلا 200/206)
 
 ##### <pre>مثال</pre>
 ```php
@@ -973,7 +973,7 @@ foreach($client->download_chunks(size : 0x100000000,dc_id : 2,location : $inputF
   - مقدار IV رمزگشایی اختیاری
 
 ##### <pre>مقدار برگشتی</pre>
-یک عدد صحیح کد وضعیت HTTP (200 یا 206) وقتی بایت‌ها فرستاده شده باشند، یا null برای درخواست‌های HEAD یا وقتی دانلود لغو شده / شکست خورده باشد
+یک عدد صحیح کد وضعیت HTTP (200 یا 206) وقتی بایت‌ها فرستاده شده باشند، یا null برای درخواست‌های HEAD یا وقتی دانلود لغو شده / ناموفق بوده باشد
 
 ##### <pre>مثال</pre>
 ```php
@@ -1344,14 +1344,14 @@ $client->download_media(destination : './file.tgs',media : $document,progresscal
 
 ## parse_diff()
 
-انتیتی‌های diff پیام تلگرام را می‌سازد که تغییرات بین دو رشته‌ی متنی را توصیف می‌کنند
+entity های diff پیام تلگرام را می‌سازد که تغییرات بین دو رشته‌ی متنی را توصیف می‌کنند
 
 قابل استفاده برای :
 - [x] کاربران
 - [x] ربات‌ها
 
 > [!NOTE]
-> برای ویرایش بهینه‌ی پیام‌ها مفید است. انتیتی‌های ساخته‌شده بخش‌های اضافه‌شده، حذف‌شده و جایگزین‌شده‌ی متن را توصیف می‌کنند
+> برای ویرایش بهینه‌ی پیام‌ها مفید است. entity های ساخته‌شده بخش‌های اضافه‌شده، حذف‌شده و جایگزین‌شده‌ی متن را توصیف می‌کنند
 
 ##### <pre>آرگومان‌ها</pre>
 - oldText(<small>string</small>) <kbd style="color : red">الزامی</kbd> :
@@ -1551,7 +1551,7 @@ $client->messages->sendMessage(peer : $peer,message : $text,random_id : random_i
 
 ## format_entities()
 
-بخشی از متن را که هر message entity پوشش می‌دهد به همان انتیتی اضافه می‌کند
+بخشی از متن را که هر message entity پوشش می‌دهد به همان entity اضافه می‌کند
 
 قابل استفاده برای :
 - [x] کاربران
@@ -1559,13 +1559,13 @@ $client->messages->sendMessage(peer : $peer,message : $text,random_id : random_i
 
 ##### <pre>آرگومان‌ها</pre>
 - text(<small>string</small>) <kbd style="color : red">الزامی</kbd> :
-  - متن ساده‌ای که انتیتی‌ها به آن تعلق دارند
+  - متن ساده‌ای که entity‌ها به آن تعلق دارند
 
 - entities(<small>array</small>) <kbd style="color : red">الزامی</kbd> :
   - آرایه‌ای از آبجکت‌های [MessageEntity](https://tl.liveproto.dev/type/MessageEntity)
 
 ##### <pre>مقدار برگشتی</pre>
-آرایه‌ای از انتیتی‌های کپی‌شده، هر کدام یک property با نام `text` دارد و آن‌هایی که `url` دارند یک closure با نام `open` هم دارند که آن را fetch می‌کند
+آرایه‌ای از entity های کپی‌شده، هر کدام یک property با نام `text` دارد و آن‌هایی که `url` دارند یک closure با نام `open` هم دارند که آن را fetch می‌کند
 
 ##### <pre>مثال</pre>
 ```php
@@ -1650,7 +1650,7 @@ $inputPhoto = $client->inputify_media(media : $photo);
   - باید آبجکتی از نوع [InputMedia](https://tl.liveproto.dev/type/InputMedia) باشد
 
 - peer(<small>string</small>,<small>int</small>,<small>null</small>,<small>object</small>) <kbd onclick = "alert('پیش‌فرض : null')">اختیاری</kbd> :
-  - نام کاربری، شناسه‌ی کاربر یا آبجکتی که نماینده‌ی peer است، وقتی null باشد از peer خود شما استفاده می‌شود (برای ربات‌ها یک peer خالی)
+  - نام کاربری، شناسه‌ی کاربر یا آبجکتی که Peer را مشخص می‌کند، وقتی null باشد از Peer خود شما استفاده می‌شود (برای ربات‌ها یک Peer خالی)
 
 - ...args(<small>mixed</small>) <kbd onclick = "alert('پیش‌فرض : empty')">اختیاری</kbd> :
   - هر پارامتر اضافه‌ای که بدهید به [uploadMedia](https://tl.liveproto.dev/method/messages.uploadMedia) داده می‌شود
@@ -1688,7 +1688,7 @@ $messageMedia = $client->get_message_media(inputMedia : $inputMedia);
   - مشخص می‌کند با فایل چطور رفتار شود، `FileType::PHOTO` یک uploaded photo می‌سازد و هر case دیگری یک uploaded document می‌سازد، از enum با نام [`FileType`](fa/enums.md#FileType) استفاده می‌کند
 
 - ...arguments(<small>mixed</small>) <kbd onclick = "alert('پیش‌فرض : empty')">اختیاری</kbd> :
-  - هر پارامتر اضافه‌ای که بدهید به [inputMediaUploadedPhoto](https://tl.liveproto.dev/constructor/inputMediaUploadedPhoto) یا [inputMediaUploadedDocument](https://tl.liveproto.dev/constructor/inputMediaUploadedDocument) داده می‌شود (e.g., attributes, spoiler, ttl_seconds)
+  - هر پارامتر اضافه‌ای که بدهید به [inputMediaUploadedPhoto](https://tl.liveproto.dev/constructor/inputMediaUploadedPhoto) یا [inputMediaUploadedDocument](https://tl.liveproto.dev/constructor/inputMediaUploadedDocument) داده می‌شود (مثلا attributes, spoiler, ttl_seconds)
 
 ##### <pre>مقدار برگشتی</pre>
 یک نمونه از [InputMedia](https://tl.liveproto.dev/type/InputMedia)
@@ -1777,10 +1777,10 @@ foreach($message->media->photo->sizes as $size){
 
 ##### <pre>آرگومان‌ها</pre>
 - file_id(<small>string</small>) <kbd style="color : red">الزامی</kbd> :
-  - رشته‌ی file_id که از Bot API دریافت شده است (e.g., in a message)
+  - رشته‌ی file_id که از Bot API دریافت شده است (مثلا در یک پیام)
 
 ##### <pre>مقدار برگشتی</pre>
-آبجکتی که نماینده‌ی file reference داخلی decode شده است، با property های `file_type`, `dc_id`, `id`, `access_hash`, `file_reference`, `input_location`, `version`, `sub_version` و closure با نام `download`
+آبجکتی که file reference داخلی decode شده را نشان می‌دهد، با property های `file_type`, `dc_id`, `id`, `access_hash`, `file_reference`, `input_location`, `version`, `sub_version` و closure با نام `download`
 
 ##### <pre>مثال</pre>
 ```php
@@ -1806,13 +1806,13 @@ echo 'File downloaded in : ' , $realpath;
 
 ##### <pre>آرگومان‌ها</pre>
 - file_type(<small>FileType</small>) <kbd style="color : red">الزامی</kbd> :
-  - نوع file ID به شکل enum (e.g. Photo, Document) از نوع [`FileType`](fa/enums.md#FileType)
+  - نوع file ID به شکل enum (مثلا Photo, Document) از نوع [`FileType`](fa/enums.md#FileType)
 
 - dc_id(<small>int</small>) <kbd style="color : red">الزامی</kbd> :
   - شناسه‌ی دیتاسنتری که فایل در آن ذخیره شده است
 
 - input_location(<small>object</small>) <kbd style="color : red">الزامی</kbd> :
-  - آبجکت location داخلی (e.g. `InputDocumentFileLocation`, `inputWebDocument`, ...) شامل شناسه‌هایی مثل پارامترهای `volume_id`, `local_id`, `secret`, `url`
+  - آبجکت location داخلی (مثلا `InputDocumentFileLocation`, `inputWebDocument`, ...) شامل شناسه‌هایی مثل پارامترهای `volume_id`, `local_id`, `secret`, `url`
 
 - version(<small>int</small>) <kbd onclick = "alert('پیش‌فرض : 4')">اختیاری</kbd> :
   - نسخه‌ی file_id، باید با نسخه‌ای که Bot API انتظار دارد یکی باشد
@@ -1821,7 +1821,7 @@ echo 'File downloaded in : ' , $realpath;
   - نسخه‌ی فرعی file_id، تلگرام به شکل داخلی از آن استفاده می‌کند
 
 ##### <pre>مقدار برگشتی</pre>
-یک رشته‌ی base64 از نوع URL-safe که نماینده‌ی `file_id` در Bot API است
+یک رشته‌ی base64 از نوع URL-safe که `file_id` در Bot API را نشان می‌دهد
 
 ##### <pre>مثال</pre>
 ```php
@@ -1906,7 +1906,7 @@ function chosenInline(object $update) : void {
 
 ##### <pre>آرگومان‌ها</pre>
 - bot(<small>string</small>,<small>int</small>,<small>object</small>) <kbd style="color : red">الزامی</kbd> :
-  - نام کاربری، شناسه یا entity رباتی که باید query شود
+  - نام کاربری، شناسه یا entity رباتی که query برای آن فرستاده می‌شود
 
 - query(<small>string</small>,<small>null</small>) <kbd onclick = "alert('پیش‌فرض : null')">اختیاری</kbd> :
   - رشته‌ی inline query
@@ -1915,7 +1915,7 @@ function chosenInline(object $update) : void {
   - مقدار offset برای نتیجه‌های صفحه‌بندی‌شده
 
 - peer(<small>string</small>,<small>int</small>,<small>null</small>,<small>object</small>) <kbd onclick = "alert('پیش‌فرض : null')">اختیاری</kbd> :
-  - مقدار peer (چت) که نتیجه‌ها به آن فرستاده می‌شوند
+  - مقدار Peer (چت) که نتیجه‌ها به آن فرستاده می‌شوند
 
 - geo_point(<small>object</small>,<small>null</small>) <kbd onclick = "alert('پیش‌فرض : null')">اختیاری</kbd> :
   - موقعیت مکانی اختیاری برای query
@@ -1970,7 +1970,7 @@ $result->click(peer : '@LiveProtoChat');
 
 ## click_inline()
 
-یک نتیجه‌ی inline انتخاب‌شده را در یک چت کلیک (ارسال) می‌کند
+روی یک نتیجه‌ی inline انتخاب‌شده کلیک می‌کند (آن را به یک چت می‌فرستد)
 
 قابل استفاده برای :
 - [x] کاربران
@@ -1987,7 +1987,7 @@ $result->click(peer : '@LiveProtoChat');
   - شناسه‌ی نتیجه‌ای که باید فرستاده شود
 
 - peer(<small>string</small>,<small>int</small>,<small>null</small>,<small>object</small>) <kbd onclick = "alert('پیش‌فرض : null')">اختیاری</kbd> :
-  - مقدار peer مقصد (چت) که نتیجه به آن فرستاده می‌شود
+  - مقدار Peer مقصد (چت) که نتیجه به آن فرستاده می‌شود
 
 - ...args(<small>mixed</small>) <kbd onclick = "alert('پیش‌فرض : empty')">اختیاری</kbd> :
   - هر پارامتر اضافه‌ای که بدهید به [sendInlineBotResult](https://tl.liveproto.dev/method/messages.sendInlineBotResult) داده می‌شود
@@ -2006,7 +2006,7 @@ $result->click(text : '👍'); // Clicking on the buttons of the result that has
 
 ## get_input_peer()
 
-آبجکت input peer (InputPeerUser, InputPeerChat, etc.) را برای شناسه‌ی peer داده‌شده برمی‌گرداند
+آبجکت input peer (InputPeerUser, InputPeerChat و غیره) را برای شناسه‌ی Peer داده‌شده برمی‌گرداند
 
 قابل استفاده برای :
 - [x] کاربران
@@ -2014,10 +2014,10 @@ $result->click(text : '👍'); // Clicking on the buttons of the result that has
 
 ##### <pre>آرگومان‌ها</pre>
 - peer(<small>string</small>,<small>int</small>,<small>null</small>,<small>object</small>) <kbd style="color : red">الزامی</kbd> :
-  - نام کاربری، شناسه‌ی کاربر، شماره تلفن، لینک دعوت خصوصی، `me` یا آبجکتی که نماینده‌ی peer است
+  - نام کاربری، شناسه‌ی کاربر، شماره تلفن، لینک دعوت خصوصی، `me` یا آبجکتی که Peer را مشخص می‌کند
 
 - hash(<small>int</small>) <kbd onclick = "alert('پیش‌فرض : 0')">اختیاری</kbd> :
-  - مقدار access hash که وقتی peer در نشست ذخیره نشده باشد استفاده می‌شود (معمولا لازم نیست)
+  - مقدار access hash که وقتی Peer در نشست ذخیره نشده باشد استفاده می‌شود (معمولا لازم نیست)
 
 ##### <pre>مقدار برگشتی</pre>
 یک نمونه از [InputPeer](https://tl.liveproto.dev/type/InputPeer)
@@ -2061,7 +2061,7 @@ $inputPeer = $client->get_input_peer_from_message(message : $message);
 
 ## get_peer()
 
-آبجکت peer حل‌شده (user, chat, or channel) را برای ورودی peer داده‌شده برمی‌گرداند
+آبجکت Peer پیداشده (user, chat یا channel) را برای ورودی Peer داده‌شده برمی‌گرداند
 
 قابل استفاده برای :
 - [x] کاربران
@@ -2069,10 +2069,10 @@ $inputPeer = $client->get_input_peer_from_message(message : $message);
 
 ##### <pre>آرگومان‌ها</pre>
 - peer(<small>string</small>,<small>int</small>,<small>object</small>) <kbd style="color : red">الزامی</kbd> :
-  - نام کاربری، شناسه‌ی کاربر یا آبجکت peer
+  - نام کاربری، شناسه‌ی کاربر یا آبجکت Peer
 
 ##### <pre>مقدار برگشتی</pre>
-یک نمونه از [User](https://tl.liveproto.dev/constructor/user), [Chat](https://tl.liveproto.dev/constructor/chat), یا [Channel](https://tl.liveproto.dev/constructor/channel)
+یک نمونه از [User](https://tl.liveproto.dev/constructor/user), [Chat](https://tl.liveproto.dev/constructor/chat) یا [Channel](https://tl.liveproto.dev/constructor/channel)
 
 ##### <pre>مثال</pre>
 ```php
@@ -2083,7 +2083,7 @@ $peer = $client->get_peer('@example_user');
 
 ## get_full_peer()
 
-اطلاعات کامل peer را شامل جزئیات کامل پروفایل و تنظیمات می‌گیرد
+اطلاعات کامل Peer را شامل جزئیات کامل پروفایل و تنظیمات می‌گیرد
 
 قابل استفاده برای :
 - [x] کاربران
@@ -2091,7 +2091,7 @@ $peer = $client->get_peer('@example_user');
 
 ##### <pre>آرگومان‌ها</pre>
 - peer(<small>string</small>,<small>int</small>,<small>object</small>) <kbd style="color : red">الزامی</kbd> :
-  - مقدار peer ای که اطلاعات کامل آن گرفته می‌شود (نام کاربری، شناسه یا آبجکت)
+  - Peer ای که اطلاعات کامل آن گرفته می‌شود (نام کاربری، شناسه یا آبجکت)
 
 ##### <pre>مقدار برگشتی</pre>
 یک نمونه از [UserFull](https://tl.liveproto.dev/constructor/userFull) یا [ChatFull](https://tl.liveproto.dev/constructor/chatFull) یا [ChannelFull](https://tl.liveproto.dev/constructor/channelFull)
@@ -2105,7 +2105,7 @@ var_dump($client->get_full_peer('@LiveProto'));
 
 ## get_peer_id()
 
-شناسه‌ی یکتا (ID) را از یک ورودی peer استخراج می‌کند
+شناسه‌ی یکتا (ID) را از یک ورودی Peer استخراج می‌کند
 
 قابل استفاده برای :
 - [x] کاربران
@@ -2113,10 +2113,10 @@ var_dump($client->get_full_peer('@LiveProto'));
 
 ##### <pre>آرگومان‌ها</pre>
 - peer(<small>string</small>,<small>int</small>,<small>object</small>) <kbd style="color : red">الزامی</kbd> :
-  - ورودی peer (شناسه، نام کاربری یا آبجکت)
+  - ورودی Peer (شناسه، نام کاربری یا آبجکت)
 
 ##### <pre>مقدار برگشتی</pre>
-یک عدد صحیح که نماینده‌ی شناسه‌ی user/chat/channel تلگرام است
+یک عدد صحیح که شناسه‌ی user/chat/channel تلگرام را نشان می‌دهد
 
 ##### <pre>مثال</pre>
 ```php
@@ -2127,7 +2127,7 @@ var_dump($client->get_peer_id('@LiveProto'));
 
 ## get_peer_type()
 
-نوع peer را (user یا chat یا channel) بر اساس ورودی برمی‌گرداند
+نوع Peer را (user یا chat یا channel) بر اساس ورودی برمی‌گرداند
 
 قابل استفاده برای :
 - [x] کاربران
@@ -2135,7 +2135,7 @@ var_dump($client->get_peer_id('@LiveProto'));
 
 ##### <pre>آرگومان‌ها</pre>
 - peer(<small>string</small>,<small>int</small>,<small>object</small>) <kbd style="color : red">الزامی</kbd> :
-  - مقدار peer مقصد برای بررسی
+  - مقدار Peer مقصد برای بررسی
 
 ##### <pre>مقدار برگشتی</pre>
 یک نمونه از enum با نام [`PeerType`](fa/enums.md#PeerType)
@@ -2297,7 +2297,7 @@ $client->start_secret_chat(peer : $peer);
 
 ##### <pre>آرگومان‌ها</pre>
 - peer(<small>string</small>,<small>int</small>,<small>object</small>) <kbd style="color : red">الزامی</kbd> :
-  - مقدار peer ای که گفتگوی محرمانه‌ی آن باید بسته شود
+  - Peer ای که گفتگوی محرمانه‌ی آن باید بسته شود
 
 - ...arguments(<small>mixed</small>) <kbd onclick = "alert('پیش‌فرض : empty')">اختیاری</kbd> :
   - هر پارامتر اضافه‌ای که بدهید به [discardEncryption](https://tl.liveproto.dev/method/messages.discardEncryption) داده می‌شود
@@ -2324,7 +2324,7 @@ $client->close_secret_chat(peer : $peer);
 
 ##### <pre>آرگومان‌ها</pre>
 - peer(<small>string</small>,<small>int</small>,<small>object</small>) <kbd style="color : red">الزامی</kbd> :
-  - مقدار peer ای که می‌خواهید TTL آن را بگیرید
+  - Peer ای که می‌خواهید TTL آن را بگیرید
 
 ##### <pre>مقدار برگشتی</pre>
 مقدار TTL به شکل عدد صحیح (ثانیه)
@@ -2348,7 +2348,7 @@ $ttl = $client->getTTL(peer : $peer);
 
 ##### <pre>آرگومان‌ها</pre>
 - peer(<small>string</small>,<small>int</small>,<small>object</small>) <kbd style="color : red">الزامی</kbd> :
-  - مقدار peer گفتگوی محرمانه (شناسه‌ی کاربر، نام کاربری یا آبجکت user)
+  - مقدار Peer گفتگوی محرمانه (شناسه‌ی کاربر، نام کاربری یا آبجکت user)
 
 - action(<small>object</small>) <kbd style="color : red">الزامی</kbd> :
   - باید آبجکتی از نوع [DecryptedMessageAction](https://tl.liveproto.dev/type/secret.DecryptedMessageAction) باشد
@@ -2369,7 +2369,7 @@ $client->send_action(peer : $peer,action : $action);
 
 ## get_secret_chat()
 
-وضعیت ذخیره‌شده‌ی گفتگوی محرمانه را برای یک peer مشخص می‌گیرد
+وضعیت ذخیره‌شده‌ی گفتگوی محرمانه را برای یک Peer مشخص می‌گیرد
 
 قابل استفاده برای :
 - [x] کاربران
@@ -2377,10 +2377,10 @@ $client->send_action(peer : $peer,action : $action);
 
 ##### <pre>آرگومان‌ها</pre>
 - peer(<small>string</small>,<small>int</small>,<small>object</small>) <kbd style="color : red">الزامی</kbd> :
-  - مقدار peer ای که می‌خواهید گفتگوی محرمانه‌ی آن را بگیرید
+  - Peer ای که می‌خواهید گفتگوی محرمانه‌ی آن را بگیرید
 
 ##### <pre>مقدار برگشتی</pre>
-آرایه‌ای که نماینده‌ی وضعیت گفتگوی محرمانه است، مثل [get_secret](fa/methods.md#get_secret)
+آرایه‌ای که وضعیت گفتگوی محرمانه را نشان می‌دهد، مثل [get_secret](fa/methods.md#get_secret)
 
 ##### <pre>مثال</pre>
 ```php
@@ -2402,14 +2402,14 @@ var_dump($chat);
 - [ ] ربات‌ها
 
 > [!NOTE]
-> وقتی گفتگوی محرمانه پیدا نشود یک exception پرتاب می‌شود
+> وقتی گفتگوی محرمانه پیدا نشود یک exception رخ می‌دهد
 
 ##### <pre>آرگومان‌ها</pre>
 - chat_id(<small>int</small>) <kbd style="color : red">الزامی</kbd> :
   - شناسه‌ی گفتگوی محرمانه یا شناسه‌ی کاربری که به او تعلق دارد
 
 ##### <pre>مقدار برگشتی</pre>
-آرایه‌ای که نماینده‌ی وضعیت گفتگوی محرمانه است (`id`, `access_hash`, `peer`, `auth_key`, `layer`, `ttl`, ...)، کلید `rekey` آن یک case از [`RekeyState`](fa/enums.md#RekeyState) است
+آرایه‌ای که وضعیت گفتگوی محرمانه را نشان می‌دهد (`id`, `access_hash`, `peer`, `auth_key`, `layer`, `ttl`, ...)، کلید `rekey` آن یک case از [`RekeyState`](fa/enums.md#RekeyState) است
 
 ##### <pre>مثال</pre>
 ```php
@@ -2420,7 +2420,7 @@ var_dump($client->get_secret(3416815559)['rekey']);
 
 ## remove_secret_chat()
 
-داده‌های گفتگوی محرمانه را برای یک peer مشخص حذف می‌کند
+داده‌های گفتگوی محرمانه را برای یک Peer مشخص حذف می‌کند
 
 قابل استفاده برای :
 - [x] کاربران
@@ -2428,7 +2428,7 @@ var_dump($client->get_secret(3416815559)['rekey']);
 
 ##### <pre>آرگومان‌ها</pre>
 - peer(<small>string</small>,<small>int</small>,<small>object</small>) <kbd style="color : red">الزامی</kbd> :
-  - مقدار peer ای که secret های آن باید حذف شوند
+  - Peer ای که secret های آن باید حذف شوند
 
 ##### <pre>مقدار برگشتی</pre>
 Void
@@ -2510,7 +2510,7 @@ $client->perform_upload(source : '/temp/file.bin');
   - مقدار IV اختیاری AES که همراه با `key` برای رمزنگاری استفاده می‌شود
 
 - offset(<small>int</small>) <kbd onclick = "alert('پیش‌فرض : 0')">اختیاری</kbd> :
-  - مقدار offset بایت که آپلود باید از آن شروع شود (برای ادامه دادن یا آپلودهای بازه‌ای مفید است)
+  - مقدار offset بایت که آپلود باید از آن شروع شود (برای ازسرگیری یا آپلودهای بازه‌ای مفید است)
 
 - limit(<small>int</small>) <kbd onclick = "alert('پیش‌فرض : 512')">اختیاری</kbd> :
   - بیشترین اندازه‌ی chunk درخواست (KB) که برای محاسبه‌ی بایت‌های درخواست‌شده / فرستاده‌شده استفاده می‌شود، به شکل داخلی تراز و در 1024 ضرب می‌شود
@@ -2539,7 +2539,7 @@ var_dump($result);
 
 ## upload_callback()
 
-یک wrapper برای راحتی که داده‌های تولیدشده توسط یک callable از طرف کاربر را به upload_chunks می‌دهد. این callable مقادیر (offset, limit) را می‌گیرد و باید بایت‌های chunk بعدی برای آپلود را برگرداند
+یک wrapper کمکی که داده‌هایی را که callable کاربر تولید می‌کند به upload_chunks می‌دهد. این callable مقادیر (offset, limit) را می‌گیرد و باید بایت‌های chunk بعدی برای آپلود را برگرداند
 
 قابل استفاده برای :
 - [x] کاربران
@@ -2565,7 +2565,7 @@ var_dump($result);
   - مقدار IV اختیاری که برای رمزنگاری استفاده می‌شود
 
 ##### <pre>مقدار برگشتی</pre>
-هر چیزی را که generator زیرین `upload_chunks` برگرداند برمی‌گرداند - معمولا یک نمونه از [inputFile](https://tl.liveproto.dev/type/InputFile) یا [InputEncryptedFile](https://tl.liveproto.dev/type/InputEncryptedFile)
+هر چیزی را که generator داخلی `upload_chunks` برگرداند برمی‌گرداند، معمولا یک نمونه از [inputFile](https://tl.liveproto.dev/type/InputFile) یا [InputEncryptedFile](https://tl.liveproto.dev/type/InputEncryptedFile)
 
 ##### <pre>مثال</pre>
 ```php
@@ -2662,7 +2662,7 @@ $client->send_secret_file(peer : $peer,file : $file,message : 'The caption',ttl 
 
 ## send_content()
 
-متن یا مدیا را به یک peer می‌فرستد، متن طولانی به چند بخش تقسیم و به شکل چند پیام فرستاده می‌شود. از حالت‌های parse (HTML / Markdown)، مدیای آپلودشده یا آبجکت‌های مدیای موجود پشتیبانی می‌کند و یک Updates تکی یا وقتی چند پیام فرستاده شده باشد آرایه‌ای از Updates برمی‌گرداند
+متن یا مدیا را به یک Peer می‌فرستد، متن طولانی به چند بخش تقسیم و به شکل چند پیام فرستاده می‌شود. از حالت‌های parse (HTML / Markdown)، مدیای آپلودشده یا آبجکت‌های مدیای موجود پشتیبانی می‌کند و یک Updates تکی یا وقتی چند پیام فرستاده شده باشد آرایه‌ای از Updates برمی‌گرداند
 
 قابل استفاده برای :
 - [x] کاربران
@@ -2673,31 +2673,31 @@ $client->send_secret_file(peer : $peer,file : $file,message : 'The caption',ttl 
 
 ##### <pre>آرگومان‌ها</pre>
 - peer(<small>string</small>,<small>int</small>,<small>object</small>) <kbd style="color : red">الزامی</kbd> :
-  - مقدار peer مقصد (نام کاربری، شناسه یا آبجکت peer)
+  - مقدار Peer مقصد (نام کاربری، شناسه یا آبجکت Peer)
 
 - message(<small>string</small>,<small>null</small>) <kbd onclick = "alert('پیش‌فرض : null')">اختیاری</kbd> :
   - می‌تواند متن یک پیام یا کپشن یک مدیا باشد
 
 - parse_mode(<small>string</small>,<small>null</small>) <kbd onclick = "alert('پیش‌فرض : null')">اختیاری</kbd> :
-  - حالت parse اختیاری برای قالب‌بندی (e.g., "HTML", "Markdown", "MarkdownV2") در صورت پشتیبانی، متود آن را به entities تبدیل می‌کند
+  - حالت parse اختیاری برای قالب‌بندی (مثلا "HTML", "Markdown", "MarkdownV2") در صورت پشتیبانی، متود آن را به entities تبدیل می‌کند
 
 - media(<small>string</small>,<small>object</small>,<small>null</small>) <kbd onclick = "alert('پیش‌فرض : null')">اختیاری</kbd> :
-  - مسیر یک فایل محلی برای آپلود، یک آبجکت موجود از نوع [MessageMedia](https://tl.liveproto.dev/type/MessageMedia)، یا null برای بدون مدیا
+  - مسیر یک فایل محلی برای آپلود، یک آبجکت موجود از نوع [MessageMedia](https://tl.liveproto.dev/type/MessageMedia)، یا null برای حالت بدون مدیا
 
 - send_as(<small>string</small>,<small>int</small>,<small>null</small>,<small>object</small>) <kbd onclick = "alert('پیش‌فرض : null')">اختیاری</kbd> :
-  - این پیام را به عنوان peer مشخص‌شده می‌فرستد
+  - این پیام را از طرف Peer مشخص‌شده می‌فرستد
 
 - reply_markup(<small>array</small>,<small>object</small>,<small>null</small>) <kbd onclick = "alert('پیش‌فرض : null')">اختیاری</kbd> :
   - یک آبجکت [ReplyMarkup](https://tl.liveproto.dev/type/ReplyMarkup)، یا آرایه‌ای که کلیدهای آن آرگومان‌های [create_reply_markup](fa/methods.md#create_reply_markup) هستند، مثل `['inline_keyboard'=>$rows]` یا `['keyboard'=>$rows,'resize'=>true]`
 
 - file_type(<small>FileType</small>) <kbd onclick = "alert('پیش‌فرض : FileType::DOCUMENT')">اختیاری</kbd> :
-  - مشخص می‌کند با مدیایی که رشته است چطور رفتار شود (document, photo, etc.) از enum با نام [`FileType`](fa/enums.md#FileType) استفاده می‌کند
+  - مشخص می‌کند با مدیایی که رشته است چطور رفتار شود (document, photo و غیره) از enum با نام [`FileType`](fa/enums.md#FileType) استفاده می‌کند
 
 - uploaded(<small>array</small>) <kbd onclick = "alert('پیش‌فرض : array()')">اختیاری</kbd> :
-  - آرایه‌ی اختیاری از metadata / گزینه‌های مربوط به آپلود که به [get_input_media_uploaded](fa/methods.md#get_input_media_uploaded) داده می‌شود (e.g., attributes)
+  - آرایه‌ی اختیاری از metadata / گزینه‌های مربوط به آپلود که به [get_input_media_uploaded](fa/methods.md#get_input_media_uploaded) داده می‌شود (مثلا attributes)
 
 - ...args(<small>mixed</small>) <kbd onclick = "alert('پیش‌فرض : empty')">اختیاری</kbd> :
-  - آرگومان‌های variadic اضافه که به فراخوانی‌های سطح پایین‌تر [`sendMessage`](https://tl.liveproto.dev/method/messages.sendMessage) / [`sendMedia`](https://tl.liveproto.dev/method/messages.sendMedia) فرستاده می‌شوند (e.g., schedule_date)
+  - آرگومان‌های variadic اضافه که به فراخوانی‌های سطح پایین‌تر [`sendMessage`](https://tl.liveproto.dev/method/messages.sendMessage) / [`sendMedia`](https://tl.liveproto.dev/method/messages.sendMedia) فرستاده می‌شوند (مثلا schedule_date)
 
 ##### <pre>مقدار برگشتی</pre>
 یک نمونه از [Updates](https://tl.liveproto.dev/type/Updates) یا وقتی چند پیام فرستاده شده باشد آرایه‌ای از نمونه‌های [Updates](https://tl.liveproto.dev/type/Updates)
@@ -2821,13 +2821,13 @@ $client->send_message_draft(
 
 ##### <pre>آرگومان‌ها</pre>
 - peer(<small>string</small>,<small>int</small>,<small>null</small>,<small>object</small>) <kbd onclick = "alert('پیش‌فرض : null')">اختیاری</kbd> :
-  - مقدار peer مقصد (نام کاربری، شناسه یا آبجکت peer) اگر داده نشود درخواست به یک چت محدود نمی‌شود (جستجوی سراسری، پیام‌ها با شناسه، مدیای فرستاده‌شده)
+  - مقدار Peer مقصد (نام کاربری، شناسه یا آبجکت Peer) اگر داده نشود درخواست به یک چت محدود نمی‌شود (جستجوی سراسری، پیام‌ها با شناسه، مدیای فرستاده‌شده)
 
 - offset_peer(<small>string</small>,<small>int</small>,<small>null</small>,<small>object</small>) <kbd onclick = "alert('پیش‌فرض : null')">اختیاری</kbd> :
-  - peer ای که به عنوان offset برای صفحه‌بندی استفاده می‌شود
+  - Peer ای که به عنوان offset برای صفحه‌بندی استفاده می‌شود
 
 - offset(<small>int</small>) <kbd onclick = "alert('پیش‌فرض : 0')">اختیاری</kbd> :
-  - تعداد پیام‌هایی که باید رد شوند، برای صفحه‌بندی استفاده می‌شود
+  - تعداد پیام‌هایی که باید skip شوند، برای صفحه‌بندی استفاده می‌شود
 
 - offset_id(<small>int</small>) <kbd onclick = "alert('پیش‌فرض : 0')">اختیاری</kbd> :
   - مقدار offset شناسه‌ی پیام که برای گرفتن نسبت به یک پیام مشخص استفاده می‌شود
@@ -2839,25 +2839,25 @@ $client->send_message_draft(
   - بیشترین تعداد پیام‌هایی که در یک درخواست / دسته گرفته می‌شود
 
 - min_id(<small>int</small>) <kbd onclick = "alert('پیش‌فرض : 0')">اختیاری</kbd> :
-  - کمترین شناسه‌ی پیام (پیام‌های قدیمی‌تر را حذف می‌کند)
+  - کمترین شناسه‌ی پیام (پیام‌های قدیمی‌تر را کنار می‌گذارد)
 
 - max_id(<small>int</small>) <kbd onclick = "alert('پیش‌فرض : 0')">اختیاری</kbd> :
-  - بیشترین شناسه‌ی پیام (پیام‌های جدیدتر را حذف می‌کند)
+  - بیشترین شناسه‌ی پیام (پیام‌های جدیدتر را کنار می‌گذارد)
 
 - min_date(<small>int</small>) <kbd onclick = "alert('پیش‌فرض : 0')">اختیاری</kbd> :
-  - کمترین تاریخ unix (timestamp) که باید شامل شود
+  - کمترین تاریخ unix (timestamp) که در نتیجه می‌آید
 
 - max_date(<small>int</small>) <kbd onclick = "alert('پیش‌فرض : 0')">اختیاری</kbd> :
-  - بیشترین تاریخ unix (timestamp) که باید شامل شود
+  - بیشترین تاریخ unix (timestamp) که در نتیجه می‌آید
 
 - unread_mentions(<small>bool</small>) <kbd onclick = "alert('پیش‌فرض : false')">اختیاری</kbd> :
-  - اگر true باشد، فقط پیام‌هایی که منشن خوانده‌نشده دارند شامل می‌شوند
+  - اگر true باشد، فقط پیام‌هایی که منشن خوانده‌نشده دارند در نتیجه می‌آیند
 
 - unread_reactions(<small>bool</small>) <kbd onclick = "alert('پیش‌فرض : false')">اختیاری</kbd> :
-  - اگر true باشد، فقط پیام‌هایی که ری‌اکشن خوانده‌نشده دارند شامل می‌شوند
+  - اگر true باشد، فقط پیام‌هایی که ری‌اکشن خوانده‌نشده دارند در نتیجه می‌آیند
 
 - recent_locations(<small>bool</small>) <kbd onclick = "alert('پیش‌فرض : false')">اختیاری</kbd> :
-  - اگر true باشد، پیام‌های اخیر موقعیت مکانی را شامل می‌شود (برای لیست کردن live location استفاده می‌شود)
+  - اگر true باشد، پیام‌های اخیر موقعیت مکانی را هم در نتیجه می‌آورد (برای لیست کردن live location استفاده می‌شود)
 
 - posts(<small>bool</small>) <kbd onclick = "alert('پیش‌فرض : false')">اختیاری</kbd> :
   - اگر true باشد، پست‌های کانال‌های عمومی را با `query` یا پارامتر `hashtag` جستجو می‌کند
@@ -2881,7 +2881,7 @@ $client->send_message_draft(
   - متن query که هنگام جستجوی متنی استفاده می‌شود (فقط وقتی `search` / `posts` برابر true باشد یا در موارد خاص استفاده می‌شود)
 
 - reply_to(<small>int</small>,<small>bool</small>,<small>null</small>) <kbd onclick = "alert('پیش‌فرض : null')">اختیاری</kbd> :
-  - اگر روی شناسه‌ی یک پیام تنظیم شود، ریپلای‌های آن پیام را می‌گیرد، اگر همراه با `id` برابر true باشد، پیام‌هایی را می‌گیرد که آن شناسه‌ها به آن‌ها ریپلای شده‌اند
+  - اگر روی شناسه‌ی یک پیام تنظیم شود، ریپلای‌های آن پیام را می‌گیرد، اگر همراه با `id` برابر true باشد، پیام‌هایی را می‌گیرد که پیام‌های آن شناسه‌ها به آن‌ها ریپلای زده‌اند
 
 - shortcut_id(<small>int</small>,<small>null</small>) <kbd onclick = "alert('پیش‌فرض : null')">اختیاری</kbd> :
   - شناسه‌ی اختیاری quick reply shortcut برای گرفتن پیام‌های همان shortcut
@@ -3052,4 +3052,4 @@ var_dump($client->is_bot());
 
 ---
 
-?> نکته، آنچه خواندید فقط متودهای اختصاصی ساخته‌شده توسط کتابخانه بودند، نه متودهایی که بتوانید مستقیم فراخوانی کنید ! [فراخوانی توابع خام](fa/invoking.md)
+?> نکته، آنچه خواندید فقط متودهای اختصاصی‌ای بودند که کتابخانه ساخته است، نه متودهایی که بتوانید مستقیم فراخوانی کنید ! [فراخوانی توابع خام](fa/invoking.md)

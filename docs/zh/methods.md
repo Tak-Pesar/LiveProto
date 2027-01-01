@@ -128,7 +128,7 @@ $client->send_code(phone_number : '+8884567890', unknown_number : true);
   - Telegram 发送的确认码。如果你通过应用把它发送出去，它会立即失效
 
 - password(<small>string</small>,<small>null</small>) <kbd onclick = "alert('默认值 : null')">可选</kbd> :
-  - 2FA 密码，抛出 `SESSION_PASSWORD_NEEDED` 异常时需要
+  - 2FA 密码，出现 `SESSION_PASSWORD_NEEDED` 异常时必填
 
 - bot_token(<small>string</small>,<small>null</small>) <kbd onclick = "alert('默认值 : null')">可选</kbd> :
   - 用于以机器人身份登录
@@ -375,7 +375,7 @@ $client->wait_token(timeout : 60);
   - 如果为 true，创建 force-reply markup，要求 Telegram 客户端向用户显示回复界面
 
 - ...args(<small>mixed</small>) <kbd onclick = "alert('默认值 : empty')">可选</kbd> :
-  - 直接传给所生成的 Telegram reply markup 构造器的附加参数 ( e.g. `resize` , `single_use` , `placeholder` )
+  - 直接传给所生成的 Telegram reply markup 构造器的附加参数（例如 `resize`、`single_use`、`placeholder`）
 
 ##### <pre>返回值</pre>
 [ReplyMarkup](https://tl.liveproto.dev/type/ReplyMarkup) 的实例
@@ -523,7 +523,7 @@ $client->messages->sendMessage(peer : $peer,message : 'Testing ReplyMarkups',ran
   - 打开 WebView 或 Simple WebView 按钮时传给 Telegram 的客户端平台
 
 - chat(<small>string</small>,<small>int</small>,<small>null</small>,<small>object</small>) <kbd onclick = "alert('默认值 : null')">可选</kbd> :
-  - 当按钮需要选择或切换到另一个聊天时使用的 peer，例如 request-peer 或 switch-inline 按钮
+  - 当按钮需要选择或切换到另一个聊天时使用的 Peer，例如 request-peer 或 switch-inline 按钮
 
 ##### <pre>返回值</pre>
 与所选按钮关联的 Telegram 方法返回的结果，例如消息、callback 应答、URL 授权结果、支付表单、inline query 结果或其他 MTProto 对象
@@ -600,7 +600,7 @@ echo 'Button type : ' , $button->type->getClass() , PHP_EOL;
 
 ## get_dialogs()
 
-获取对话列表（聊天、群组、频道等...）
+获取对话列表（聊天、群组、频道等）
 
 可用于：
 - [x] 用户
@@ -608,7 +608,7 @@ echo 'Button type : ' , $button->type->getClass() , PHP_EOL;
 
 ##### <pre>参数</pre>
 - offset_peer(<small>string</small>,<small>int</small>,<small>null</small>,<small>object</small>) <kbd onclick = "alert('默认值 : null')">可选</kbd> :
-  - 用作分页偏移的 peer
+  - 用作分页偏移的 Peer
 
 - offset(<small>int</small>) <kbd onclick = "alert('默认值 : 0')">可选</kbd> :
   - 要跳过的对话数量，只对置顶的对话生效
@@ -623,16 +623,16 @@ echo 'Button type : ' , $button->type->getClass() , PHP_EOL;
   - 一次请求 / 一批中最多获取的对话数量
 
 - saved(<small>bool</small>) <kbd onclick = "alert('默认值 : false')">可选</kbd> :
-  - 如果为 true，将使用 getSavedDialogs 或 getPinnedSavedDialogs ( pinned = true) 方法
+  - 如果为 true，将使用 getSavedDialogs 或 getPinnedSavedDialogs（pinned = true）方法
 
 - pinned(<small>bool</small>) <kbd onclick = "alert('默认值 : false')">可选</kbd> :
-  - 如果为 true，只通过 getPinnedDialogs 或 getPinnedSavedDialogs ( saved = true ) 方法获取置顶的对话
+  - 如果为 true，只通过 getPinnedDialogs 或 getPinnedSavedDialogs（saved = true）方法获取置顶的对话
 
 - hashgen(<small>Closure</small>,<small>array</small>,<small>null</small>) <kbd onclick = "alert('默认值 : null')">可选</kbd> :
   - 可选的 hash 生成器（Closure 或索引数组），用于消息集合的缓存 / 校验
 
 - ...args(<small>mixed</small>) <kbd onclick = "alert('默认值 : empty')">可选</kbd> :
-  - 透传给底层调用的其他可变参数 ( e.g. , folder_id )
+  - 透传给底层调用的其他可变参数（例如 folder_id）
 
 ##### <pre>返回值</pre>
 一个迭代器，产出的对象带有属性 `dialog`（[Dialog](https://tl.liveproto.dev/type/Dialog) 或 [SavedDialog](https://tl.liveproto.dev/type/SavedDialog)）、`message`（[Message](https://tl.liveproto.dev/type/Message)）和 `peer`（[User](https://tl.liveproto.dev/type/User) 或 [Chat](https://tl.liveproto.dev/type/Chat)）
@@ -668,7 +668,7 @@ foreach($dialogs as $item){
 
 ## parse_dialogs()
 
-把原始 dialogs 结果中的每个对话与它的最新消息和它的 peer 配对
+把原始 dialogs 结果中的每个对话与它的最新消息和它的 Peer 配对
 
 可用于：
 - [x] 用户
@@ -679,7 +679,7 @@ foreach($dialogs as $item){
   - [messages.getDialogs](https://tl.liveproto.dev/method/messages.getDialogs) 或 [messages.getSavedDialogs](https://tl.liveproto.dev/method/messages.getSavedDialogs) 的结果
 
 ##### <pre>返回值</pre>
-对象数组，每个对象带有属性 `dialog` , `message` 和 `peer`
+对象数组，每个对象带有属性 `dialog`、`message` 和 `peer`
 
 ##### <pre>示例</pre>
 ```php
@@ -694,7 +694,7 @@ foreach($client->parse_dialogs($results) as $item){
 
 ## get_difference()
 
-获取更新差异（消息、编辑等...）
+获取更新差异（消息、编辑等）
 
 可用于：
 - [x] 用户
@@ -750,7 +750,7 @@ foreach($client->get_difference() as $difference){
 
 ##### <pre>参数</pre>
 - channel(<small>mixed</small>) <kbd style="color : red">必填</kbd> :
-  - 频道的标识，可以是频道 ID、username 字符串或 Channel 对象，它会被传给 [get_input_channel](zh/methods.md#get_input_channel)
+  - 频道的标识，可以是频道 ID、用户名字符串或 Channel 对象，它会被传给 [get_input_channel](zh/methods.md#get_input_channel)
 
 - filter(<small>object</small>,<small>null</small>) <kbd onclick = "alert('默认值 : null')">可选</kbd> :
   - 过滤器必须是 [ChannelMessagesFilter](https://tl.liveproto.dev/type/ChannelMessagesFilter) 类型
@@ -783,7 +783,7 @@ foreach($client->get_channel_difference('@LiveProto') as $channelDifference){
 
 ##### <pre>参数</pre>
 - media(<small>object</small>) <kbd style="color : red">必填</kbd> :
-  - 媒体可以是 photo , document , encryptedFile , stickerSet，或者 user , chat , channel（用于它们的头像）
+  - 媒体可以是 photo、document、encryptedFile、stickerSet，或者 user、chat、channel（用于它们的头像）
 
 - thumb_size(<small>string</small>,<small>null</small>) <kbd onclick = "alert('默认值 : null')">可选</kbd> :
   - 要下载的缩略图尺寸（仅适用于照片和文档）
@@ -839,7 +839,7 @@ $inputFileLocation = $client->inputify_file_location(media : $document);
   - 可选的 MIME 类型，用于设置/推断文件扩展名，或为浏览器下载设置 Content-Type
 
 ##### <pre>返回值</pre>
-TransferKind::FILE 时返回本地路径（string），TransferKind::STREAM 时返回 [Generator](https://www.php.net/manual/en/class.generator)，TransferKind::BROWSER 时返回 HTTP 状态码整数 (e.g. 200/206)
+TransferKind::FILE 时返回本地路径（string），TransferKind::STREAM 时返回 [Generator](https://www.php.net/manual/en/class.generator)，TransferKind::BROWSER 时返回 HTTP 状态码整数（例如 200/206）
 
 ##### <pre>示例</pre>
 ```php
@@ -926,7 +926,7 @@ $client->apply_raw_buffer(destination : './save.bin',bytes : $bytes);
   - 对齐之前每次调用请求的最大分块大小（单位 KB），只在大小未知时使用
 
 ##### <pre>返回值</pre>
-[Generator](https://www.php.net/manual/en/class.generator) 的实例，以偏移量为键产出字节字符串 ( int => string )
+[Generator](https://www.php.net/manual/en/class.generator) 的实例，以偏移量为键产出字节字符串（int => string）
 
 ##### <pre>示例</pre>
 ```php
@@ -996,7 +996,7 @@ if($status === 206){
 
 ##### <pre>参数</pre>
 - path(<small>string</small>) <kbd style="color : red">必填</kbd> :
-  - 目标文件路径（可以是目录 - 会自动生成文件名）
+  - 目标文件路径（可以是目录，此时会自动生成文件名）
 
 - mime_type(<small>string</small>) <kbd style="color : red">必填</kbd> :
   - 没有扩展名时用于推断文件扩展名的 MIME 类型
@@ -1077,7 +1077,7 @@ $client->download_photo(to : './file.jpg',file : $full->chat_photo);
 
 ## download_profile_photo()
 
-下载 user , chat 或 channel 的头像
+下载 user、chat 或 channel 的头像
 
 可用于：
 - [x] 用户
@@ -1088,7 +1088,7 @@ $client->download_photo(to : './file.jpg',file : $full->chat_photo);
   - destination 的别名，指定传输的数据应写入或交付到哪里
 
 - file(<small>object</small>) <kbd style="color : red">必填</kbd> :
-  - 带有头像的 User、Chat 或 Channel 对象，或者它们的 full 对象 ( UserFull , ChatFull , ChannelFull )
+  - 带有头像的 User、Chat 或 Channel 对象，或者它们的 full 对象（UserFull、ChatFull、ChannelFull）
 
 - big(<small>bool</small>) <kbd onclick = "alert('默认值 : true')">可选</kbd> :
   - 是否下载大尺寸
@@ -1291,7 +1291,7 @@ echo 'Path : ' , $path , PHP_EOL;
 
 ## download_media()
 
-自动下载正确类型的媒体 ( photo , document , ... )
+自动下载正确类型的媒体（photo、document、...）
 
 可用于：
 - [x] 用户
@@ -1305,7 +1305,7 @@ echo 'Path : ' , $path , PHP_EOL;
   - 传输的目标输出。它的含义取决于所选的 [`TransferKind`](zh/enums.md#TransferKind)
 
 - media(<small>object</small>) <kbd style="color : red">必填</kbd> :
-  - 媒体对象 ( photo , document , contact , web document , secret file , user / chat / channel 的头像 , ... )
+  - 媒体对象（photo、document、contact、web document、secret file、user / chat / channel 的头像、...）
 
 - thumb(<small>bool</small>) <kbd onclick = "alert('默认值 : false')">可选</kbd> :
   - 是否下载 document 的缩略图而不是完整的 document
@@ -1623,10 +1623,10 @@ $client->messages->sendMedia(peer : $peer,media : $inputMedia,message : $caption
 
 ##### <pre>参数</pre>
 - media(<small>object</small>) <kbd style="color : red">必填</kbd> :
-  - 媒体可以是 photo , document , geoPoint , webDocument 或 game
+  - 媒体可以是 photo、document、geoPoint、webDocument 或 game
 
 ##### <pre>返回值</pre>
-[InputPhoto](https://tl.liveproto.dev/type/InputPhoto), [InputDocument](https://tl.liveproto.dev/type/InputDocument), [InputGeoPoint](https://tl.liveproto.dev/type/InputGeoPoint), [InputWebDocument](https://tl.liveproto.dev/type/InputWebDocument) 或 [InputGame](https://tl.liveproto.dev/type/InputGame) 的实例
+[InputPhoto](https://tl.liveproto.dev/type/InputPhoto)、[InputDocument](https://tl.liveproto.dev/type/InputDocument)、[InputGeoPoint](https://tl.liveproto.dev/type/InputGeoPoint)、[InputWebDocument](https://tl.liveproto.dev/type/InputWebDocument) 或 [InputGame](https://tl.liveproto.dev/type/InputGame) 的实例
 
 ##### <pre>示例</pre>
 ```php
@@ -1650,7 +1650,7 @@ $inputPhoto = $client->inputify_media(media : $photo);
   - 必须是 [InputMedia](https://tl.liveproto.dev/type/InputMedia) 类型的对象
 
 - peer(<small>string</small>,<small>int</small>,<small>null</small>,<small>object</small>) <kbd onclick = "alert('默认值 : null')">可选</kbd> :
-  - 表示 peer 的用户名、用户 ID 或对象，为 null 时使用你自己的 peer（对机器人来说是空 peer）
+  - 表示 Peer 的用户名、用户 ID 或对象，为 null 时使用你自己的 Peer（对机器人来说是空 Peer）
 
 - ...args(<small>mixed</small>) <kbd onclick = "alert('默认值 : empty')">可选</kbd> :
   - 你传入的其他参数都会被传给 [uploadMedia](https://tl.liveproto.dev/method/messages.uploadMedia)
@@ -1688,7 +1688,7 @@ $messageMedia = $client->get_message_media(inputMedia : $inputMedia);
   - 指定如何处理该文件，`FileType::PHOTO` 会创建 uploaded photo，其他枚举值都会创建 uploaded document，使用 [`FileType`](zh/enums.md#FileType) 枚举
 
 - ...arguments(<small>mixed</small>) <kbd onclick = "alert('默认值 : empty')">可选</kbd> :
-  - 你传入的其他参数都会被传给 [inputMediaUploadedPhoto](https://tl.liveproto.dev/constructor/inputMediaUploadedPhoto) 或 [inputMediaUploadedDocument](https://tl.liveproto.dev/constructor/inputMediaUploadedDocument) ( e.g. , attributes , spoiler , ttl_seconds )
+  - 你传入的其他参数都会被传给 [inputMediaUploadedPhoto](https://tl.liveproto.dev/constructor/inputMediaUploadedPhoto) 或 [inputMediaUploadedDocument](https://tl.liveproto.dev/constructor/inputMediaUploadedDocument)（例如 attributes、spoiler、ttl_seconds）
 
 ##### <pre>返回值</pre>
 [InputMedia](https://tl.liveproto.dev/type/InputMedia) 的实例
@@ -1777,7 +1777,7 @@ foreach($message->media->photo->sizes as $size){
 
 ##### <pre>参数</pre>
 - file_id(<small>string</small>) <kbd style="color : red">必填</kbd> :
-  - 从 Bot API 收到的 file_id 字符串 (e.g., in a message)
+  - 从 Bot API 收到的 file_id 字符串（例如在消息中）
 
 ##### <pre>返回值</pre>
 表示解码后的内部文件引用的对象，带有属性 `file_type` , `dc_id` , `id` , `access_hash` , `file_reference` , `input_location` , `version` , `sub_version` 以及 `download` 闭包
@@ -1806,13 +1806,13 @@ echo 'File downloaded in : ' , $realpath;
 
 ##### <pre>参数</pre>
 - file_type(<small>FileType</small>) <kbd style="color : red">必填</kbd> :
-  - 枚举形式的 file ID 类型 ( e.g. Photo , Document )，类型为 [`FileType`](zh/enums.md#FileType)
+  - 枚举形式的 file ID 类型（例如 Photo、Document），类型为 [`FileType`](zh/enums.md#FileType)
 
 - dc_id(<small>int</small>) <kbd style="color : red">必填</kbd> :
   - 存储该文件的数据中心 ID
 
 - input_location(<small>object</small>) <kbd style="color : red">必填</kbd> :
-  - 内部的 location 对象 ( e.g. `InputDocumentFileLocation` , `inputWebDocument` , ... )，包含 `volume_id` , `local_id` , `secret` , `url` 等标识参数
+  - 内部的 location 对象（例如 `InputDocumentFileLocation`、`inputWebDocument`、...），包含 `volume_id`、`local_id`、`secret`、`url` 等标识参数
 
 - version(<small>int</small>) <kbd onclick = "alert('默认值 : 4')">可选</kbd> :
   - file_id 的版本，必须与 Bot API 期望的版本一致
@@ -1855,7 +1855,7 @@ var_dump($file_id === $generated);
   - 新的消息文本
 
 - parse_mode(<small>string</small>,<small>null</small>) <kbd onclick = "alert('默认值 : null')">可选</kbd> :
-  - 用于格式化的解析模式，支持的值：HTML, Markdown
+  - 用于格式化的解析模式，支持的值：HTML、Markdown
 
 - media(<small>string</small>,<small>object</small>,<small>null</small>) <kbd onclick = "alert('默认值 : null')">可选</kbd> :
   - 要附加的新媒体。可以是本地文件路径，也可以是 [MessageMedia](https://tl.liveproto.dev/type/MessageMedia) 类型的对象
@@ -1915,7 +1915,7 @@ function chosenInline(object $update) : void {
   - 分页结果的偏移
 
 - peer(<small>string</small>,<small>int</small>,<small>null</small>,<small>object</small>) <kbd onclick = "alert('默认值 : null')">可选</kbd> :
-  - 结果将被发送到的 peer（聊天）
+  - 结果将被发送到的 Peer（聊天）
 
 - geo_point(<small>object</small>,<small>null</small>) <kbd onclick = "alert('默认值 : null')">可选</kbd> :
   - 查询可选的地理位置
@@ -1987,7 +1987,7 @@ $result->click(peer : '@LiveProtoChat');
   - 要发送的结果的 ID
 
 - peer(<small>string</small>,<small>int</small>,<small>null</small>,<small>object</small>) <kbd onclick = "alert('默认值 : null')">可选</kbd> :
-  - 结果将被发送到的目标 peer（聊天）
+  - 结果将被发送到的目标 Peer（聊天）
 
 - ...args(<small>mixed</small>) <kbd onclick = "alert('默认值 : empty')">可选</kbd> :
   - 你传入的其他参数都会被传给 [sendInlineBotResult](https://tl.liveproto.dev/method/messages.sendInlineBotResult)
@@ -2006,7 +2006,7 @@ $result->click(text : '👍'); // Clicking on the buttons of the result that has
 
 ## get_input_peer()
 
-返回给定 peer 标识对应的 input peer 对象 ( InputPeerUser , InputPeerChat , etc. )
+返回给定 Peer 标识对应的 input peer 对象（InputPeerUser、InputPeerChat 等）
 
 可用于：
 - [x] 用户
@@ -2014,10 +2014,10 @@ $result->click(text : '👍'); // Clicking on the buttons of the result that has
 
 ##### <pre>参数</pre>
 - peer(<small>string</small>,<small>int</small>,<small>null</small>,<small>object</small>) <kbd style="color : red">必填</kbd> :
-  - 表示 peer 的用户名、用户 ID、手机号、私有邀请链接、`me` 或对象
+  - 表示 Peer 的用户名、用户 ID、手机号、私有邀请链接、`me` 或对象
 
 - hash(<small>int</small>) <kbd onclick = "alert('默认值 : 0')">可选</kbd> :
-  - 当 peer 没有保存在会话中时使用的 access hash（通常不需要）
+  - 当 Peer 没有保存在会话中时使用的 access hash（通常不需要）
 
 ##### <pre>返回值</pre>
 [InputPeer](https://tl.liveproto.dev/type/InputPeer) 的实例
@@ -2061,7 +2061,7 @@ $inputPeer = $client->get_input_peer_from_message(message : $message);
 
 ## get_peer()
 
-返回给定 peer 输入解析后的 peer 对象 (user, chat, or channel)
+返回给定 Peer 输入解析后的 Peer 对象（user、chat 或 channel）
 
 可用于：
 - [x] 用户
@@ -2069,10 +2069,10 @@ $inputPeer = $client->get_input_peer_from_message(message : $message);
 
 ##### <pre>参数</pre>
 - peer(<small>string</small>,<small>int</small>,<small>object</small>) <kbd style="color : red">必填</kbd> :
-  - 用户名、用户 ID 或 peer 对象
+  - 用户名、用户 ID 或 Peer 对象
 
 ##### <pre>返回值</pre>
-[User](https://tl.liveproto.dev/constructor/user), [Chat](https://tl.liveproto.dev/constructor/chat), 或 [Channel](https://tl.liveproto.dev/constructor/channel) 的实例
+[User](https://tl.liveproto.dev/constructor/user)、[Chat](https://tl.liveproto.dev/constructor/chat) 或 [Channel](https://tl.liveproto.dev/constructor/channel) 的实例
 
 ##### <pre>示例</pre>
 ```php
@@ -2083,7 +2083,7 @@ $peer = $client->get_peer('@example_user');
 
 ## get_full_peer()
 
-获取完整的 peer 信息，包括完整的资料详情和设置
+获取完整的 Peer 信息，包括完整的资料详情和设置
 
 可用于：
 - [x] 用户
@@ -2091,7 +2091,7 @@ $peer = $client->get_peer('@example_user');
 
 ##### <pre>参数</pre>
 - peer(<small>string</small>,<small>int</small>,<small>object</small>) <kbd style="color : red">必填</kbd> :
-  - 要获取完整信息的 peer（用户名、ID 或对象）
+  - 要获取完整信息的 Peer（用户名、ID 或对象）
 
 ##### <pre>返回值</pre>
 [UserFull](https://tl.liveproto.dev/constructor/userFull) 或 [ChatFull](https://tl.liveproto.dev/constructor/chatFull) 或 [ChannelFull](https://tl.liveproto.dev/constructor/channelFull) 的实例
@@ -2105,7 +2105,7 @@ var_dump($client->get_full_peer('@LiveProto'));
 
 ## get_peer_id()
 
-从 peer 输入中提取唯一标识（ID）
+从 Peer 输入中提取唯一标识（ID）
 
 可用于：
 - [x] 用户
@@ -2113,7 +2113,7 @@ var_dump($client->get_full_peer('@LiveProto'));
 
 ##### <pre>参数</pre>
 - peer(<small>string</small>,<small>int</small>,<small>object</small>) <kbd style="color : red">必填</kbd> :
-  - peer 输入（ID、用户名或对象）
+  - Peer 输入（ID、用户名或对象）
 
 ##### <pre>返回值</pre>
 表示 Telegram user/chat/channel ID 的整数
@@ -2127,7 +2127,7 @@ var_dump($client->get_peer_id('@LiveProto'));
 
 ## get_peer_type()
 
-根据输入返回 peer 的类型（user、chat 或 channel）
+根据输入返回 Peer 的类型（user、chat 或 channel）
 
 可用于：
 - [x] 用户
@@ -2135,7 +2135,7 @@ var_dump($client->get_peer_id('@LiveProto'));
 
 ##### <pre>参数</pre>
 - peer(<small>string</small>,<small>int</small>,<small>object</small>) <kbd style="color : red">必填</kbd> :
-  - 要分析的目标 peer
+  - 要分析的目标 Peer
 
 ##### <pre>返回值</pre>
 枚举 [`PeerType`](zh/enums.md#PeerType) 的实例
@@ -2297,7 +2297,7 @@ $client->start_secret_chat(peer : $peer);
 
 ##### <pre>参数</pre>
 - peer(<small>string</small>,<small>int</small>,<small>object</small>) <kbd style="color : red">必填</kbd> :
-  - 要关闭其私密聊天的 peer
+  - 要关闭其私密聊天的 Peer
 
 - ...arguments(<small>mixed</small>) <kbd onclick = "alert('默认值 : empty')">可选</kbd> :
   - 你传入的其他参数都会被传给 [discardEncryption](https://tl.liveproto.dev/method/messages.discardEncryption)
@@ -2324,7 +2324,7 @@ $client->close_secret_chat(peer : $peer);
 
 ##### <pre>参数</pre>
 - peer(<small>string</small>,<small>int</small>,<small>object</small>) <kbd style="color : red">必填</kbd> :
-  - 要获取其 TTL 的 peer
+  - 要获取其 TTL 的 Peer
 
 ##### <pre>返回值</pre>
 整数 TTL 值（秒）
@@ -2348,7 +2348,7 @@ $ttl = $client->getTTL(peer : $peer);
 
 ##### <pre>参数</pre>
 - peer(<small>string</small>,<small>int</small>,<small>object</small>) <kbd style="color : red">必填</kbd> :
-  - 私密聊天的 peer（用户 ID、用户名或 user 对象）
+  - 私密聊天的 Peer（用户 ID、用户名或 user 对象）
 
 - action(<small>object</small>) <kbd style="color : red">必填</kbd> :
   - 必须是 [DecryptedMessageAction](https://tl.liveproto.dev/type/secret.DecryptedMessageAction) 类型的对象
@@ -2369,7 +2369,7 @@ $client->send_action(peer : $peer,action : $action);
 
 ## get_secret_chat()
 
-获取给定 peer 的私密聊天已保存的状态
+获取给定 Peer 的私密聊天已保存的状态
 
 可用于：
 - [x] 用户
@@ -2377,7 +2377,7 @@ $client->send_action(peer : $peer,action : $action);
 
 ##### <pre>参数</pre>
 - peer(<small>string</small>,<small>int</small>,<small>object</small>) <kbd style="color : red">必填</kbd> :
-  - 要获取其私密聊天的 peer
+  - 要获取其私密聊天的 Peer
 
 ##### <pre>返回值</pre>
 表示私密聊天状态的数组，与 [get_secret](zh/methods.md#get_secret) 相同
@@ -2420,7 +2420,7 @@ var_dump($client->get_secret(3416815559)['rekey']);
 
 ## remove_secret_chat()
 
-删除某个特定 peer 的私密聊天数据
+删除某个特定 Peer 的私密聊天数据
 
 可用于：
 - [x] 用户
@@ -2428,7 +2428,7 @@ var_dump($client->get_secret(3416815559)['rekey']);
 
 ##### <pre>参数</pre>
 - peer(<small>string</small>,<small>int</small>,<small>object</small>) <kbd style="color : red">必填</kbd> :
-  - 要删除其 secret 数据的 peer
+  - 要删除其 secret 数据的 Peer
 
 ##### <pre>返回值</pre>
 Void
@@ -2539,7 +2539,7 @@ var_dump($result);
 
 ## upload_callback()
 
-便捷封装，把用户提供的 callable 产生的数据喂给 upload_chunks。该 callable 接收 ( offset , limit )，必须返回下一个要上传的分块字节
+便捷封装，把用户提供的 callable 产生的数据喂给 upload_chunks。该 callable 接收 (offset, limit)，必须返回下一个要上传的分块字节
 
 可用于：
 - [x] 用户
@@ -2547,7 +2547,7 @@ var_dump($result);
 
 ##### <pre>参数</pre>
 - lambda(<small>callable</small>) <kbd style="color : red">必填</kbd> :
-  - 用于提供每个分块的 callable。签名：function(offset,limit) : string | null - 返回 null 表示结束
+  - 用于提供每个分块的 callable。签名：function(offset,limit) : string | null，返回 null 表示结束
 
 - size(<small>int</small>) <kbd onclick = "alert('默认值 : -1')">可选</kbd> :
   - 总大小，单位为字节（流式时为 -1）
@@ -2565,7 +2565,7 @@ var_dump($result);
   - 可选的加密 IV
 
 ##### <pre>返回值</pre>
-返回底层 `upload_chunks` 生成器返回的内容 - 通常是 [inputFile](https://tl.liveproto.dev/type/InputFile) 或 [InputEncryptedFile](https://tl.liveproto.dev/type/InputEncryptedFile) 的实例
+返回底层 `upload_chunks` 生成器返回的内容，通常是 [inputFile](https://tl.liveproto.dev/type/InputFile) 或 [InputEncryptedFile](https://tl.liveproto.dev/type/InputEncryptedFile) 的实例
 
 ##### <pre>示例</pre>
 ```php
@@ -2662,7 +2662,7 @@ $client->send_secret_file(peer : $peer,file : $file,message : 'The caption',ttl 
 
 ## send_content()
 
-向 peer 发送文本或媒体，长文本会被拆分并作为多条消息发送。支持解析模式（HTML / Markdown）、上传的媒体或已有的媒体对象，返回单个 Updates，或在发送了多条消息时返回 Updates 数组
+向 Peer 发送文本或媒体，长文本会被拆分并作为多条消息发送。支持解析模式（HTML / Markdown）、上传的媒体或已有的媒体对象，返回单个 Updates，或在发送了多条消息时返回 Updates 数组
 
 可用于：
 - [x] 用户
@@ -2673,31 +2673,31 @@ $client->send_secret_file(peer : $peer,file : $file,message : 'The caption',ttl 
 
 ##### <pre>参数</pre>
 - peer(<small>string</small>,<small>int</small>,<small>object</small>) <kbd style="color : red">必填</kbd> :
-  - 目标 peer（用户名、ID 或 peer 对象）
+  - 目标 Peer（用户名、ID 或 Peer 对象）
 
 - message(<small>string</small>,<small>null</small>) <kbd onclick = "alert('默认值 : null')">可选</kbd> :
   - 可以是消息的文本，也可以是媒体的说明文字
 
 - parse_mode(<small>string</small>,<small>null</small>) <kbd onclick = "alert('默认值 : null')">可选</kbd> :
-  - 可选的格式化解析模式 ( e.g. , "HTML" , "Markdown" , "MarkdownV2" )，在支持的情况下方法会把它转换为 entities
+  - 可选的格式化解析模式（例如 "HTML"、"Markdown"、"MarkdownV2"），在支持的情况下方法会把它转换为 entities
 
 - media(<small>string</small>,<small>object</small>,<small>null</small>) <kbd onclick = "alert('默认值 : null')">可选</kbd> :
   - 要上传的本地文件路径、已有的 [MessageMedia](https://tl.liveproto.dev/type/MessageMedia) 类型对象，或者 null 表示没有媒体
 
 - send_as(<small>string</small>,<small>int</small>,<small>null</small>,<small>object</small>) <kbd onclick = "alert('默认值 : null')">可选</kbd> :
-  - 以指定的 peer 身份发送这条消息
+  - 以指定的 Peer 身份发送这条消息
 
 - reply_markup(<small>array</small>,<small>object</small>,<small>null</small>) <kbd onclick = "alert('默认值 : null')">可选</kbd> :
   - 一个 [ReplyMarkup](https://tl.liveproto.dev/type/ReplyMarkup) 对象，或者一个以 [create_reply_markup](zh/methods.md#create_reply_markup) 的参数为键的数组，例如 `['inline_keyboard'=>$rows]` 或 `['keyboard'=>$rows,'resize'=>true]`
 
 - file_type(<small>FileType</small>) <kbd onclick = "alert('默认值 : FileType::DOCUMENT')">可选</kbd> :
-  - 指定如何处理字符串形式的媒体 ( document , photo , etc.)，使用 [`FileType`](zh/enums.md#FileType) 枚举
+  - 指定如何处理字符串形式的媒体（document、photo 等），使用 [`FileType`](zh/enums.md#FileType) 枚举
 
 - uploaded(<small>array</small>) <kbd onclick = "alert('默认值 : array()')">可选</kbd> :
-  - 可选的上传相关 metadata / 选项数组，会被传给 [get_input_media_uploaded](zh/methods.md#get_input_media_uploaded) ( e.g. , attributes )
+  - 可选的上传相关 metadata / 选项数组，会被传给 [get_input_media_uploaded](zh/methods.md#get_input_media_uploaded)（例如 attributes）
 
 - ...args(<small>mixed</small>) <kbd onclick = "alert('默认值 : empty')">可选</kbd> :
-  - 转发给底层 [`sendMessage`](https://tl.liveproto.dev/method/messages.sendMessage) / [`sendMedia`](https://tl.liveproto.dev/method/messages.sendMedia) 调用的其他可变参数 ( e.g. , schedule_date )
+  - 转发给底层 [`sendMessage`](https://tl.liveproto.dev/method/messages.sendMessage) / [`sendMedia`](https://tl.liveproto.dev/method/messages.sendMedia) 调用的其他可变参数（例如 schedule_date）
 
 ##### <pre>返回值</pre>
 [Updates](https://tl.liveproto.dev/type/Updates) 的实例，发送了多条消息时为 [Updates](https://tl.liveproto.dev/type/Updates) 实例的数组
@@ -2737,7 +2737,7 @@ $client->send_content(peer : '@LiveProtoChat',message : 'This is the media capti
   - 新的消息文本
 
 - parse_mode(<small>string</small>,<small>null</small>) <kbd onclick = "alert('默认值 : null')">可选</kbd> :
-  - 用于格式化的解析模式，支持的值: HTML, Markdown
+  - 用于格式化的解析模式，支持的值：HTML、Markdown
 
 - media(<small>string</small>,<small>object</small>,<small>null</small>) <kbd onclick = "alert('默认值 : null')">可选</kbd> :
   - 要附加的新媒体。可以是本地文件路径，也可以是 [MessageMedia](https://tl.liveproto.dev/type/MessageMedia) 类型的对象
@@ -2791,7 +2791,7 @@ $client->edit_content(
   - 要显示的草稿文本
 
 - parse_mode(<small>string</small>,<small>null</small>) <kbd onclick = "alert('默认值 : null')">可选</kbd> :
-  - 用于格式化的解析模式，支持的值：HTML, Markdown
+  - 用于格式化的解析模式，支持的值：HTML、Markdown
 
 - ...args(<small>mixed</small>) <kbd onclick = "alert('默认值 : empty')">可选</kbd> :
   - 转发给底层 [`setTyping`](https://tl.liveproto.dev/method/messages.setTyping) 的其他可变参数
@@ -2821,10 +2821,10 @@ $client->send_message_draft(
 
 ##### <pre>参数</pre>
 - peer(<small>string</small>,<small>int</small>,<small>null</small>,<small>object</small>) <kbd onclick = "alert('默认值 : null')">可选</kbd> :
-  - 目标 peer（用户名、ID 或 peer 对象），如果省略，请求不会限定在某一个聊天内（全局搜索、按 ID 获取消息、已发送的媒体）
+  - 目标 Peer（用户名、ID 或 Peer 对象），如果省略，请求不会限定在某一个聊天内（全局搜索、按 ID 获取消息、已发送的媒体）
 
 - offset_peer(<small>string</small>,<small>int</small>,<small>null</small>,<small>object</small>) <kbd onclick = "alert('默认值 : null')">可选</kbd> :
-  - 用作分页偏移的 peer
+  - 用作分页偏移的 Peer
 
 - offset(<small>int</small>) <kbd onclick = "alert('默认值 : 0')">可选</kbd> :
   - 要跳过的消息数量，用于分页

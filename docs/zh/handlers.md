@@ -90,7 +90,7 @@ $client->start();
 
 ### NewStory
 
-表示来自 peer 的一条新动态
+表示来自 Peer 的一条新动态
 
 当有人在其频道 / 账号 / 群组的资料页发布动态时，你会收到这个事件
 
@@ -413,10 +413,10 @@ function onPrivateInlineKeyboard(Incoming & IsPrivate & HasReplyMarkup $update) 
 
 | **过滤器类** | **用途** | **构造函数参数** | **行为 / 返回值** |
 | :---: | :---: | :---: | :---: |
-| **Update** | 按传入更新的具体 TL 类型进行匹配。当你只想处理例如 `UpdateNewMessage`, `UpdateBotCallbackQuery` 等更新时使用 | `string ...$updates` 一个或多个类的短名称 (e.g. `"UpdateNewMessage"`, `"UpdateBotCallbackQuery"`) | 如果更新的类名（不区分大小写）是所给名称之一，返回 `$update` 对象，否则返回 `false` |
-| **Command** | 过滤出机器人命令消息 (e.g. `/start`, `/help`) 并捕获它们的参数 | `object \| array \| string ...$commands` 只写命令名（不带斜杠）时使用 `/` 前缀，或者以命令名为键、以其前缀为值（可以是数组，也可以是单个值，可以是字符串或 [`CommandType`](zh/enums.md#CommandType) 枚举） | 内部会构建类似 `^(?<prefix>\/)(?<command>NAME)(?<space>\s*)(?<parameter>.*)` 的正则，然后交给 **Regex** 处理。成功时返回捕获到的匹配数组，没有命令匹配时返回 `false` |
-| **Chats** | 把处理范围限制在特定聊天或用户 ID 的更新上。适合对聊天做白名单 / 黑名单。 | `int ...$ids` 一个或多个 Telegram peer ID（纯粹的用户 / 聊天 / 频道 ID，不带 `-` 或 `-100`） | 用列表检查更新的聊天**和**发送者（`$update->message->peer_id` 和 `$update->message->from_id`，或 callback 的发送者等），有匹配时返回 `true`，否则返回 `false` |
-| **Regex** | 把任意 PHP 正则表达式应用到各种更新类型的文本内容上（消息文本、inline query、callback 数据、草稿、动态说明） | `string ...$patterns` 一个或多个 PCRE 表达式 (e.g. `'/foo/i'`) | 把所有表达式保存在 `$update->regex->patterns` 中，对相应的属性执行匹配，只要有一个匹配就返回合并后的捕获数组，否则返回 `false` |
+| **Update** | 按传入更新的具体 TL 类型进行匹配。当你只想处理例如 `UpdateNewMessage`, `UpdateBotCallbackQuery` 等更新时使用 | `string ...$updates` 一个或多个类的短名称（例如 `"UpdateNewMessage"`、`"UpdateBotCallbackQuery"`） | 如果更新的类名（不区分大小写）是所给名称之一，返回 `$update` 对象，否则返回 `false` |
+| **Command** | 过滤出机器人命令消息（例如 `/start`、`/help`）并捕获它们的参数 | `object \| array \| string ...$commands` 只写命令名（不带斜杠）时使用 `/` 前缀，或者以命令名为键、以其前缀为值（可以是数组，也可以是单个值，可以是字符串或 [`CommandType`](zh/enums.md#CommandType) 枚举） | 内部会构建类似 `^(?<prefix>\/)(?<command>NAME)(?<space>\s*)(?<parameter>.*)` 的正则，然后交给 **Regex** 处理。成功时返回捕获到的匹配数组，没有命令匹配时返回 `false` |
+| **Chats** | 把处理范围限制在特定聊天或用户 ID 的更新上。适合对聊天做白名单 / 黑名单。 | `int ...$ids` 一个或多个 Telegram Peer ID（纯粹的用户 / 聊天 / 频道 ID，不带 `-` 或 `-100`） | 用列表检查更新的聊天**和**发送者（`$update->message->peer_id` 和 `$update->message->from_id`，或 callback 的发送者等），有匹配时返回 `true`，否则返回 `false` |
+| **Regex** | 把任意 PHP 正则表达式应用到各种更新类型的文本内容上（消息文本、inline query、callback 数据、草稿、动态说明） | `string ...$patterns` 一个或多个 PCRE 表达式（例如 `'/foo/i'`） | 把所有表达式保存在 `$update->regex->patterns` 中，对相应的属性执行匹配，只要有一个匹配就返回合并后的捕获数组，否则返回 `false` |
 
 > `Command` 和 `Regex` 过滤器的结果会保存在更新对象中
 
@@ -571,7 +571,7 @@ function deleteMessages(object $update) : void {
 
 - 中间件接收的参数与处理器将要接收的参数相同
 - 它必须把这些参数以 `array` 的形式返回，无论是否修改过，它们会被传给下一个中间件，最后传给处理器
-- 如果它返回其他任何内容或抛出异常，处理器就不会为该更新被调用
+- 如果它返回其他任何内容或抛出异常，处理器就不会因该更新而被调用
 
 ---
 

@@ -21,13 +21,13 @@ $client = new Client('session','sqlite',$settings);
 - `__construct` => <kbd>void</kbd> : 初始化 Telegram 客户端
 
   - <kbd>string | null $resourceName</kbd> , 已保存会话的标识（传 `null` 表示不会被保存的新会话）
-  - <kbd>string | null $storageDriver</kbd> , 存储方式 (e.g. `"mysql"`, `"postgresql"`, `"mongodb"`, `"redis"`, `"sqlite"`, `"string"`, `"text"`) 或 `null`
+  - <kbd>string | null $storageDriver</kbd> , 工作模式（例如 `"mysql"`、`"postgresql"`、`"mongodb"`、`"redis"`、`"sqlite"`、`"string"`、`"text"`） 或 `null`
   - <kbd>Settings $settings</kbd> , 配置设置的实例
 
-- `connect` => <kbd>void</kbd> : 与当前数据中心建立 TCP 连接，如果会话还没有 auth key 就创建它，并初始化连接
+- `connect` => <kbd>void</kbd> : 与当前数据中心建立 TCP 连接，如果会话还没有授权密钥就创建它，并初始化连接
 
   - <kbd>bool $reconnect = false</kbd> , 已连接时是否强制重连
-  - <kbd>bool $reset = false</kbd> , 重连时是否创建新的 auth key
+  - <kbd>bool $reset = false</kbd> , 重连时是否创建新的授权密钥
   - <kbd>bool $origin = true</kbd> , 是否为主连接，主连接会被初始化并通过 ping 保持存活
 
 - `init` => <kbd>void</kbd> : 使用你的设置发送 `initConnection`，并把 Telegram 的配置保存在 `$client->config` 中，`connect` 会自动调用它
@@ -52,7 +52,7 @@ $client = new Client('session','sqlite',$settings);
   - <kbd>bool $renew = false</kbd> , 是否创建新的 socket 连接
   - <kbd>int $expires_in = 0</kbd> , 临时授权的有效时间（秒）
 
-- `getTemp` => <kbd>self</kbd> : 获取一个使用临时 auth key 的客户端，该密钥已绑定到永久密钥
+- `getTemp` => <kbd>self</kbd> : 获取一个使用临时授权密钥的客户端，该密钥已绑定到永久密钥
 
   - <kbd>int $dc_id</kbd> , 目标数据中心 ID
   - <kbd>int $expires_in</kbd> , 临时授权设置的 TTL（秒）

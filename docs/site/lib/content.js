@@ -26,7 +26,7 @@ export function walk(root,directory = ''){
 function document(root,source,lang,slug){
 	const raw = fs.readFileSync(path.join(root,source),'utf8').replace(/\r\n/g,'\n');
 	const { data,body } = frontmatter(raw);
-	const written = detect(body) ? (rightToLeft || fallbackLanguage) : (lang !== null && config.languages[lang].dir === 'ltr' ? lang : fallbackLanguage);
+	const written = detect(body,lang === rightToLeft ? 0.25 : 0.5) ? (rightToLeft || fallbackLanguage) : (lang !== null && config.languages[lang].dir === 'ltr' ? lang : fallbackLanguage);
 	const language = languages.includes(data.lang) ? data.lang : written;
 	const dir = data.dir === 'rtl' || data.dir === 'ltr' ? data.dir : config.languages[language].dir;
 	return { source,lang,slug,data,body,language,dir };

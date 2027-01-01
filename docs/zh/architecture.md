@@ -17,4 +17,4 @@
 
 - Bootstrapper 使用同一个 `Tak\Liveproto\` 命名空间，所以 `Tak\Liveproto\Tl\Schema` 这样的类并不在本仓库的 `src` 目录中
 - schema 和 [Layer](zh/objects.md#layer) 在 Bootstrapper 中修改，而不是在这里
-- [phpseclib](https://github.com/phpseclib/phpseclib) 是另外唯一的 Composer 依赖，由 `composer.json` 要求
+- [phpseclib](https://github.com/phpseclib/phpseclib) 是除此之外唯一的 Composer 依赖，在 `composer.json` 中声明

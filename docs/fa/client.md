@@ -21,13 +21,13 @@ $client = new Client('session','sqlite',$settings);
 - `__construct` => <kbd>void</kbd> : کلاینت تلگرام را مقداردهی اولیه می‌کند
 
   - <kbd>string | null $resourceName</kbd> , شناسه‌ی نشست ذخیره‌شده (یا `null` برای نشست جدیدی که قرار نیست ذخیره شود)
-  - <kbd>string | null $storageDriver</kbd> , حالت کار (e.g. `"mysql"`, `"postgresql"`, `"mongodb"`, `"redis"`, `"sqlite"`, `"string"`, `"text"`) یا `null`
+  - <kbd>string | null $storageDriver</kbd> , حالت کار (مثلا `"mysql"`, `"postgresql"`, `"mongodb"`, `"redis"`, `"sqlite"`, `"string"`, `"text"`) یا `null`
   - <kbd>Settings $settings</kbd> , یک نمونه از تنظیمات پیکربندی
 
-- `connect` => <kbd>void</kbd> : یک اتصال TCP به دیتاسنتر فعلی برقرار می‌کند، اگر نشست auth key نداشته باشد آن را می‌سازد و اتصال را مقداردهی اولیه می‌کند
+- `connect` => <kbd>void</kbd> : یک اتصال TCP به دیتاسنتر فعلی برقرار می‌کند، اگر نشست کلید احراز نداشته باشد آن را می‌سازد و اتصال را مقداردهی اولیه می‌کند
 
   - <kbd>bool $reconnect = false</kbd> , اینکه در صورت متصل بودن، اتصال دوباره اجباری شود یا نه
-  - <kbd>bool $reset = false</kbd> , اینکه هنگام اتصال دوباره یک auth key جدید ساخته شود یا نه
+  - <kbd>bool $reset = false</kbd> , اینکه هنگام اتصال دوباره یک کلید احراز جدید ساخته شود یا نه
   - <kbd>bool $origin = true</kbd> , اینکه اتصال اصلی است یا نه، اتصال اصلی مقداردهی اولیه می‌شود و با ping زنده نگه داشته می‌شود
 
 - `init` => <kbd>void</kbd> : `initConnection` را با تنظیمات شما ارسال می‌کند و پیکربندی تلگرام را در `$client->config` نگه می‌دارد، `connect` خودش آن را فراخوانی می‌کند
@@ -52,7 +52,7 @@ $client = new Client('session','sqlite',$settings);
   - <kbd>bool $renew = false</kbd> , اینکه یک اتصال سوکت جدید ساخته شود یا نه
   - <kbd>int $expires_in = 0</kbd> , زمان (به ثانیه) برای احراز موقت
 
-- `getTemp` => <kbd>self</kbd> : کلاینتی با یک auth key موقت که به کلید دائمی bind شده است برمی‌گرداند
+- `getTemp` => <kbd>self</kbd> : کلاینتی با یک کلید احراز موقت که به کلید دائمی bind شده است برمی‌گرداند
 
   - <kbd>int $dc_id</kbd> , شناسه‌ی دیتاسنتر مقصد
   - <kbd>int $expires_in</kbd> , مدت اعتبار (TTL به ثانیه) تنظیمات احراز موقت
@@ -90,7 +90,7 @@ $client = new Client('session','sqlite',$settings);
 
   - <kbd>array $updates</kbd> , نام آپدیت‌هایی که منتظر آن‌ها هستید، مثل `['updateNewMessage','updateNewChannelMessage']`
   - <kbd>? callable $callback = null</kbd> , یک callback برای پذیرفتن یا رد کردن آپدیت‌ها، وقتی `true` برگرداند آپدیت پذیرفته می‌شود
-  - <kbd>float $timeout = 0</kbd> , تعداد ثانیه‌هایی که منتظر آپدیت می‌ماند (0 = تا رسیدن آپدیت منتظر می‌مانیم)، با تمام شدن زمان `await()` خطا پرتاب می‌کند
+  - <kbd>float $timeout = 0</kbd> , تعداد ثانیه‌هایی که منتظر آپدیت می‌ماند (0 = تا رسیدن آپدیت منتظر می‌مانیم)، با تمام شدن زمان `await()` خطا می‌دهد
 
 - `start` => <kbd>void</kbd> : متصل می‌شود، در صورت نیاز [احراز هویت](fa/authorization.md) را انجام می‌دهد، هندلرها را ثبت می‌کند و دریافت آپدیت‌ها را شروع می‌کند
 
@@ -98,7 +98,7 @@ $client = new Client('session','sqlite',$settings);
 
 - `stop` => <kbd>void</kbd> : اگر نشست takeout وجود داشته باشد آن را تمام می‌کند، اتصال را قطع می‌کند و قفل نشست را آزاد می‌کند
 
-- `disconnect` => <kbd>void</kbd> : اتصال TCP را به شکل درست می‌بندد و نشست را ذخیره می‌کند
+- `disconnect` => <kbd>void</kbd> : اتصال TCP را به‌درستی می‌بندد و نشست را ذخیره می‌کند
 
 ---
 

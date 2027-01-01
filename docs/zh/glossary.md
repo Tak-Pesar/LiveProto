@@ -11,7 +11,7 @@
 | MTProto | Telegram 各客户端使用的协议，本库直接使用它，而不使用 HTTP Bot API |
 | Data center（DC） | Telegram 的服务器组之一，一个账号位于其中一个数据中心 |
 | Auth key | 会话第一次连接时与 Telegram 协商生成的密钥，每条消息都用它加密 |
-| Handshake | 生成 auth key 的交换过程 |
+| Handshake | 生成授权密钥的交换过程 |
 | TL | 描述 Telegram 对象和方法的语言 |
 | Schema | 用 TL 编写的全部对象和方法的列表 |
 | Layer | schema 的版本号 |
@@ -37,7 +37,7 @@
 | 术语 | 含义 |
 |------------|------------|
 | Client | `Tak\Liveproto\Network\Client` 的对象，你用它完成所有操作 |
-| Session | 一次登录所保存的数据：auth key、数据中心、更新的状态和缓存的 Peer |
+| Session | 一次登录所保存的数据：授权密钥、数据中心、更新的状态和缓存的 Peer |
 | Text session | 以一个文本字符串表示的整个会话，即 `text` 模式，由你自己保存，其中不会保存任何新内容 |
 | Driver | 保存会话的部分，也指运行事件循环的部分 |
 | Settings | 你传给客户端的 `Tak\Liveproto\Utils\Settings` 对象 |

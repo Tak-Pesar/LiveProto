@@ -128,7 +128,7 @@ $client->send_code(phone_number : '+8884567890', unknown_number : true);
   - Код, который отправил Telegram. Если вы перешлёте его через приложение, он сразу перестанет действовать
 
 - password(<small>string</small>,<small>null</small>) <kbd onclick = "alert('по умолчанию : null')">необязательный</kbd> :
-  - Пароль 2FA, требуется, если выброшено исключение `SESSION_PASSWORD_NEEDED`
+  - Пароль 2FA, обязателен, если возникает исключение `SESSION_PASSWORD_NEEDED`
 
 - bot_token(<small>string</small>,<small>null</small>) <kbd onclick = "alert('по умолчанию : null')">необязательный</kbd> :
   - Используется для входа в качестве бота
@@ -137,7 +137,7 @@ $client->send_code(phone_number : '+8884567890', unknown_number : true);
   - Используется для входа через веб-версию Telegram
 
 - email(<small>string</small>,<small>null</small>) <kbd onclick = "alert('по умолчанию : null')">необязательный</kbd> :
-  - Код, который Telegram отправил на login email аккаунта, используется, когда код доставляется по email
+  - Код, который Telegram отправил на email для входа в аккаунт, используется, когда код доставляется по email
 
 ##### <pre>Возвращает</pre>
 Экземпляр [auth.Authorization](https://tl.liveproto.dev/type/auth.Authorization)
@@ -218,7 +218,7 @@ $client->cancel_code();
 
 ## reset_login_email()
 
-Сбрасывает login email
+Сбрасывает email для входа
 
 Доступно для:
 - [x] Пользователи
@@ -363,10 +363,10 @@ $client->wait_token(timeout : 60);
 
 ##### <pre>Аргументы</pre>
 - keyboard(<small>array</small>,<small>null</small>) <kbd onclick = "alert('по умолчанию : null')">необязательный</kbd> :
-  - Двумерный массив с кнопками обычной клавиатуры. Каждый вложенный массив это один ряд кнопок
+  - Двумерный массив с кнопками обычной клавиатуры. Каждый вложенный массив — это один ряд кнопок
 
 - inline_keyboard(<small>array</small>,<small>null</small>) <kbd onclick = "alert('по умолчанию : null')">необязательный</kbd> :
-  - Двумерный массив с кнопками inline-клавиатуры. Каждый вложенный массив это один ряд inline-кнопок
+  - Двумерный массив с кнопками inline-клавиатуры. Каждый вложенный массив — это один ряд inline-кнопок
 
 - remove_keyboard(<small>bool</small>) <kbd onclick = "alert('по умолчанию : false')">необязательный</kbd> :
   - Если true, создаёт markup удаления клавиатуры, который указывает клиентам Telegram убрать отображаемую пользовательскую клавиатуру
@@ -375,7 +375,7 @@ $client->wait_token(timeout : 60);
   - Если true, создаёт markup force-reply, который просит клиент Telegram показать пользователю интерфейс ответа
 
 - ...args(<small>mixed</small>) <kbd onclick = "alert('по умолчанию : empty')">необязательный</kbd> :
-  - Дополнительные параметры, которые передаются напрямую в создаваемый конструктор reply markup Telegram (e.g. `resize`, `single_use`, `placeholder`)
+  - Дополнительные параметры, которые передаются напрямую в создаваемый конструктор reply markup Telegram (например, `resize`, `single_use`, `placeholder`)
 
 ##### <pre>Возвращает</pre>
 Экземпляр [ReplyMarkup](https://tl.liveproto.dev/type/ReplyMarkup)
@@ -600,7 +600,7 @@ echo 'Button type : ' , $button->type->getClass() , PHP_EOL;
 
 ## get_dialogs()
 
-Получает список диалогов (чаты, группы, каналы и т. д....)
+Получает список диалогов (чаты, группы, каналы и т. д.)
 
 Доступно для:
 - [x] Пользователи
@@ -632,7 +632,7 @@ echo 'Button type : ' , $button->type->getClass() , PHP_EOL;
   - Необязательный генератор hash (Closure или массив индексов), используемый для кеширования / проверки наборов сообщений
 
 - ...args(<small>mixed</small>) <kbd onclick = "alert('по умолчанию : empty')">необязательный</kbd> :
-  - Любые дополнительные variadic-параметры, которые передаются в низкоуровневые вызовы (e.g., folder_id)
+  - Любые дополнительные variadic-параметры, которые передаются в низкоуровневые вызовы (например, folder_id)
 
 ##### <pre>Возвращает</pre>
 Итератор, возвращающий объекты со свойствами `dialog` ([Dialog](https://tl.liveproto.dev/type/Dialog) или [SavedDialog](https://tl.liveproto.dev/type/SavedDialog)), `message` ([Message](https://tl.liveproto.dev/type/Message)) и `peer` ([User](https://tl.liveproto.dev/type/User) или [Chat](https://tl.liveproto.dev/type/Chat))
@@ -694,7 +694,7 @@ foreach($client->parse_dialogs($results) as $item){
 
 ## get_difference()
 
-Получает разницу обновлений (сообщения, правки и т. д....)
+Получает разницу обновлений (сообщения, правки и т. д.)
 
 Доступно для:
 - [x] Пользователи
@@ -726,7 +726,7 @@ foreach($client->parse_dialogs($results) as $item){
   - Искать ли самый старый pts, который ещё доступен, когда разница слишком длинная, вместо перехода к самому новому состоянию
 
 ##### <pre>Возвращает</pre>
-[Generator](https://www.php.net/manual/en/class.generator), возвращающий экземпляры [updates.Difference](https://tl.liveproto.dev/type/updates.Difference), пока не закончится новая разница
+[Generator](https://www.php.net/manual/en/class.generator), возвращающий экземпляры [updates.Difference](https://tl.liveproto.dev/type/updates.Difference), пока доступна новая разница
 
 ##### <pre>Пример</pre>
 ```php
@@ -750,7 +750,7 @@ foreach($client->get_difference() as $difference){
 
 ##### <pre>Аргументы</pre>
 - channel(<small>mixed</small>) <kbd style="color : red">обязательный</kbd> :
-  - Идентификатором канала может быть ID канала, строка username или объект Channel, он передаётся в [get_input_channel](ru/methods.md#get_input_channel)
+  - Идентификатором канала может быть ID канала, строка с именем пользователя или объект Channel, он передаётся в [get_input_channel](ru/methods.md#get_input_channel)
 
 - filter(<small>object</small>,<small>null</small>) <kbd onclick = "alert('по умолчанию : null')">необязательный</kbd> :
   - Фильтр должен иметь тип [ChannelMessagesFilter](https://tl.liveproto.dev/type/ChannelMessagesFilter)
@@ -839,7 +839,7 @@ $inputFileLocation = $client->inputify_file_location(media : $document);
   - Необязательный MIME-тип, используется для задания/определения расширения файла или для Content-Type при скачивании через браузер
 
 ##### <pre>Возвращает</pre>
-Возвращает локальный путь (string) для TransferKind::FILE, [Generator](https://www.php.net/manual/en/class.generator) при TransferKind::STREAM или целочисленный HTTP-статус (e.g. 200/206) для TransferKind::BROWSER
+Возвращает локальный путь (string) для TransferKind::FILE, [Generator](https://www.php.net/manual/en/class.generator) при TransferKind::STREAM или целочисленный HTTP-статус (например, 200/206) для TransferKind::BROWSER
 
 ##### <pre>Пример</pre>
 ```php
@@ -852,7 +852,7 @@ $client->perform_download(destination : '/tmp/out.bin',size : 0x100000000,dc_id 
 
 ## apply_raw_buffer()
 
-Применяет raw-буфер байтов к запрошенному виду передачи: записывает байты в файл, отдаёт байты для stream или отправляет HTTP-ответ скачивания для передач browser
+Применяет буфер сырых байтов к запрошенному виду передачи: записывает байты в файл, отдаёт байты для stream или отправляет HTTP-ответ скачивания для передач browser
 
 Доступно для:
 - [x] Пользователи
@@ -863,7 +863,7 @@ $client->perform_download(destination : '/tmp/out.bin',size : 0x100000000,dc_id 
   - Путь назначения (string) или другой получатель в зависимости от вида передачи. Если указана директория, имя файла будет сгенерировано
 
 - bytes(<small>string</small>) <kbd style="color : red">обязательный</kbd> :
-  - Raw-байты, которые будут записаны, отданы через yield или отправлены клиенту
+  - Сырые байты, которые будут записаны, отданы через yield или отправлены клиенту
 
 - progresscallback(<small>callable</small>,<small>null</small>) <kbd onclick = "alert('по умолчанию : null')">необязательный</kbd> :
   - Необязательный колбэк, который вызывается со значением 100. Если колбэк возвращает / через await даёт false, операция считается отменённой
@@ -894,7 +894,7 @@ $client->apply_raw_buffer(destination : './save.bin',bytes : $bytes);
 
 ## download_chunks()
 
-Скачивает файл из Telegram по чанкам (поддерживает CDN и параллельные запросы). Отдаёт чанки байтов с ключом-смещением. Рассчитан на высокопроизводительное скачивание с несколькими соединениями и обработкой CDN
+Скачивает файл из Telegram по чанкам (поддерживает CDN и параллельные запросы). Отдаёт чанки байтов, ключом служит их смещение. Рассчитан на высокопроизводительное скачивание с несколькими соединениями и обработкой CDN
 
 Доступно для:
 - [x] Пользователи
@@ -926,7 +926,7 @@ $client->apply_raw_buffer(destination : './save.bin',bytes : $bytes);
   - Максимальный размер чанка (в KB), запрашиваемый за один вызов до выравнивания, используется только при неизвестном размере
 
 ##### <pre>Возвращает</pre>
-Экземпляр [Generator](https://www.php.net/manual/en/class.generator), отдающий байтовые строки с ключом-смещением (int => string)
+Экземпляр [Generator](https://www.php.net/manual/en/class.generator), отдающий байтовые строки, ключом которых служит их смещение (int => string)
 
 ##### <pre>Пример</pre>
 ```php
@@ -996,7 +996,7 @@ if($status === 206){
 
 ##### <pre>Аргументы</pre>
 - path(<small>string</small>) <kbd style="color : red">обязательный</kbd> :
-  - Путь к файлу назначения (может быть директорией - имя файла будет сгенерировано)
+  - Путь к файлу назначения (может быть директорией — имя файла будет сгенерировано)
 
 - mime_type(<small>string</small>) <kbd style="color : red">обязательный</kbd> :
   - MIME-тип, по которому определяется расширение файла, если его нет
@@ -1269,7 +1269,7 @@ $client->download_contact(to : './file.vcard',file : $mediaContact);
   - Ключ шифрования для расшифровки (берётся из медиа сообщения, когда он доступен)
 
 - iv(<small>string</small>,<small>null</small>) <kbd onclick = "alert('по умолчанию : null')">необязательный</kbd> :
-  - Iv шифрования для расшифровки (берётся из медиа сообщения, когда он доступен)
+  - IV шифрования для расшифровки (берётся из медиа сообщения, когда он доступен)
 
 - transfer_kind(<small>TransferKind</small>) <kbd onclick = "alert('по умолчанию : TransferKind::FILE')">необязательный</kbd> :
   - Определяет, как должны быть доставлены скачанные данные (сохранены в файл, отданы потоком или отправлены прямо в браузер)
@@ -1298,7 +1298,7 @@ echo 'Path : ' , $path , PHP_EOL;
 - [x] Боты
 
 > [!NOTE]
-> Советую использовать другие методы скачивания только при необходимости. Самый простой и лучший способ это использовать этот метод
+> Советую использовать другие методы скачивания только при необходимости. Самый простой и лучший способ — использовать этот метод
 
 ##### <pre>Аргументы</pre>
 - destination(<small>mixed</small>) <kbd style="color : red">обязательный</kbd> :
@@ -1320,7 +1320,7 @@ echo 'Path : ' , $path , PHP_EOL;
   - Ключ расшифровки (если требуется)
 
 - iv(<small>string</small>,<small>null</small>) <kbd onclick = "alert('по умолчанию : null')">необязательный</kbd> :
-  - Iv расшифровки (если требуется)
+  - IV расшифровки (если требуется)
 
 - transfer_kind(<small>TransferKind</small>) <kbd onclick = "alert('по умолчанию : TransferKind::FILE')">необязательный</kbd> :
   - Определяет, как должны быть доставлены скачанные данные (сохранены в файл, отданы потоком или отправлены прямо в браузер)
@@ -1650,7 +1650,7 @@ $inputPhoto = $client->inputify_media(media : $photo);
   - Должен быть объектом типа [InputMedia](https://tl.liveproto.dev/type/InputMedia)
 
 - peer(<small>string</small>,<small>int</small>,<small>null</small>,<small>object</small>) <kbd onclick = "alert('по умолчанию : null')">необязательный</kbd> :
-  - Username, ID пользователя или объект, представляющий peer, при null используется ваш собственный peer (пустой peer для ботов)
+  - Имя пользователя, ID пользователя или объект, представляющий peer, при null используется ваш собственный peer (пустой peer для ботов)
 
 - ...args(<small>mixed</small>) <kbd onclick = "alert('по умолчанию : empty')">необязательный</kbd> :
   - Любые дополнительные параметры, которые вы укажете, будут переданы в [uploadMedia](https://tl.liveproto.dev/method/messages.uploadMedia)
@@ -1688,7 +1688,7 @@ $messageMedia = $client->get_message_media(inputMedia : $inputMedia);
   - Указывает, как обращаться с файлом, `FileType::PHOTO` создаёт uploaded photo, а любой другой вариант создаёт uploaded document, использует enum [`FileType`](ru/enums.md#FileType)
 
 - ...arguments(<small>mixed</small>) <kbd onclick = "alert('по умолчанию : empty')">необязательный</kbd> :
-  - Любые дополнительные параметры, которые вы укажете, будут переданы в [inputMediaUploadedPhoto](https://tl.liveproto.dev/constructor/inputMediaUploadedPhoto) или [inputMediaUploadedDocument](https://tl.liveproto.dev/constructor/inputMediaUploadedDocument) (e.g., attributes, spoiler, ttl_seconds)
+  - Любые дополнительные параметры, которые вы укажете, будут переданы в [inputMediaUploadedPhoto](https://tl.liveproto.dev/constructor/inputMediaUploadedPhoto) или [inputMediaUploadedDocument](https://tl.liveproto.dev/constructor/inputMediaUploadedDocument) (например, attributes, spoiler, ttl_seconds)
 
 ##### <pre>Возвращает</pre>
 Экземпляр [InputMedia](https://tl.liveproto.dev/type/InputMedia)
@@ -1777,7 +1777,7 @@ foreach($message->media->photo->sizes as $size){
 
 ##### <pre>Аргументы</pre>
 - file_id(<small>string</small>) <kbd style="color : red">обязательный</kbd> :
-  - Строка file_id, полученная от Bot API (e.g., in a message)
+  - Строка file_id, полученная от Bot API (например, в сообщении)
 
 ##### <pre>Возвращает</pre>
 Объект, представляющий декодированную внутреннюю ссылку на файл, со свойствами `file_type`, `dc_id`, `id`, `access_hash`, `file_reference`, `input_location`, `version`, `sub_version` и замыканием `download`
@@ -1806,13 +1806,13 @@ echo 'File downloaded in : ' , $realpath;
 
 ##### <pre>Аргументы</pre>
 - file_type(<small>FileType</small>) <kbd style="color : red">обязательный</kbd> :
-  - Тип file ID в виде enum (e.g. Photo, Document), значение [`FileType`](ru/enums.md#FileType)
+  - Тип file ID в виде enum (например, Photo, Document), значение [`FileType`](ru/enums.md#FileType)
 
 - dc_id(<small>int</small>) <kbd style="color : red">обязательный</kbd> :
   - ID дата-центра, в котором хранится файл
 
 - input_location(<small>object</small>) <kbd style="color : red">обязательный</kbd> :
-  - Внутренний объект location (e.g. `InputDocumentFileLocation`, `inputWebDocument`, ...), содержащий идентификаторы вроде параметров `volume_id`, `local_id`, `secret`, `url`
+  - Внутренний объект location (например, `InputDocumentFileLocation`, `inputWebDocument`, ...), содержащий идентификаторы вроде параметров `volume_id`, `local_id`, `secret`, `url`
 
 - version(<small>int</small>) <kbd onclick = "alert('по умолчанию : 4')">необязательный</kbd> :
   - Версия file_id, должна совпадать с версией, которую ожидает Bot API
@@ -1861,7 +1861,7 @@ var_dump($file_id === $generated);
   - Новое медиа для прикрепления. Может быть путём к локальному файлу или объектом типа [MessageMedia](https://tl.liveproto.dev/type/MessageMedia)
 
 - reply_markup(<small>array</small>,<small>object</small>,<small>null</small>) <kbd onclick = "alert('по умолчанию : null')">необязательный</kbd> :
-  - Объект [ReplyMarkup](https://tl.liveproto.dev/type/ReplyMarkup) или массив, ключи которого это аргументы [create_reply_markup](ru/methods.md#create_reply_markup), например `['inline_keyboard'=>$rows]` или `['keyboard'=>$rows,'resize'=>true]`
+  - Объект [ReplyMarkup](https://tl.liveproto.dev/type/ReplyMarkup) или массив, ключи которого — аргументы [create_reply_markup](ru/methods.md#create_reply_markup), например `['inline_keyboard'=>$rows]` или `['keyboard'=>$rows,'resize'=>true]`
 
 - file_type(<small>FileType</small>) <kbd onclick = "alert('по умолчанию : FileType::DOCUMENT')">необязательный</kbd> :
   - Тип файла, используемый при отправке локального медиафайла на сервер, использует enum [`FileType`](ru/enums.md#FileType)
@@ -1906,7 +1906,7 @@ function chosenInline(object $update) : void {
 
 ##### <pre>Аргументы</pre>
 - bot(<small>string</small>,<small>int</small>,<small>object</small>) <kbd style="color : red">обязательный</kbd> :
-  - Username, ID или сущность бота, которому отправляется запрос
+  - Имя пользователя, ID или сущность бота, которому отправляется запрос
 
 - query(<small>string</small>,<small>null</small>) <kbd onclick = "alert('по умолчанию : null')">необязательный</kbd> :
   - Строка inline query
@@ -1921,7 +1921,7 @@ function chosenInline(object $update) : void {
   - Необязательная геопозиция для запроса
 
 ##### <pre>Возвращает</pre>
-Экземпляр [BotResults](https://tl.liveproto.dev/type/messages.BotResults) с результатами inline query, с помощником `click`
+Экземпляр [BotResults](https://tl.liveproto.dev/type/messages.BotResults) с результатами inline query и хелпером `click`
 
 ##### <pre>Пример</pre>
 ```php
@@ -1940,7 +1940,7 @@ $resultSent->click(text : '👍'); // Clicking on the buttons of the result that
 
 ## get_prepared_inline_message()
 
-Получает результат подготовленного inline-сообщения для бота и позволяет отправить его в чат через помощник `click`
+Получает результат подготовленного inline-сообщения для бота и позволяет отправить его в чат через хелпер `click`
 
 Доступно для:
 - [x] Пользователи
@@ -1951,7 +1951,7 @@ $resultSent->click(text : '👍'); // Clicking on the buttons of the result that
 
 ##### <pre>Аргументы</pre>
 - bot(<small>string</small>,<small>int</small>,<small>object</small>) <kbd style="color : red">обязательный</kbd> :
-  - Username, ID или сущность бота, inline-результаты которого вам нужны
+  - Имя пользователя, ID или сущность бота, inline-результаты которого вам нужны
 
 - id(<small>string</small>) <kbd style="color : red">обязательный</kbd> :
   - ID подготовленного inline-результата [PreparedInlineMessage](https://core.telegram.org/bots/api#preparedinlinemessage)
@@ -1977,7 +1977,7 @@ $result->click(peer : '@LiveProtoChat');
 - [ ] Боты
 
 > [!NOTE]
-> Эту функцию лучше не использовать напрямую, потому что её замыкание предназначено для вывода методов, связанных с inline query. В результате есть замыкание `click`, оно также принимает дополнительные параметры (mixed ...$args), которые передаются в метод [click_button](ru/methods.md#click_button)
+> Эту функцию лучше не использовать напрямую, потому что её замыкание предназначено для результатов методов, связанных с inline query. В результате есть замыкание `click`, оно также принимает дополнительные параметры (mixed ...$args), которые передаются в метод [click_button](ru/methods.md#click_button)
 
 ##### <pre>Аргументы</pre>
 - query_id(<small>int</small>) <kbd style="color : red">обязательный</kbd> :
@@ -2006,7 +2006,7 @@ $result->click(text : '👍'); // Clicking on the buttons of the result that has
 
 ## get_input_peer()
 
-Возвращает объект input peer (InputPeerUser, InputPeerChat, etc.) для указанного идентификатора peer
+Возвращает объект input peer (InputPeerUser, InputPeerChat и т. д.) для указанного идентификатора peer
 
 Доступно для:
 - [x] Пользователи
@@ -2014,7 +2014,7 @@ $result->click(text : '👍'); // Clicking on the buttons of the result that has
 
 ##### <pre>Аргументы</pre>
 - peer(<small>string</small>,<small>int</small>,<small>null</small>,<small>object</small>) <kbd style="color : red">обязательный</kbd> :
-  - Username, ID пользователя, номер телефона, приватная ссылка-приглашение, `me` или объект, представляющий peer
+  - Имя пользователя, ID пользователя, номер телефона, приватная ссылка-приглашение, `me` или объект, представляющий peer
 
 - hash(<small>int</small>) <kbd onclick = "alert('по умолчанию : 0')">необязательный</kbd> :
   - Access hash, который используется, когда peer не сохранён в сессии (обычно не нужен)
@@ -2061,7 +2061,7 @@ $inputPeer = $client->get_input_peer_from_message(message : $message);
 
 ## get_peer()
 
-Возвращает найденный объект peer (user, chat, or channel) для указанного peer
+Возвращает найденный объект peer (user, chat или channel) для указанного peer
 
 Доступно для:
 - [x] Пользователи
@@ -2069,10 +2069,10 @@ $inputPeer = $client->get_input_peer_from_message(message : $message);
 
 ##### <pre>Аргументы</pre>
 - peer(<small>string</small>,<small>int</small>,<small>object</small>) <kbd style="color : red">обязательный</kbd> :
-  - Username, ID пользователя или объект peer
+  - Имя пользователя, ID пользователя или объект peer
 
 ##### <pre>Возвращает</pre>
-Экземпляр [User](https://tl.liveproto.dev/constructor/user), [Chat](https://tl.liveproto.dev/constructor/chat), или [Channel](https://tl.liveproto.dev/constructor/channel)
+Экземпляр [User](https://tl.liveproto.dev/constructor/user), [Chat](https://tl.liveproto.dev/constructor/chat) или [Channel](https://tl.liveproto.dev/constructor/channel)
 
 ##### <pre>Пример</pre>
 ```php
@@ -2091,7 +2091,7 @@ $peer = $client->get_peer('@example_user');
 
 ##### <pre>Аргументы</pre>
 - peer(<small>string</small>,<small>int</small>,<small>object</small>) <kbd style="color : red">обязательный</kbd> :
-  - Peer, для которого запрашивается полная информация (username, ID или объект)
+  - Peer, для которого запрашивается полная информация (имя пользователя, ID или объект)
 
 ##### <pre>Возвращает</pre>
 Экземпляр [UserFull](https://tl.liveproto.dev/constructor/userFull) или [ChatFull](https://tl.liveproto.dev/constructor/chatFull) или [ChannelFull](https://tl.liveproto.dev/constructor/channelFull)
@@ -2113,7 +2113,7 @@ var_dump($client->get_full_peer('@LiveProto'));
 
 ##### <pre>Аргументы</pre>
 - peer(<small>string</small>,<small>int</small>,<small>object</small>) <kbd style="color : red">обязательный</kbd> :
-  - Peer (ID, username или объект)
+  - Peer (ID, имя пользователя или объект)
 
 ##### <pre>Возвращает</pre>
 Целое число, представляющее ID user/chat/channel Telegram
@@ -2157,7 +2157,7 @@ var_dump($client->get_peer_type('@LiveProto')); // enum(Tak\Liveproto\Enums\Peer
 
 ##### <pre>Аргументы</pre>
 - peer(<small>string</small>,<small>int</small>,<small>object</small>) <kbd style="color : red">обязательный</kbd> :
-  - Получатель секретного сообщения (ID пользователя, username или объект user)
+  - Получатель секретного сообщения (ID пользователя, имя пользователя или объект user)
 
 - message(<small>string</small>) <kbd style="color : red">обязательный</kbd> :
   - Текст, который отправляется в секретном чате
@@ -2193,7 +2193,7 @@ $client->send_secret_message(peer : $peer,message : 'This will vanish soon!',ttl
 
 ##### <pre>Аргументы</pre>
 - peer(<small>string</small>,<small>int</small>,<small>object</small>) <kbd style="color : red">обязательный</kbd> :
-  - Получатель файла (ID пользователя, username или объект user)
+  - Получатель файла (ID пользователя, имя пользователя или объект user)
 
 - file(<small>object</small>) <kbd style="color : red">обязательный</kbd> :
   - Объект файла для отправки, экземпляр [InputEncryptedFile](https://tl.liveproto.dev/type/InputEncryptedFile)
@@ -2237,7 +2237,7 @@ $client->send_secret_file(peer : $peer,file : $file,message : 'The caption',ttl 
 
 ##### <pre>Аргументы</pre>
 - peer(<small>string</small>,<small>int</small>,<small>object</small>) <kbd style="color : red">обязательный</kbd> :
-  - Получатель (ID пользователя, username или объект)
+  - Получатель (ID пользователя, имя пользователя или объект)
 
 - path(<small>string</small>) <kbd style="color : red">обязательный</kbd> :
   - Путь к медиафайлу в локальной файловой системе
@@ -2273,7 +2273,7 @@ $client->send_secret_media(peer : $peer,path : './file.unknown',caption : 'The c
 
 ##### <pre>Аргументы</pre>
 - peer(<small>string</small>,<small>int</small>,<small>object</small>) <kbd style="color : red">обязательный</kbd> :
-  - Пользователь, с которым начинается секретный чат (ID, username или объект)
+  - Пользователь, с которым начинается секретный чат (ID, имя пользователя или объект)
 
 ##### <pre>Возвращает</pre>
 Экземпляр [EncryptedChat](https://tl.liveproto.dev/type/EncryptedChat)
@@ -2348,7 +2348,7 @@ $ttl = $client->getTTL(peer : $peer);
 
 ##### <pre>Аргументы</pre>
 - peer(<small>string</small>,<small>int</small>,<small>object</small>) <kbd style="color : red">обязательный</kbd> :
-  - Peer секретного чата (ID пользователя, username или объект user)
+  - Peer секретного чата (ID пользователя, имя пользователя или объект user)
 
 - action(<small>object</small>) <kbd style="color : red">обязательный</kbd> :
   - Должен быть объектом типа [DecryptedMessageAction](https://tl.liveproto.dev/type/secret.DecryptedMessageAction)
@@ -2409,7 +2409,7 @@ var_dump($chat);
   - ID секретного чата или ID пользователя, которому он принадлежит
 
 ##### <pre>Возвращает</pre>
-Массив, представляющий состояние секретного чата (`id`, `access_hash`, `peer`, `auth_key`, `layer`, `ttl`, ...), его ключ `rekey` это один из вариантов [`RekeyState`](ru/enums.md#RekeyState)
+Массив, представляющий состояние секретного чата (`id`, `access_hash`, `peer`, `auth_key`, `layer`, `ttl`, ...), его ключ `rekey` — один из вариантов [`RekeyState`](ru/enums.md#RekeyState)
 
 ##### <pre>Пример</pre>
 ```php
@@ -2470,7 +2470,7 @@ $client->remove_secret_chat(peer : $peer);
   - Необязательный вектор инициализации (IV) для шифрования
 
 - transfer_kind(<small>TransferKind</small>) <kbd onclick = "alert('по умолчанию : TransferKind::FILE')">необязательный</kbd> :
-  - Как передавать данные: file (чтение), stream (генератор) или callback (вывод, полученный от его вызова), см. [`TransferKind`](ru/enums.md#TransferKind)
+  - Как передавать данные: file (чтение), stream (генератор) или callback (результат, полученный при его вызове), см. [`TransferKind`](ru/enums.md#TransferKind)
 
 ##### <pre>Возвращает</pre>
 Экземпляр [inputFile](https://tl.liveproto.dev/type/InputFile) или [InputEncryptedFile](https://tl.liveproto.dev/type/InputEncryptedFile), при стриминге в зависимости от `transfer_kind` возвращается [Generator](https://www.php.net/manual/en/class.generator)
@@ -2516,7 +2516,7 @@ $client->perform_upload(source : '/temp/file.bin');
   - Максимальный размер чанка запроса (KB), по которому вычисляются запрашиваемые / отправляемые байты, внутри выравнивается и умножается на 1024
 
 ##### <pre>Возвращает</pre>
-[Generator](https://www.php.net/manual/en/class.generator), который отдаёт текущее смещение с ключом-количеством ожидаемых байтов (отправляйте в него байты чанков). По завершении возвращает экземпляр [inputFile](https://tl.liveproto.dev/type/InputFile) или [InputEncryptedFile](https://tl.liveproto.dev/type/InputEncryptedFile)
+[Generator](https://www.php.net/manual/en/class.generator), который отдаёт текущее смещение, а ключом служит количество байтов, которое он ожидает (отправляйте в него байты чанков). По завершении возвращает экземпляр [inputFile](https://tl.liveproto.dev/type/InputFile) или [InputEncryptedFile](https://tl.liveproto.dev/type/InputEncryptedFile)
 
 ##### <pre>Пример</pre>
 ```php
@@ -2547,7 +2547,7 @@ var_dump($result);
 
 ##### <pre>Аргументы</pre>
 - lambda(<small>callable</small>) <kbd style="color : red">обязательный</kbd> :
-  - Callable, вызываемый для получения каждого чанка. Сигнатура: function(offset,limit): string | null - верните null, чтобы сообщить о завершении
+  - Callable, вызываемый для получения каждого чанка. Сигнатура: function(offset,limit): string | null — верните null, чтобы сообщить о завершении
 
 - size(<small>int</small>) <kbd onclick = "alert('по умолчанию : -1')">необязательный</kbd> :
   - Полный размер в байтах (или -1 для стриминга)
@@ -2565,7 +2565,7 @@ var_dump($result);
   - Необязательный IV, используемый для шифрования
 
 ##### <pre>Возвращает</pre>
-Возвращает то, что возвращает нижележащий генератор `upload_chunks` - обычно экземпляр [inputFile](https://tl.liveproto.dev/type/InputFile) или [InputEncryptedFile](https://tl.liveproto.dev/type/InputEncryptedFile)
+Возвращает то, что возвращает внутренний генератор `upload_chunks` — обычно экземпляр [inputFile](https://tl.liveproto.dev/type/InputFile) или [InputEncryptedFile](https://tl.liveproto.dev/type/InputEncryptedFile)
 
 ##### <pre>Пример</pre>
 ```php
@@ -2673,13 +2673,13 @@ $client->send_secret_file(peer : $peer,file : $file,message : 'The caption',ttl 
 
 ##### <pre>Аргументы</pre>
 - peer(<small>string</small>,<small>int</small>,<small>object</small>) <kbd style="color : red">обязательный</kbd> :
-  - Целевой peer (username, ID или объект peer)
+  - Целевой peer (имя пользователя, ID или объект peer)
 
 - message(<small>string</small>,<small>null</small>) <kbd onclick = "alert('по умолчанию : null')">необязательный</kbd> :
   - Это может быть текст сообщения или подпись к медиа
 
 - parse_mode(<small>string</small>,<small>null</small>) <kbd onclick = "alert('по умолчанию : null')">необязательный</kbd> :
-  - Необязательный режим разбора для форматирования (e.g., "HTML", "Markdown", "MarkdownV2"), метод преобразует текст в entities, когда это поддерживается
+  - Необязательный режим разбора для форматирования (например, "HTML", "Markdown", "MarkdownV2"), метод преобразует текст в entities, когда это поддерживается
 
 - media(<small>string</small>,<small>object</small>,<small>null</small>) <kbd onclick = "alert('по умолчанию : null')">необязательный</kbd> :
   - Либо путь к локальному файлу для отправки, либо существующий объект типа [MessageMedia](https://tl.liveproto.dev/type/MessageMedia), либо null, если медиа нет
@@ -2688,16 +2688,16 @@ $client->send_secret_file(peer : $peer,file : $file,message : 'The caption',ttl 
   - Отправить это сообщение от имени указанного peer
 
 - reply_markup(<small>array</small>,<small>object</small>,<small>null</small>) <kbd onclick = "alert('по умолчанию : null')">необязательный</kbd> :
-  - Объект [ReplyMarkup](https://tl.liveproto.dev/type/ReplyMarkup) или массив, ключи которого это аргументы [create_reply_markup](ru/methods.md#create_reply_markup), например `['inline_keyboard'=>$rows]` или `['keyboard'=>$rows,'resize'=>true]`
+  - Объект [ReplyMarkup](https://tl.liveproto.dev/type/ReplyMarkup) или массив, ключи которого — аргументы [create_reply_markup](ru/methods.md#create_reply_markup), например `['inline_keyboard'=>$rows]` или `['keyboard'=>$rows,'resize'=>true]`
 
 - file_type(<small>FileType</small>) <kbd onclick = "alert('по умолчанию : FileType::DOCUMENT')">необязательный</kbd> :
-  - Указывает, как обращаться со строковым медиа (document, photo, etc.), использует enum [`FileType`](ru/enums.md#FileType)
+  - Указывает, как обращаться со строковым медиа (document, photo и т. д.), использует enum [`FileType`](ru/enums.md#FileType)
 
 - uploaded(<small>array</small>) <kbd onclick = "alert('по умолчанию : array()')">необязательный</kbd> :
-  - Необязательный массив metadata / опций загрузки, передаваемый в [get_input_media_uploaded](ru/methods.md#get_input_media_uploaded) (e.g., attributes)
+  - Необязательный массив metadata / опций загрузки, передаваемый в [get_input_media_uploaded](ru/methods.md#get_input_media_uploaded) (например, attributes)
 
 - ...args(<small>mixed</small>) <kbd onclick = "alert('по умолчанию : empty')">необязательный</kbd> :
-  - Дополнительные variadic-аргументы, передаваемые в низкоуровневые вызовы [`sendMessage`](https://tl.liveproto.dev/method/messages.sendMessage) / [`sendMedia`](https://tl.liveproto.dev/method/messages.sendMedia) (e.g., schedule_date)
+  - Дополнительные variadic-аргументы, передаваемые в низкоуровневые вызовы [`sendMessage`](https://tl.liveproto.dev/method/messages.sendMessage) / [`sendMedia`](https://tl.liveproto.dev/method/messages.sendMedia) (например, schedule_date)
 
 ##### <pre>Возвращает</pre>
 Экземпляр [Updates](https://tl.liveproto.dev/type/Updates) или массив экземпляров [Updates](https://tl.liveproto.dev/type/Updates), когда отправлено несколько сообщений
@@ -2743,7 +2743,7 @@ $client->send_content(peer : '@LiveProtoChat',message : 'This is the media capti
   - Новое медиа для прикрепления. Может быть путём к локальному файлу или объектом типа [MessageMedia](https://tl.liveproto.dev/type/MessageMedia)
 
 - reply_markup(<small>array</small>,<small>object</small>,<small>null</small>) <kbd onclick = "alert('по умолчанию : null')">необязательный</kbd> :
-  - Объект [ReplyMarkup](https://tl.liveproto.dev/type/ReplyMarkup) или массив, ключи которого это аргументы [create_reply_markup](ru/methods.md#create_reply_markup), например `['inline_keyboard'=>$rows]` или `['keyboard'=>$rows,'resize'=>true]`
+  - Объект [ReplyMarkup](https://tl.liveproto.dev/type/ReplyMarkup) или массив, ключи которого — аргументы [create_reply_markup](ru/methods.md#create_reply_markup), например `['inline_keyboard'=>$rows]` или `['keyboard'=>$rows,'resize'=>true]`
 
 - file_type(<small>FileType</small>) <kbd onclick = "alert('по умолчанию : FileType::DOCUMENT')">необязательный</kbd> :
   - Тип файла, используемый при отправке локального медиафайла на сервер, использует enum [`FileType`](ru/enums.md#FileType)
@@ -2821,7 +2821,7 @@ $client->send_message_draft(
 
 ##### <pre>Аргументы</pre>
 - peer(<small>string</small>,<small>int</small>,<small>null</small>,<small>object</small>) <kbd onclick = "alert('по умолчанию : null')">необязательный</kbd> :
-  - Целевой peer (username, ID или объект peer), если не указан, запрос не ограничивается одним чатом (глобальный поиск, сообщения по ID, отправленные медиа)
+  - Целевой peer (имя пользователя, ID или объект peer), если не указан, запрос не ограничивается одним чатом (глобальный поиск, сообщения по ID, отправленные медиа)
 
 - offset_peer(<small>string</small>,<small>int</small>,<small>null</small>,<small>object</small>) <kbd onclick = "alert('по умолчанию : null')">необязательный</kbd> :
   - Peer, используемый как смещение для пагинации
@@ -2934,7 +2934,7 @@ foreach($messages as $message){
 
 ##### <pre>Аргументы</pre>
 - channel(<small>string</small>,<small>int</small>,<small>null</small>,<small>object</small>) <kbd style="color : red">обязательный</kbd> :
-  - Идентификатор канала (username, ID или сущность канала)
+  - Идентификатор канала (имя пользователя, ID или сущность канала)
 
 ##### <pre>Возвращает</pre>
 Экземпляр [InputChannel](https://tl.liveproto.dev/type/InputChannel)
@@ -2978,7 +2978,7 @@ $inputChannel = $client->get_input_channel_from_message(message : $message);
 
 ##### <pre>Аргументы</pre>
 - user(<small>string</small>,<small>int</small>,<small>null</small>,<small>object</small>) <kbd style="color : red">обязательный</kbd> :
-  - Идентификатор пользователя (username, ID или полный объект user)
+  - Идентификатор пользователя (имя пользователя, ID или полный объект user)
 
 ##### <pre>Возвращает</pre>
 Экземпляр [InputUser](https://tl.liveproto.dev/type/InputUser)
@@ -3052,4 +3052,4 @@ var_dump($client->is_bot());
 
 ---
 
-?> Примечание: то, что вы прочитали, это только собственные методы, созданные библиотекой, а не методы, которые можно вызывать напрямую ! [Вызов raw-функций](ru/invoking.md)
+?> Примечание: то, что вы прочитали, — это только собственные методы, созданные библиотекой, а не методы, которые можно вызывать напрямую ! [Вызов raw-функций](ru/invoking.md)

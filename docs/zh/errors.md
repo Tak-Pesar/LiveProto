@@ -4,52 +4,6 @@
 
 ---
 
-## 处理错误
-
-当 Telegram 以错误应答某个请求时，会抛出 `Tak\Liveproto\Errors\RpcError`，你可以捕获它
-
-```php
-use Tak\Liveproto\Errors\RpcError;
-
-try {
-	$client->account->updateUsername(username : 'LiveProto');
-} catch(RpcError $error){
-	var_dump($error->getMessage()); // USERNAME_OCCUPIED
-	var_dump($error->getCode()); // 400
-	var_dump($error->getType()); // BAD_REQUEST
-	var_dump($error->getDescription()); // The provided username is already occupied.
-}
-```
-
-| 方法 | 返回值 |
-|------------|------------|
-| `getMessage` | 错误的名称，例如 `FLOOD_WAIT_25` |
-| `getCode` | 错误的代码，例如 `420` |
-| `getType` | 代码的名称，例如 `FLOOD`，即本页的各个标题之一 |
-| `getDescription` | 错误的英文描述 |
-| `getValue` | 错误名称中的数字，`FLOOD_WAIT_25` 对应 `25`，否则为 `0` |
-
-> 对于带数字的错误，例如 flood wait 的秒数或数据中心的编号，请使用 `getValue`
-
-```php
-try {
-	$client->contacts->resolveUsername(username : 'LiveProto');
-} catch(RpcError $error){
-	if($error->getCode() === 420){
-		echo 'I have to wait for '.$error->getValue().' seconds';
-	} else {
-		throw $error;
-	}
-}
-```
-
-- 短于 [Flood Sleep Threshold](zh/configuration.md#flood-sleep-threshold) 的 flood wait 永远不会被抛出，库会等待并重新发送请求
-- 登录过程中的 migrate 错误（`303`）也由库自行处理
-- `Tak\Liveproto\Errors` 是同一个类的简短名称
-- 网络错误不是 `RpcError`，而是 `NetworkError` 或 `TransportError`，请参阅[连接](zh/connection.md#错误)
-
----
-
 ## SEE_OTHER 303
 
 - NETWORK_MIGRATE_%d : Your IP address is associated to DC %d, please re-send the query to that DC.
@@ -4248,12 +4202,26 @@ try {
 
   - [messages.translateText](https://core.telegram.org/method/messages.translateText)
 
-# 我们如何处理 rpc 错误？
+# 处理错误
 
-?> 注意：你只需要使用继承自 Exception 的 `\Tak\Liveproto\Errors\RpcError` 类
+当 Telegram 以错误应答某个请求时，会抛出 `Tak\Liveproto\Errors\RpcError`，你可以捕获它
 
 ```php
+use Tak\Liveproto\Errors\RpcError;
 
+try {
+	$client->account->updateUsername(username : 'LiveProto');
+} catch(RpcError $error){
+	var_dump($error->getMessage()); // USERNAME_OCCUPIED
+	var_dump($error->getCode()); // 400
+	var_dump($error->getType()); // BAD_REQUEST
+	var_dump($error->getDescription()); // The provided username is already occupied.
+}
+```
+
+?> 注意：你只需要使用继承自 Exception 的 `Tak\Liveproto\Errors\RpcError` 类
+
+```php
 use Tak\Liveproto\Errors\RpcError;
 
 use function Tak\Asyncio\delay;
@@ -4280,5 +4248,20 @@ try {
 		goto sendmessage;
 	}
 }
-
 ```
+
+| 方法 | 返回值 |
+|------------|------------|
+| `getMessage` | 错误的名称，例如 `FLOOD_WAIT_25` |
+| `getCode` | 错误的代码，例如 `420` |
+| `getType` | 代码的名称，例如 `FLOOD`，即本页的各个标题之一 |
+| `getDescription` | 错误的英文描述 |
+| `getValue` | 错误名称中的数字，`FLOOD_WAIT_25` 对应 `25`，否则为 `0` |
+
+> 对于带数字的错误，例如 flood wait 的秒数或数据中心的编号，请使用 `getValue`
+
+- 短于 [Flood Sleep Threshold](zh/configuration.md#flood-sleep-threshold) 的 flood wait 永远不会被抛出，库会等待并重新发送请求
+- 登录过程中的 migrate 错误（`303`）也由库自行处理
+- `Tak\Liveproto\Errors` 是同一个类的简短名称
+- 网络错误不是 `RpcError`，而是 `NetworkError` 或 `TransportError`，请参阅[连接](zh/connection.md#错误)
+

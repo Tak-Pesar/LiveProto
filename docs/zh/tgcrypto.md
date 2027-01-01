@@ -14,7 +14,7 @@ Telegram 使用 `AES-256-IGE` 加密所有内容，而 PHP 的 OpenSSL 扩展并
 |------------|------------|------------|
 | 发送或接收的每一个数据包 | 在 PHP 中循环处理 `AES-256-ECB` 分组 | `tg_encrypt_ige` 和 `tg_decrypt_ige` |
 | 私密聊天及其加密文件 | 同样的 PHP 循环 | `tg_encrypt_ige` 和 `tg_decrypt_ige` |
-| 创建 auth key | 同样的 PHP 循环，`pq` 用 GMP 分解 | `tg_encrypt_ige` , `tg_decrypt_ige` 和 `tg_factorize` |
+| 创建授权密钥 | 同样的 PHP 循环，`pq` 用 GMP 分解 | `tg_encrypt_ige` , `tg_decrypt_ige` 和 `tg_factorize` |
 
 ?> 在一次简单的测量中，对 `1` MB 数据加密并解密 `20` 次，PHP 循环耗时 `2.02` 秒，而扩展耗时 `0.22` 秒，账号越多、流量越大，节省的 CPU 就越多
 

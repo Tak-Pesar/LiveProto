@@ -72,7 +72,7 @@ require_once 'liveproto-v1.0.5.phar';
 
 ## Composer
 
-برای نصب کتابخانه می‌توانید از خط فرمان زیر هم استفاده کنید
+برای نصب کتابخانه می‌توانید از دستور زیر هم استفاده کنید
 
 > _این بهترین روش است_
 
@@ -112,7 +112,7 @@ require_once 'vendor/autoload.php';
 }
 ```
 
-> سپس این خط فرمان را اجرا کنید
+> سپس این دستور را اجرا کنید
 
 ```bash
 composer update
@@ -181,4 +181,4 @@ require_once getenv('HOME').'/library/vendor/autoload.php';
 این موارد اختیاری هستند و هر کدام جداگانه نصب می‌شوند
 
 - [TgCrypto](fa/tgcrypto.md)، یک اکستنشن PHP که رمزنگاری و رمزگشایی MTProto را سریع‌تر می‌کند
-- [PhpTgCalls](fa/phptgcalls.md)، گفتگوهای صوتی، پخش زنده و تماس‌های خصوصی تلگرام
+- [PhpTgCalls](fa/phptgcalls.md)، ویس‌چت‌ها، پخش‌های زنده و تماس‌های خصوصی تلگرام

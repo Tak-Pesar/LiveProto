@@ -1,6 +1,6 @@
 # PhpTgCalls
 
-> <mark>PhpTgCalls</mark> پلاگینی است که ویس‌چت‌ها، پخش‌های زنده و تماس‌های خصوصی تلگرام را به <mark>LiveProto</mark> می‌آورد، یک کتابخانه‌ی PHP است روی یک اکستنشن native که با Rust نوشته شده و [NTgCalls](https://github.com/pytgcalls/ntgcalls) را در خود می‌پیچد
+> <mark>PhpTgCalls</mark> پلاگینی است که ویس‌چت‌ها، پخش‌های زنده و تماس‌های خصوصی تلگرام را به <mark>LiveProto</mark> می‌آورد، یک کتابخانه‌ی PHP است روی یک اکستنشن native که با Rust نوشته شده و یک wrapper برای [NTgCalls](https://github.com/pytgcalls/ntgcalls) است
 
 ---
 
@@ -40,7 +40,7 @@ sequenceDiagram
     D-->>L: Listeners run on the event loop
 ```
 
-?> رویدادهای سمت native روی یک file descriptor می‌رسند که حلقه رویداد [Asyncio](https://github.com/TakNone/Asyncio) آن را زیر نظر دارد، پس یک تماس هیچ‌وقت کلاینت شما را بلاک نمی‌کند و تماس‌های زیادی می‌توانند در یک پردازه کنار هم اجرا شوند
+?> رویدادهای سمت native روی یک file descriptor می‌رسند که حلقه رویداد [Asyncio](https://github.com/TakNone/Asyncio) آن را زیر نظر دارد، پس یک تماس هیچ‌وقت کلاینت شما را مسدود نمی‌کند و تماس‌های زیادی می‌توانند در یک پروسه کنار هم اجرا شوند
 
 ---
 
@@ -88,7 +88,7 @@ sudo bash install.sh
 
 ?> نکته، `libntgcalls.so` کنار `phptgcalls.so` جستجو می‌شود، وقتی یکی از آن‌ها را جابه‌جا می‌کنید دیگری را هم جابه‌جا کنید
 
-!> کتابخانه‌ی PHP و اکستنشن native با هم منتشر می‌شوند، هر بار که پکیج را به‌روز می‌کنید نصب‌کننده را دوباره اجرا کنید، در غیر این صورت `Driver` خطای `The phptgcalls extension is outdated , rebuild it with the installer` را پرتاب می‌کند
+!> کتابخانه‌ی PHP و اکستنشن native با هم منتشر می‌شوند، هر بار که پکیج را به‌روز می‌کنید نصب‌کننده را دوباره اجرا کنید، در غیر این صورت `Driver` خطای `The phptgcalls extension is outdated , rebuild it with the installer` را می‌دهد
 
 ### نسخه‌ی دیگری از NTgCalls
 
@@ -194,7 +194,7 @@ Loop::run();
 
 - نوع: `Tak\Liveproto\Network\Client` <kbd style="color : red">الزامی</kbd>
 
-کلاینت LiveProto شما، قبل از ساخت `Driver` باید متصل باشد، در غیر این صورت `Client is not connected` پرتاب می‌شود
+کلاینت LiveProto شما، قبل از ساخت `Driver` باید متصل باشد، در غیر این صورت خطای `Client is not connected` می‌گیرید
 
 #### ChatId
 
@@ -274,7 +274,7 @@ function joinCall(Incoming & IsSuperGroup $update) : void {
 }
 ```
 
-!> `create()` باید قبل از `set_stream()` و فقط یک بار برای هر `Driver` فراخوانی شود، ترتیب دیگر با `Connection with chat id "..." not found` شکست می‌خورد
+!> `create()` باید قبل از `set_stream()` و فقط یک بار برای هر `Driver` فراخوانی شود، ترتیب دیگر خطای `Connection with chat id "..." not found` می‌دهد
 
 ### تغییر استریم
 
@@ -385,7 +385,7 @@ $tgcalls->stop(presentation : true);
 $client->phone->leaveGroupCallPresentation(call : $call);
 ```
 
-!> فراخوانی `init_presentation()` قبل از اتصال اصلی با `Presentation connection requires RTC connection` شکست می‌خورد
+!> فراخوانی `init_presentation()` قبل از اتصال اصلی خطای `Presentation connection requires RTC connection` می‌دهد
 
 ### پخش‌های زنده
 
@@ -442,7 +442,7 @@ $params_json = $tgcalls->create();
 | `DEVICE` | مقدار `metadata` یک دستگاه | یک میکروفون، اسپیکر یا دوربین از `tgcalls_get_media_devices()` |
 | `DESKTOP` | مقدار `metadata` یک صفحه‌نمایش | یک صفحه‌نمایش از `tgcalls_get_media_devices()` |
 | `EXTERNAL` | یک رشته‌ی خالی | فریم‌ها را خودتان با `send_external_frame()` می‌دهید یا با رویداد `Frame` دریافت می‌کنید |
-| `FFMPEG` | - | هنوز توسط NTgCalls پشتیبانی نمی‌شود، با `FFmpeg encoder is not yet supported` شکست می‌خورد، از `SHELL` استفاده کنید |
+| `FFMPEG` | - | NTgCalls هنوز از آن پشتیبانی نمی‌کند، خطای `FFmpeg encoder is not yet supported` می‌دهد، از `SHELL` استفاده کنید |
 
 ?> مقادیر `sample_rate`, `channel_count`, `width`, `height` و `fps` داده‌ی خامی را توصیف می‌کنند که ورودی می‌دهد، باید همان عددهایی باشند که به `ffmpeg` می‌دهید
 
@@ -454,9 +454,9 @@ ffmpeg -i input.mp3 -f s16le -ac 2 -ar 48000 audio.raw
 ffmpeg -i input.mp4 -f rawvideo -r 30 -pix_fmt yuv420p -vf scale=1280:720 video.raw
 ```
 
-!> روی سروری که سیستم صدا ندارد `tgcalls_get_media_devices()` خطای `Cannot connect to pulseaudio` را پرتاب می‌کند، منبع‌های `FILE`, `SHELL` و `EXTERNAL` به هیچ دستگاهی نیاز ندارند
+!> روی سروری که سیستم صدا ندارد `tgcalls_get_media_devices()` خطای `Cannot connect to pulseaudio` را می‌دهد، منبع‌های `FILE`, `SHELL` و `EXTERNAL` به هیچ دستگاهی نیاز ندارند
 
-### ارسال فریم‌ها توسط خودتان
+### ارسال دستی فریم‌ها
 
 ```php
 $audio = new TgCalls\AudioDescription(
@@ -632,7 +632,7 @@ $tgcalls->on(Event::Emojis,function(object $event) : void {
 var_dump($tgcalls->emojis_fingerprint());
 ```
 
-> وقتی تبادل کلید انجام شد هر دو طرف یک تماس خصوصی ایموجی‌های یکسانی می‌بینند، در نوع دیگری از تماس `emojis_fingerprint()` با `Invalid call type` شکست می‌خورد
+> وقتی تبادل کلید انجام شد هر دو طرف یک تماس خصوصی ایموجی‌های یکسانی می‌بینند، در نوع دیگری از تماس `emojis_fingerprint()` خطای `Invalid call type` می‌دهد
 
 ---
 
@@ -816,7 +816,7 @@ tgcalls_set_log_level(0);
 
 ## خطاها
 
-هر شکست سمت native به شکل یک `Exception` پرتاب می‌شود، پیام آن دلیل خطاست و کد آن یکی از مقادیر `TgCalls\ErrorCode` است
+هر خطای سمت native به شکل یک `Exception` به شما می‌رسد، پیام آن دلیل خطاست و کد آن یکی از مقادیر `TgCalls\ErrorCode` است
 
 ```php
 use TgCalls\ErrorCode;
@@ -841,7 +841,7 @@ try {
 | `-200` | `CONNECTION` | یک خطای اتصال |
 | `-201` | `CONNECTION_NOT_FOUND` | `create()` فراخوانی نشده یا تماس از قبل متوقف شده است |
 | `-202` | `CONNECTION_ERROR` | مثل دو بار فراخوانی `create()` یا درخواست چیزی که با نوع تماس سازگار نیست |
-| `-203` | `CRYPTO_ERROR` | تبادل کلید شکست خورد |
+| `-203` | `CRYPTO_ERROR` | تبادل کلید ناموفق بود |
 | `-204` | `TELEGRAM_SERVER_ERROR` | سرورهای تماس مشکل دارند |
 | `-205` | `RTC_CONNECTION_NEEDED` | ابتدا اتصال اصلی لازم است |
 | `-206` | `INVALID_PARAMS` | آرگومان‌های اشتباه |
@@ -854,7 +854,7 @@ try {
 | `-403` | `SHELL_ERROR` | دستور یک منبع `SHELL` اجرا نمی‌شود |
 | `-404` | `MEDIA_DEVICE_ERROR` | دستگاه قابل استفاده نیست |
 
-> خود `Driver` هنگام ساخته شدن این‌ها را پرتاب می‌کند
+> خود `Driver` هنگام ساخته شدن این خطاها را می‌دهد
 
 | Exception | پیام | چه باید کرد |
 |------------|------------|------------|
