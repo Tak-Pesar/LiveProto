@@ -14,10 +14,10 @@ npm run dev
 
 ## Write documents
 
-- Every `.md` file of `docs/en` and `docs/fa` becomes a page , `docs/en/database.md` is served on `/en/database/` and a file in a sub folder like `docs/en/guides/first.md` on `/en/guides/first/`
+- Every `.md` file of `docs/en` , `docs/fa` , `docs/zh` and `docs/ru` becomes a page , `docs/en/database.md` is served on `/en/database/` and a file in a sub folder like `docs/en/guides/first.md` on `/en/guides/first/`
 - `README.md` of a language is the `Overview` page , `CHANGELOG.md` is shared by all languages
 - The sidebar is read from `_sidebar.md` of the language , a page that is not listed there is added to the `More` group by itself
-- A page that only exists in English is also built for Persian with the Persian interface and a notice , as soon as `docs/fa/<name>.md` exists it is used instead
+- A page that only exists in English is also built for the other languages with their own interface and a notice , as soon as `docs/<language>/<name>.md` exists it is used instead
 - The language and the direction are detected from the folder and the text , a front matter can set them and a few other things
 
 ```markdown

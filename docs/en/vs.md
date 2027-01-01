@@ -84,7 +84,7 @@ sequenceDiagram
 
 ### Connection model
 
-* **MTProto** : Stateful, long-lived TCP / TLS connections with sessions, message sequencing, and push-style updates from server  client. Better for realtime, high-throughput flows
+* **MTProto** : Stateful, long-lived TCP / TLS connections with sessions, message sequencing, and push-style updates from server → client. Better for realtime, high-throughput flows
 * **Bot API** : Stateless HTTP requests. Bots typically use long polling or register webhooks to receive updates ( server pushes are via webhooks only )
 
 ### Payloads & performance
@@ -119,7 +119,7 @@ sequenceDiagram
 
 ### Complexity & developer effort
 
-* **MTProto** : More complex to implement  binary protocol, session handling, DC management, message ID / sequence handling, re-serialization of TL objects. Fewer beginner-friendly libraries, steeper learning curve
+* **MTProto** : More complex to implement — binary protocol, session handling, DC management, message ID / sequence handling, re-serialization of TL objects. Fewer beginner-friendly libraries, steeper learning curve
 * **Bot API** : Very easy to use, plentiful libraries, SDKs, and examples in many languages. Fast iteration and deployment, including serverless environments
 
 ### Resource usage & hosting

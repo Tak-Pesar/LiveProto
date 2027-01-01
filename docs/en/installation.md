@@ -1,6 +1,6 @@
 # Installation
 
-You can install the library and use it in two ways, the first way is to use Phar File and the second way is to use Composer
+You can install the library with the Phar file , with Composer , with Docker or with the Bash installer
 
 ---
 
