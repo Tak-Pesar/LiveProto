@@ -39,16 +39,16 @@
 | Client | `Tak\Liveproto\Network\Client` 的对象，你用它完成所有操作 |
 | Session | 一次登录所保存的数据：auth key、数据中心、更新的状态和缓存的 Peer |
 | Text session | 以一个文本字符串表示的整个会话，即 `text` 模式，由你自己保存，其中不会保存任何新内容 |
-| Driver | 保存会话的部分，例如 `sqlite` 或 `mysql`，也指运行事件循环的部分，即 Revolt 或 Swoole |
+| Driver | 保存会话的部分，也指运行事件循环的部分 |
 | Settings | 你传给客户端的 `Tak\Liveproto\Utils\Settings` 对象 |
 | Raw method | 在客户端上调用的 schema 方法，例如 `$client->messages->sendMessage(...)` |
-| Library method | 库为方便你使用而编写的方法，例如 `$client->send_content(...)` |
+| Library method | 库为方便你使用而编写的方法 |
 | Handler | 针对某个更新而被调用的你的函数 |
-| Event | 选择某一类更新并为处理器准备好它的过滤器，例如 `NewMessage` |
+| Event | 选择某一类更新并为处理器准备好它的过滤器 |
 | Filter | 更新在处理器被调用之前必须通过的条件 |
 | Middleware | 在处理器之前运行的类，可以修改处理器的参数或阻止调用 |
-| Bound method | 添加到更新上的方法，例如 `$update->reply(...)` |
-| Transport protocol | 数据包在连接上加帧的方式，例如 `TcpFull` |
+| Bound method | 添加到更新上的方法 |
+| Transport protocol | 数据包在连接上加帧的方式 |
 | Event loop | 让许多任务能在同一个进程中同时等待的部分 |
 | Hot reload | 再次运行脚本会替换掉正在运行的那个副本 |
 | Bootstrapper | 在安装库时编译 schema 的 Composer 插件 |

@@ -39,16 +39,16 @@
 | Client | The object of `Tak\Liveproto\Network\Client` , you do everything with it |
 | Session | The saved data of one login , the auth key , the data center , the state of the updates and the cached peers |
 | Text session | The whole session as one string of text , the `text` mode , you keep it yourself and nothing new is saved in it |
-| Driver | The part that saves the session , like `sqlite` or `mysql` , and also the part that runs the event loop , Revolt or Swoole |
+| Driver | The part that saves the session , and also the part that runs the event loop |
 | Settings | The object of `Tak\Liveproto\Utils\Settings` that you give to the client |
 | Raw method | A method of the schema that is called on the client , like `$client->messages->sendMessage(...)` |
-| Library method | A method that the library wrote for your convenience , like `$client->send_content(...)` |
+| Library method | A method that the library wrote for your convenience |
 | Handler | Your function that is called for an update |
-| Event | A filter that chooses one kind of update and prepares it for the handler , like `NewMessage` |
+| Event | A filter that chooses one kind of update and prepares it for the handler |
 | Filter | A condition that an update must pass before the handler is called |
 | Middleware | A class that runs before the handler and can change its arguments or stop the call |
-| Bound method | A method that is added to an update , like `$update->reply(...)` |
-| Transport protocol | The way a packet is framed on the connection , like `TcpFull` |
+| Bound method | A method that is added to an update |
+| Transport protocol | The way a packet is framed on the connection |
 | Event loop | The part that lets many things wait at the same time in one process |
 | Hot reload | Running the script again replaces the copy that was running |
 | Bootstrapper | The Composer plugin that compiles the schema when the library is installed |
